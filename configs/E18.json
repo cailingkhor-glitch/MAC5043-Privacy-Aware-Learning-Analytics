@@ -1,0 +1,12 @@
+{
+    "run_id":  "E18",
+    "model":  "DP-SGD",
+    "dataset":  "OULAD",
+    "observation_day":  60,
+    "seed":  44,
+    "split_seed":  42,
+    "target_epsilon":  10,
+    "delta":  1E-06,
+    "privacy_unit":  "Student",
+    "status":  "Planned"
+}

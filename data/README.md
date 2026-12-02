@@ -1,159 +1,90 @@
-
-
-\# Privacy-Aware Learning Analytics Data Management Framework
-
-
-
-\## MAC5043 Assignment 2
+\# Open University Learning Analytics Dataset (OULAD)
 
 
 
-This project implements the initial proof of setup for
-
-a privacy-aware learning analytics framework using OULAD.
+\## Dataset Source
 
 
 
-\## Technologies
+The Open University Learning Analytics Dataset contains student demographic information, registration records, assessment results and Virtual Learning Environment (VLE) interactions.
 
 
 
-\- Python 3.13.5
-
-\- PostgreSQL 17.12
-
-\- pandas 3.1.1
-
-\- scikit-learn 1.9.1
-
-\- Git
+Original provider: The Open University, United Kingdom.
 
 
 
-\## Dataset
-
-
-
-Open University Learning Analytics Dataset (OULAD).
-
-
-
-Source:
+Dataset repository:
 
 https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset
 
 
 
-Licence: CC BY 4.0
+Original publication:
 
+https://doi.org/10.1038/sdata.2017.171
 
 
-See data/README.md for download instructions.
 
+\## Licence
 
 
-\## Environment Setup
 
+Creative Commons Attribution 4.0 International (CC BY 4.0).
 
 
-Run the following commands in PowerShell:
 
+The dataset may be used and adapted with appropriate attribution. Raw student-level records are excluded from this repository as a precautionary privacy and repository management measure.
 
 
-py -3.13 -m venv .venv
 
+\## Required Files
 
 
-.\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
 
+\- assessments.csv
 
+\- courses.csv
 
-\## Implementation
+\- studentAssessment.csv
 
+\- studentInfo.csv
 
+\- studentRegistration.csv
 
-The project contains:
+\- studentVle.csv
 
-\- OULAD dataset profiling and validation
+\- vle.csv
 
-\- Seven-table PostgreSQL database
 
-\- Day-60 student cohort preparation
 
-\- VLE feature engineering
+\## Dataset Download
 
-\- Non-private Random Forest baseline
 
 
+From the project root, run:
 
-Database setup requires PostgreSQL 17 and the SQL scripts
 
-in the sql/ folder. Import scripts must not be rerun
 
-on tables that already contain data.
+`powershell -ExecutionPolicy Bypass -File scripts\\download\_data.ps1`
 
 
 
-\## Running the Baseline
+The script downloads and extracts the required OULAD CSV files into the data directory if they are missing. Existing files will not be overwritten.
 
 
 
-After preparing the database, run:
+\## Privacy Considerations
 
 
 
-.\\.venv\\Scripts\\python.exe src\\train\_baseline.py
+OULAD contains de-identified student identifiers. However, demographic and behavioural attributes may introduce privacy risks. Student identifiers are used for internal record linkage and excluded from model predictors.
 
 
 
-The program prompts for the PostgreSQL password.
+\## Citation
 
 
 
-\## Initial Experimental Results
+J. Kuzilek, M. Hlosta, and Z. Zdrahal, “Open University Learning Analytics dataset,” Scientific Data, vol. 4, Art. no. 170171, 2017, doi: 10.1038/sdata.2017.171.
 
-
-
-Dataset: 23,977 student records
-
-Random seed: 42
-
-Train/validation/test: 70/15/15
-
-
-
-Test accuracy: 0.7123
-
-Test ROC-AUC: 0.7650
-
-Test F1-score: 0.6182
-
-
-
-Results: results/random\_forest\_baseline.json
-
-
-
-\## Implementation Limitations
-
-
-
-DP-SGD, simulated FedAvg, membership-inference testing
-
-and complete privacy compliance verification remain
-
-planned work.
-
-
-
-\## AI-Assistance Declaration
-
-
-
-Generative AI assistance was used for Python and SQL
-
-code drafting, troubleshooting, and documentation.
-
-The implementation was executed locally, and generated
-
-code must be reviewed and understood by the student.

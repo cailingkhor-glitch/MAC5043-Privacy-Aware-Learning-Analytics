@@ -1,0 +1,10 @@
+{
+    "run_id":  "E05",
+    "model":  "Matched Neural Network",
+    "dataset":  "OULAD",
+    "observation_day":  60,
+    "seed":  43,
+    "split_seed":  42,
+    "privacy":  "Non-private",
+    "status":  "Planned"
+}

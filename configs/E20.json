@@ -1,0 +1,14 @@
+{
+    "run_id":  "E20",
+    "model":  "FedAvg",
+    "dataset":  "OULAD",
+    "observation_day":  60,
+    "seed":  43,
+    "split_seed":  42,
+    "clients":  null,
+    "rounds":  null,
+    "local_epochs":  null,
+    "privacy":  "No formal DP",
+    "deployment":  "Local simulation",
+    "status":  "Planned"
+}

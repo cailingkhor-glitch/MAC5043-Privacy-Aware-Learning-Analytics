@@ -32,3 +32,19 @@ postgresql-*.exe
 
 # Assignment brief
 Assignment 2.pdf
+
+# Local assignment documents
+/*.docx
+/*.drawio
+/*.drawio.png
+
+# Temporary Office files
+~$*
+~WRL*.tmp
+*.tmp
+
+# Local trained model artefacts
+*.joblib
+*.pkl
+*.pt
+*.pth
