@@ -1,0 +1,81 @@
+{
+  "model": "Matched Neural Network",
+  "privacy": "Non-private",
+  "experiments": [
+    "E04",
+    "E05",
+    "E06"
+  ],
+  "model_seeds": [
+    42,
+    43,
+    44
+  ],
+  "split_seed": 42,
+  "number_of_runs": 3,
+  "observation_window": "Day 0-60",
+  "records": 23977,
+  "training_records": 16783,
+  "validation_records": 3597,
+  "testing_records": 3597,
+  "input_dimensions": 136,
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "trainable_parameters": 10881,
+  "epochs": 30,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "optimizer": "Adam",
+  "validation": {
+    "accuracy": {
+      "mean": 0.7046612918172551,
+      "std_dev": 0.0009763371098927853
+    },
+    "roc_auc": {
+      "mean": 0.764635351515373,
+      "std_dev": 0.004066413242632511
+    },
+    "precision": {
+      "mean": 0.6635121757650676,
+      "std_dev": 0.002901055320668091
+    },
+    "recall": {
+      "mean": 0.5517477724468814,
+      "std_dev": 0.012125980817651892
+    },
+    "f1": {
+      "mean": 0.6024218095838935,
+      "std_dev": 0.006021684248588408
+    }
+  },
+  "test": {
+    "accuracy": {
+      "mean": 0.6975257158743398,
+      "std_dev": 0.004593470014417071
+    },
+    "roc_auc": {
+      "mean": 0.7468248111300396,
+      "std_dev": 0.002430337049779832
+    },
+    "precision": {
+      "mean": 0.651121692714947,
+      "std_dev": 0.006627064638879269
+    },
+    "recall": {
+      "mean": 0.5478638336760339,
+      "std_dev": 0.01181861289136631
+    },
+    "f1": {
+      "mean": 0.595000924972461,
+      "std_dev": 0.008106447306236927
+    }
+  },
+  "training_seconds": {
+    "mean": 7.314226433324317,
+    "std_dev": 0.2546623798144464
+  }
+}

@@ -1,10 +1,23 @@
 {
-    "run_id":  "E05",
-    "model":  "Matched Neural Network",
-    "dataset":  "OULAD",
-    "observation_day":  60,
-    "seed":  43,
-    "split_seed":  42,
-    "privacy":  "Non-private",
-    "status":  "Planned"
+  "run_id": "E05",
+  "model": "Matched Neural Network",
+  "dataset": "OULAD",
+  "observation_day": 60,
+  "seed": 43,
+  "split_seed": 42,
+  "privacy": "Non-private",
+  "status": "Completed",
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "epochs": 30,
+  "loss_function": "BCEWithLogitsLoss",
+  "classification_threshold": 0.5,
+  "device": "cpu"
 }
