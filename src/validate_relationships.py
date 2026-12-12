@@ -2,17 +2,22 @@
 from pathlib import Path
 import pandas as pd
 
+def read_oulad_csv(*args, **kwargs):
+    kwargs.setdefault("na_values", ["?"])
+    return pd.read_csv(*args, **kwargs)
+
+
 DATA = Path(__file__).resolve().parents[1] / "data"
 
 print("=== STUDENT ASSESSMENT VALIDATION ===")
 
-assessments = pd.read_csv(DATA / "assessments.csv")
+assessments = read_oulad_csv(DATA / "assessments.csv")
 
-student_assessments = pd.read_csv(
+student_assessments = read_oulad_csv(
     DATA / "studentAssessment.csv"
 )
 
-students = pd.read_csv(
+students = read_oulad_csv(
     DATA / "studentInfo.csv",
     usecols=["code_module", "code_presentation", "id_student"]
 )
@@ -50,7 +55,7 @@ print(f"Missing student references: {missing_student:,}")
 
 print("\n=== STUDENT VLE VALIDATION ===")
 
-vle = pd.read_csv(
+vle = read_oulad_csv(
     DATA / "vle.csv",
     usecols=["id_site", "code_module", "code_presentation"]
 )
@@ -67,7 +72,7 @@ invalid_sites = 0
 invalid_students = 0
 total = 0
 
-for chunk in pd.read_csv(
+for chunk in read_oulad_csv(
     DATA / "studentVle.csv",
     chunksize=100_000
 ):

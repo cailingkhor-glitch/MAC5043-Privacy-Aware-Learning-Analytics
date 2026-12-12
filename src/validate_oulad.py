@@ -2,6 +2,11 @@
 from pathlib import Path
 import pandas as pd
 
+def read_oulad_csv(*args, **kwargs):
+    kwargs.setdefault("na_values", ["?"])
+    return pd.read_csv(*args, **kwargs)
+
+
 DATA = Path(__file__).resolve().parents[1] / "data"
 
 files = {
@@ -14,7 +19,7 @@ files = {
 }
 
 tables = {
-    name: pd.read_csv(DATA / filename)
+    name: read_oulad_csv(DATA / filename)
     for name, filename in files.items()
 }
 

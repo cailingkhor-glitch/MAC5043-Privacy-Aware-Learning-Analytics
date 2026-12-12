@@ -3,6 +3,11 @@ from pathlib import Path
 import json
 import pandas as pd
 
+def read_oulad_csv(*args, **kwargs):
+    kwargs.setdefault("na_values", ["?"])
+    return pd.read_csv(*args, **kwargs)
+
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 RESULTS = ROOT / "results"
@@ -33,7 +38,7 @@ for filename in files:
     missing = {}
     types = {}
 
-    for chunk in pd.read_csv(path, chunksize=100000):
+    for chunk in read_oulad_csv(path, chunksize=100000):
         rows += len(chunk)
 
         if not columns:
@@ -59,7 +64,7 @@ for filename in files:
     print(f"  Columns: {len(columns)}")
     print(f"  Missing cells: {sum(missing.values()):,}")
 
-students = pd.read_csv(DATA / "studentInfo.csv")
+students = read_oulad_csv(DATA / "studentInfo.csv")
 
 outcomes = {
     str(k): int(v)
