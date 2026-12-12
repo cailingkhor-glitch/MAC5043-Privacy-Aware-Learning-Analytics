@@ -1,12 +1,12 @@
 {
-    "run_id":  "E01",
-    "model":  "Random Forest",
-    "dataset":  "OULAD",
-    "observation_day":  60,
-    "seed":  42,
-    "split_seed":  42,
-    "n_estimators":  200,
-    "class_weight":  "balanced",
-    "privacy":  "Non-private",
-    "status":  "Baseline completed"
+  "run_id": "E01",
+  "model": "Random Forest",
+  "dataset": "OULAD",
+  "observation_day": 60,
+  "seed": 42,
+  "split_seed": 42,
+  "n_estimators": 200,
+  "class_weight": "balanced",
+  "privacy": "Non-private",
+  "status": "Completed"
 }
