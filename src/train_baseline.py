@@ -193,8 +193,8 @@ database_name = os.environ.get(
 
 if database_name == "mac5043_oulad_repro":
     output_name = "random_forest_reproduction.json"
-else:
-    output_name = "random_forest_baseline.json"
+elif database_name == "mac5043_oulad_case_study":
+    output_name = "random_forest_case_study.json"
 
 output = RESULTS / output_name
 
