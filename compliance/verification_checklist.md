@@ -1,124 +1,232 @@
-\# Compliance Verification Checklist
+# Compliance Verification Checklist
 
+## 1. Scope
 
+This checklist assesses the Privacy-Aware Learning Analytics Data Management Framework developed for the MAC5043 Case Study.
 
-\## Scope
+The assessment considers a hypothetical Malaysian private higher education institution processing real student records. The experimental prototype uses the de-identified Open University Learning Analytics Dataset (OULAD).
 
+The Malaysian Personal Data Protection Act 2010 and its 2024 amendment provide the local regulatory context. GDPR is used as a comparative compliance framework, subject to its territorial applicability under Article 3.
 
+The checklist distinguishes implemented technical controls, experimental verification, proposed organisational measures and outstanding institutional requirements.
 
-This checklist assesses the proposed Privacy-Aware Learning Analytics Data Management Framework as if deployed in a Malaysian private higher education institution processing real student records.
+## 2. Verification Status Definitions
 
+| Status | Meaning |
+|---|---|
+| Passed | Available experimental evidence satisfies the specified research acceptance criterion |
+| Partially verified | Some supporting evidence is available, but additional verification is required |
+| Documented | A proposed control or procedure has been documented |
+| Pending | Implementation or verification evidence remains outstanding |
+| Not applicable | The requirement is not applicable to the specified experimental scope, subject to justification |
 
+## 3. Compliance Requirements
 
-GDPR is used as a comparative compliance framework, subject to its territorial applicability under Article 3.
-
-
-
-\## Compliance Requirements
-
-
-
-| ID | Legal provision | Proposed control | Verification and pass criterion |
-
+| ID | Legal provision | Control and verification criterion | Current status |
 |---|---|---|---|
+| C01 | PDPA General Principle, Section 6 | Establish lawful processing purposes and assess sensitive personal data | Documented; institutional verification pending |
+| C02 | PDPA Notice and Choice, Section 7 | Establish an appropriate privacy notice and applicable notice procedures | Pending |
+| C03 | PDPA Disclosure, Section 8 | Restrict unauthorised disclosure and review proposed information releases | Partially verified |
+| C04 | PDPA Security, Section 9 | Implement database access restrictions and protected storage | Partially verified; access-control evidence review required |
+| C05 | PDPA Retention, Section 10 | Establish retention periods and verify controlled disposal | Documented; operational verification pending |
+| C06 | PDPA Data Integrity, Section 11 | Perform dataset validation and resolve key or relationship violations | Partially verified through dataset integrity checks |
+| C07 | PDPA Access, Section 12 | Establish authorised access and correction procedures | Pending |
+| C08 | PDPA Amendment Act 2024 | Assess applicable breach response, DPO, portability, processor security and transfer obligations | Documented at planning level; verification pending |
+| C09 | GDPR Article 5 | Apply purpose limitation, data minimisation, accuracy, security and accountability | Partially verified |
+| C10 | GDPR Articles 6 and 9 | Establish applicable lawful processing bases and special-category safeguards | Pending institutional assessment |
+| C11 | GDPR Article 25 | Apply privacy-by-design measures, identifier exclusion, DP-SGD and simulated FedAvg | Partially verified through experimental implementation |
+| C12 | GDPR Article 32 | Verify access restrictions, encryption, recovery and appropriate security measures | Partially verified; additional security tests required |
+| C13 | GDPR Article 35 | Document privacy risks, mitigation measures and residual risks through a DPIA | Research-level DPIA completed; institutional approval pending |
+| C14 | GDPR Articles 15–22 | Establish and verify applicable data subject rights procedures | Pending |
+| C15 | Education sector and ethical requirements | Evaluate fairness, transparency and human oversight | Documented; additional verification required |
 
-| C01 | PDPA General Principle, s.6 | Lawful processing and sensitive-data assessment | Every processing purpose has an applicable legal justification. |
+## 4. Technical Privacy Acceptance Criteria
 
-| C02 | PDPA Notice and Choice, s.7 | Privacy notice | All applicable notice requirements are addressed. |
+| ID | Original acceptance criterion | Available evidence | Status |
+|---|---|---|---|
+| PR1 | Reject 100% of predefined unauthorised database operations | Database permission test evidence requires final review | Pending verification |
+| PR2 | Exclude student identifiers and unapproved attributes from predictors, with at most one selected record per student | Identifier exclusion and student-level uniqueness checks completed; full predictor approval requires review | Partially verified |
+| PR3 | Verify achieved epsilon does not exceed 1 at delta = 0.000001 for the designated DP-SGD experiment | Achieved epsilon = 0.992908 | Passed |
+| PR4 | Record epsilon, delta, clipping norm, noise multiplier, sampling settings, training steps and accounting method | DP-SGD accounting parameters recorded; exact training-step evidence requires confirmation | Partially verified |
+| PR5 | Record membership inference ROC-AUC for every applicable model and seed; assess the epsilon = 1 threshold of 0.55 or below | All 21 evaluations completed; all three epsilon = 1 experiments satisfied the threshold | Passed |
+| PR6 | Verify restricted access to student-level data and model artefacts | Git ignore rules and preliminary disclosure checks completed; operational access restrictions require additional verification | Partially verified |
+| PR7 | Document processing purposes, retention periods and disposal procedures | Updated ROPA and proposed disposal arrangements documented | Documented; operational verification pending |
 
-| C03 | PDPA Disclosure, s.8 | Restricted disclosure | All predefined unauthorised disclosures are prevented. |
+## 5. Dataset and Feature Verification
 
-| C04 | PDPA Security, s.9 | RBAC and protected storage | All predefined unauthorised access attempts are rejected. |
+| Verification parameter | Recorded result |
+|---|---|
+| Selected modelling records | 23,977 |
+| Training records | 16,783 |
+| Validation records | 3,597 |
+| Testing records | 3,597 |
+| Observation window | Day 0–60 |
+| Student-level uniqueness | Verified by dataset integrity checks |
+| Student identifiers as predictors | Excluded |
+| Final outcome labels as predictors | Excluded |
+| Fixed dataset split seed | 42 |
 
-| C05 | PDPA Retention, s.10 | Retention and disposal procedures | Eligible expired test records are handled according to the retention policy. |
+The implemented dataset controls support data minimisation and integrity objectives. However, the necessity and appropriateness of all potentially sensitive predictors require separate institutional assessment.
 
-| C06 | PDPA Data Integrity, s.11 | Python and SQL validation | Zero unresolved key or relationship violations. |
+## 6. Differential Privacy Verification
 
-| C07 | PDPA Access, s.12 | Authorised retrieval and correction | Simulated requests return accurate records and validated corrections. |
+### 6.1 Privacy Accounting Results
 
-| C08 | PDPA Amendment Act 2024 | Breach response, DPO assessment, portability, processor security and transfer controls | All five obligations are assessed and applicable procedures documented and tested. |
+| Target epsilon | Achieved epsilon | Delta | Noise multiplier | Budget status |
+|---:|---:|---:|---:|---|
+| 1 | 0.992908 | 0.000001 | 3.203125 | Passed |
+| 3 | 2.994534 | 0.000001 | 1.347656 | Passed |
+| 5 | 4.996318 | 0.000001 | 1.003418 | Passed |
+| 10 | 9.998779 | 0.000001 | 0.746155 | Passed |
 
-| C09 | GDPR Article 5 | Purpose limitation, minimisation, accuracy, security and accountability | Approved purposes and predictors only; applicable integrity, access and retention tests pass. |
+All twelve DP-SGD membership evaluation runs satisfied their respective target privacy budgets.
 
-| C10 | GDPR Articles 6 and 9 | Lawful-basis and special-category assessment | Each applicable processing purpose has a valid basis, with sensitive processing separately justified. |
+### 6.2 Privacy Mechanism Settings
 
-| C11 | GDPR Article 25 | Restrictive defaults, DP-SGD and simulated FedAvg | Zero unapproved predictors; at most one selected record per student; privacy parameters recorded and evaluated against PR3–PR5. |
+| Parameter | Recorded setting |
+|---|---|
+| Privacy unit | Student |
+| Privacy scope | Fixed training partition |
+| Privacy accountant | RDP |
+| Maximum gradient norm | 1.0 |
+| Poisson sampling | Enabled |
+| Training epochs | 30 |
+| Configured batch size | 256 |
+| Delta | 0.000001 |
+| Secure randomness | Disabled for research experimentation |
 
-| C12 | GDPR Article 32 | Access control, restricted storage, encryption and recovery | All predefined unauthorised access tests are rejected and backup restoration is validated. |
+The designated epsilon = 1 configuration satisfies PR3.
 
-| C13 | GDPR Article 35 | DPIA | Risks, mitigations and residual risks are documented; unresolved high risks are escalated. |
+The reported privacy expenditure applies to each individual training mechanism under the stated assumptions. It does not represent cumulative privacy expenditure across all experimental runs.
 
-| C14 | GDPR Articles 15–22 | Data subject rights procedures | Applicable simulated requests are fulfilled accurately within relevant legal deadlines. |
+Exact training-step verification remains outstanding under PR4.
 
-| C15 | Education sector and ethical requirements | Fairness evaluation, transparency and human oversight | Relevant disparities are assessed and no consequential decisions are made solely by the model in test scenarios. |
+## 7. Membership Inference Verification
 
+### 7.1 Experimental Configuration
 
+| Parameter | Recorded result |
+|---|---|
+| Attack method | Loss-based membership inference |
+| Total evaluations | 21 |
+| Model configurations | Seven |
+| Model seeds | 42, 43 and 44 |
+| Attack sampling seed | 42 |
+| Member records per evaluation | 3,597 |
+| Non-member records per evaluation | 3,597 |
+| Total attack records per evaluation | 7,194 |
+| Chance-level ROC-AUC reference | 0.5 |
 
-\## Technical Privacy Acceptance Criteria
+### 7.2 Aggregate Membership Privacy Results
 
+| Model configuration | Mean attack ROC-AUC |
+|---|---:|
+| Random Forest | 0.872826 |
+| Matched Neural Network | 0.519821 |
+| DP-SGD (epsilon = 1) | 0.505601 |
+| DP-SGD (epsilon = 3) | 0.505427 |
+| DP-SGD (epsilon = 5) | 0.505120 |
+| DP-SGD (epsilon = 10) | 0.505612 |
+| FedAvg | 0.506901 |
 
+### 7.3 PR5 Acceptance Threshold
 
-\- PR1: Reject 100% of predefined unauthorised database operations.
+| Experiment | Target epsilon | Attack ROC-AUC | Maximum acceptable ROC-AUC | Status |
+|---|---:|---:|---:|---|
+| E07 | 1 | 0.505745 | 0.55 | Passed |
+| E08 | 1 | 0.505292 | 0.55 | Passed |
+| E09 | 1 | 0.505764 | 0.55 | Passed |
 
-\- PR2: Exclude student identifiers and unapproved attributes from predictors, with at most one selected record per student.
+All applicable membership inference evaluations have been completed, and all three designated epsilon = 1 experiments satisfied the research-specific acceptance threshold.
 
-\- PR3: Verify achieved epsilon does not exceed 1 at delta = 0.000001 for the designated DP-SGD experiment.
+PR5 is therefore satisfied within the defined experimental scope.
 
-\- PR4: Record epsilon, delta, clipping norm, noise multiplier, sampling settings, training steps and accounting method.
+Near-chance attack ROC-AUC does not establish immunity against alternative privacy attacks.
 
-\- PR5: Record membership inference attack ROC-AUC for every applicable model and seed. Assess the proposed threshold of 0.55 or below for epsilon = 1.
+## 8. Federated Learning Verification
 
-\- PR6: Verify restricted access to student-level data and model artefacts.
+| Parameter | Recorded result |
+|---|---|
+| Deployment | Local simulation |
+| Simulated clients | Five |
+| Communication rounds | Ten |
+| Local epochs | Three |
+| Client participation | 100% |
+| Aggregation | Sample-weighted FedAvg |
+| Missing training indices | Zero |
+| Duplicate training indices | Zero |
+| Membership inference target | Final global model |
+| Formal differential privacy | Not provided |
+| Secure aggregation | Not implemented |
 
-\- PR7: Document processing purposes, retention periods and disposal procedures.
+The federated learning experiments demonstrate the feasibility of simulated distributed training. They do not establish production-level protection against malicious participants, intermediate model-update leakage or alternative inference attacks.
 
+## 9. Preliminary Publication Verification
 
+| Verification activity | Result |
+|---|---|
+| Membership inference JSON files | 21 available |
+| Statistical summary JSON | Available |
+| Sensitive JSON field scan | No specified sensitive fields detected |
+| Source code keyword scan | Six matches reviewed |
+| Hardcoded credentials in reviewed matches | None detected |
+| Git ignore rules | Configured |
+| Raw dataset publication | Excluded from proposed release |
+| Individual prediction publication | Excluded from proposed release |
+| Trained model publication | Excluded from proposed release |
+| Aggregate result publication | Conditional release |
 
-\## Verification Evidence
+The preliminary keyword scans do not constitute an exhaustive repository security audit.
 
+Aggregate membership inference statistics are not themselves formally differentially private releases.
 
+Public disclosure remains subject to applicable dataset licensing, institutional requirements and residual disclosure risk assessment.
 
-Expected evidence includes:
+## 10. Outstanding Verification Activities
 
+The following activities require further implementation or supporting evidence before institutional deployment:
 
+- Database permission and unauthorised access verification.
+- Encryption and backup restoration verification.
+- Retention and secure disposal testing.
+- Assessment of student access and correction procedures.
+- Fairness and subgroup performance evaluation.
+- Verification of exact DP-SGD training steps.
+- Assessment of applicable breach notification and DPO obligations.
+- Lawful processing and sensitive-data assessment.
+- Final disclosure and international transfer review.
+- Institutional risk acceptance and governance approval.
 
-\- Database permission test results.
+## 11. Overall Verification Outcome
 
-\- Dataset and feature validation reports.
+The Case Study completed all 21 original model training experiments and all 21 membership inference evaluations.
 
-\- Differential privacy accounting outputs.
+The experimental evidence satisfies the designated PR3 and PR5 privacy acceptance criteria.
 
-\- Membership inference evaluation results.
+PR2, PR4 and PR6 are partially verified. PR1 requires further evidence review. PR7 is documented, but operational verification remains outstanding.
 
-\- Backup restoration results.
+These findings demonstrate progress towards the proposed privacy engineering objectives. They do not establish full legal compliance, institutional approval or production readiness.
 
-\- Retention and disposal test records.
+The differential privacy and membership inference thresholds are research-specific acceptance criteria rather than statutory requirements.
 
-\- Fairness assessment and governance documentation.
+## 12. Supporting Evidence
 
+| Evidence file | Purpose |
+|---|---|
+| `results/random_forest_summary.json` | Random Forest predictive performance |
+| `results/neural_network_summary.json` | Matched Neural Network predictive performance |
+| `results/dp_sgd_summary.json` | Original DP-SGD experiments and privacy accounting |
+| `results/fedavg_summary.json` | Federated learning performance |
+| `results/mia_summary.json` | Membership privacy and controlled retraining results |
+| `compliance/DPIA.md` | Privacy impact and residual risk assessment |
+| `compliance/ROPA.md` | Processing activities and retention arrangements |
+| `compliance/privacy_release_review.md` | Preliminary disclosure verification |
 
+## 13. References
 
-\## Current Status
-
-
-
-The compliance verification plan has been prepared. Full technical and organisational verification remains planned for the Case Study.
-
-
-
-The differential privacy and attack ROC-AUC thresholds are research-specific acceptance criteria, not statutory requirements.
-
-
-
-\## References
-
-
-
-\- GDPR: https://eur-lex.europa.eu/eli/reg/2016/679/oj
-
-\- Malaysian PDPA 2010: https://www.pdp.gov.my/en/akta/pdp-act-2010-en/
-
-\- PDPA Amendment Act 2024: https://www.pdp.gov.my/en/akta/personal-data-protection-amendment-act-2024/
-
-\- Assignment 2, Section 6.0 and Appendix 3.
+1. Malaysian Personal Data Protection Act 2010 (Act 709). https://www.pdp.gov.my/en/akta/pdp-act-2010-en/
+2. Personal Data Protection (Amendment) Act 2024. https://www.pdp.gov.my/en/akta/personal-data-protection-amendment-act-2024/
+3. General Data Protection Regulation (EU) 2016/679. https://eur-lex.europa.eu/eli/reg/2016/679/oj
+4. National Institute of Standards and Technology (2025). Guidelines for Evaluating Differential Privacy Guarantees. NIST SP 800-226. https://doi.org/10.6028/NIST.SP.800-226
+5. MAC5043 Assignment 2, Section 6.0 and Appendix 3.
 

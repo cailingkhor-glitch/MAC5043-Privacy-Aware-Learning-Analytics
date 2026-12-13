@@ -1,0 +1,204 @@
+{
+  "run_id": "E05",
+  "source_experiment": "E05",
+  "evaluation_phase": "Phase 7",
+  "evaluation_type": "Controlled retraining",
+  "model": "Matched Neural Network",
+  "database": "mac5043_oulad_case_study",
+  "privacy": "Non-private",
+  "formal_dp_guarantee": false,
+  "random_seed": 43,
+  "split_seed": 42,
+  "observation_window": "Day 0-60",
+  "records": 23977,
+  "training_records": 16783,
+  "validation_records": 3597,
+  "testing_records": 3597,
+  "input_dimensions": 136,
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "trainable_parameters": 10881,
+  "preprocessing": "Fixed hashing and scaling",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "epochs": 30,
+  "loss_function": "BCEWithLogitsLoss",
+  "classification_threshold": 0.5,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "training_seconds": 7.546396099999583,
+  "mia_calculation_seconds": 0.0040960999995149905,
+  "training_history": [
+    {
+      "epoch": 1,
+      "training_loss": 0.6651191542907614
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.6147497299458624
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.5832127536471834
+    },
+    {
+      "epoch": 4,
+      "training_loss": 0.5746741937076648
+    },
+    {
+      "epoch": 5,
+      "training_loss": 0.5704194120803053
+    },
+    {
+      "epoch": 6,
+      "training_loss": 0.5687736982363936
+    },
+    {
+      "epoch": 7,
+      "training_loss": 0.566632791596275
+    },
+    {
+      "epoch": 8,
+      "training_loss": 0.5644666861381149
+    },
+    {
+      "epoch": 9,
+      "training_loss": 0.562027398074461
+    },
+    {
+      "epoch": 10,
+      "training_loss": 0.5597536936886212
+    },
+    {
+      "epoch": 11,
+      "training_loss": 0.5584750794287568
+    },
+    {
+      "epoch": 12,
+      "training_loss": 0.5567970680286992
+    },
+    {
+      "epoch": 13,
+      "training_loss": 0.5547070259141005
+    },
+    {
+      "epoch": 14,
+      "training_loss": 0.5524405375649533
+    },
+    {
+      "epoch": 15,
+      "training_loss": 0.5511825747784845
+    },
+    {
+      "epoch": 16,
+      "training_loss": 0.5502810552720695
+    },
+    {
+      "epoch": 17,
+      "training_loss": 0.548489148839256
+    },
+    {
+      "epoch": 18,
+      "training_loss": 0.5470397502533736
+    },
+    {
+      "epoch": 19,
+      "training_loss": 0.5465611879841077
+    },
+    {
+      "epoch": 20,
+      "training_loss": 0.5439166971243998
+    },
+    {
+      "epoch": 21,
+      "training_loss": 0.5435441186613742
+    },
+    {
+      "epoch": 22,
+      "training_loss": 0.5423697538770211
+    },
+    {
+      "epoch": 23,
+      "training_loss": 0.5408628728387893
+    },
+    {
+      "epoch": 24,
+      "training_loss": 0.5401402478748529
+    },
+    {
+      "epoch": 25,
+      "training_loss": 0.5398297332960169
+    },
+    {
+      "epoch": 26,
+      "training_loss": 0.5386067770742471
+    },
+    {
+      "epoch": 27,
+      "training_loss": 0.5383016802585857
+    },
+    {
+      "epoch": 28,
+      "training_loss": 0.5370529291598964
+    },
+    {
+      "epoch": 29,
+      "training_loss": 0.5371906908932299
+    },
+    {
+      "epoch": 30,
+      "training_loss": 0.5355597532229494
+    }
+  ],
+  "validation": {
+    "accuracy": 0.7047539616346956,
+    "roc_auc": 0.7605206482649225,
+    "precision": 0.6644573322286661,
+    "recall": 0.5496915695681974,
+    "f1": 0.6016504126031508,
+    "confusion_matrix": [
+      [
+        1733,
+        405
+      ],
+      [
+        657,
+        802
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.6930775646371977,
+    "roc_auc": 0.7440293497795369,
+    "precision": 0.6434923201293452,
+    "recall": 0.5455791638108294,
+    "f1": 0.5905044510385756,
+    "confusion_matrix": [
+      [
+        1697,
+        441
+      ],
+      [
+        663,
+        796
+      ]
+    ]
+  },
+  "membership_inference": {
+    "attack_method": "Loss-based MIA",
+    "attack_seed": 42,
+    "member_records": 3597,
+    "non_member_records": 3597,
+    "total_attack_records": 7194,
+    "member_mean_loss": 0.5284007692832803,
+    "non_member_mean_loss": 0.5778224145481575,
+    "loss_gap": 0.049421645264877245,
+    "attack_roc_auc": 0.5231837237484145,
+    "chance_reference": 0.5
+  }
+}

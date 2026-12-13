@@ -1,0 +1,219 @@
+{
+  "run_id": "E11",
+  "source_experiment": "E11",
+  "evaluation_phase": "Phase 7",
+  "evaluation_type": "Controlled retraining",
+  "model": "DP-SGD",
+  "database": "mac5043_oulad_case_study",
+  "privacy": "Differential Privacy",
+  "privacy_unit": "Student",
+  "privacy_scope": "Fixed training partition only",
+  "target_epsilon": 3.0,
+  "achieved_epsilon": 2.994533547725997,
+  "delta": 1e-06,
+  "noise_multiplier": 1.34765625,
+  "max_grad_norm": 1.0,
+  "privacy_accountant": "RDP",
+  "privacy_budget_passed": true,
+  "poisson_sampling": true,
+  "sample_rate": 0.015151515151515152,
+  "secure_mode": false,
+  "mia_statistics_formal_dp": false,
+  "random_seed": 43,
+  "dp_randomness": "Independent unrecorded seeds",
+  "split_seed": 42,
+  "observation_window": "Day 0-60",
+  "records": 23977,
+  "training_records": 16783,
+  "validation_records": 3597,
+  "testing_records": 3597,
+  "input_dimensions": 136,
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "trainable_parameters": 10881,
+  "preprocessing": "Fixed hashing and scaling",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "epochs": 30,
+  "loss_function": "BCEWithLogitsLoss",
+  "classification_threshold": 0.5,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "opacus_version": "1.6.0",
+  "calibration_seconds": 0.2032934999997451,
+  "training_seconds": 16.66134839999995,
+  "mia_calculation_seconds": 0.005720699999983481,
+  "training_history": [
+    {
+      "epoch": 1,
+      "epsilon": 0.8806850855864905
+    },
+    {
+      "epoch": 2,
+      "epsilon": 0.9822930590787045
+    },
+    {
+      "epoch": 3,
+      "epsilon": 1.0806299889891864
+    },
+    {
+      "epoch": 4,
+      "epsilon": 1.178966918899668
+    },
+    {
+      "epoch": 5,
+      "epsilon": 1.27730384881015
+    },
+    {
+      "epoch": 6,
+      "epsilon": 1.375640778720632
+    },
+    {
+      "epoch": 7,
+      "epsilon": 1.4675790449002357
+    },
+    {
+      "epoch": 8,
+      "epsilon": 1.5547326143095515
+    },
+    {
+      "epoch": 9,
+      "epsilon": 1.6418861837188672
+    },
+    {
+      "epoch": 10,
+      "epsilon": 1.7284255949817162
+    },
+    {
+      "epoch": 11,
+      "epsilon": 1.806963802104521
+    },
+    {
+      "epoch": 12,
+      "epsilon": 1.885502009227326
+    },
+    {
+      "epoch": 13,
+      "epsilon": 1.9640402163501307
+    },
+    {
+      "epoch": 14,
+      "epsilon": 2.0346236482500313
+    },
+    {
+      "epoch": 15,
+      "epsilon": 2.1043832721077678
+    },
+    {
+      "epoch": 16,
+      "epsilon": 2.1732747656583413
+    },
+    {
+      "epoch": 17,
+      "epsilon": 2.240308591191078
+    },
+    {
+      "epoch": 18,
+      "epsilon": 2.3056534809350078
+    },
+    {
+      "epoch": 19,
+      "epsilon": 2.369460098128409
+    },
+    {
+      "epoch": 20,
+      "epsilon": 2.4318454904453617
+    },
+    {
+      "epoch": 21,
+      "epsilon": 2.492897926624198
+    },
+    {
+      "epoch": 22,
+      "epsilon": 2.552655299454494
+    },
+    {
+      "epoch": 23,
+      "epsilon": 2.611324004938651
+    },
+    {
+      "epoch": 24,
+      "epsilon": 2.66883140481883
+    },
+    {
+      "epoch": 25,
+      "epsilon": 2.7254040033181193
+    },
+    {
+      "epoch": 26,
+      "epsilon": 2.7809192274541763
+    },
+    {
+      "epoch": 27,
+      "epsilon": 2.835547322362967
+    },
+    {
+      "epoch": 28,
+      "epsilon": 2.8893403450765707
+    },
+    {
+      "epoch": 29,
+      "epsilon": 2.942326134785153
+    },
+    {
+      "epoch": 30,
+      "epsilon": 2.994533547725997
+    }
+  ],
+  "validation": {
+    "accuracy": 0.7133722546566583,
+    "roc_auc": 0.760546615279761,
+    "precision": 0.6786310517529215,
+    "recall": 0.5572309801233721,
+    "f1": 0.6119683853970643,
+    "confusion_matrix": [
+      [
+        1753,
+        385
+      ],
+      [
+        646,
+        813
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.6891854323046983,
+    "roc_auc": 0.734845682198361,
+    "precision": 0.6451063829787234,
+    "recall": 0.5195339273474983,
+    "f1": 0.5755504935459378,
+    "confusion_matrix": [
+      [
+        1721,
+        417
+      ],
+      [
+        701,
+        758
+      ]
+    ]
+  },
+  "membership_inference": {
+    "attack_method": "Loss-based MIA",
+    "attack_seed": 42,
+    "member_records": 3597,
+    "non_member_records": 3597,
+    "total_attack_records": 7194,
+    "member_mean_loss": 0.8818301309254339,
+    "non_member_mean_loss": 0.9575435383478059,
+    "loss_gap": 0.07571340742237198,
+    "attack_roc_auc": 0.5049198862085748,
+    "chance_reference": 0.5
+  }
+}

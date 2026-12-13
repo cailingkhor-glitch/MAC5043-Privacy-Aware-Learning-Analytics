@@ -1,0 +1,675 @@
+{
+  "evaluation_phase": "Phase 7",
+  "evaluation_type": "Controlled retraining",
+  "attack_method": "Loss-based MIA",
+  "number_of_runs": 21,
+  "number_of_configurations": 7,
+  "runs_per_configuration": 3,
+  "model_seeds": [
+    42,
+    43,
+    44
+  ],
+  "split_seed": 42,
+  "attack_seed": 42,
+  "member_records_per_run": 3597,
+  "non_member_records_per_run": 3597,
+  "total_attack_records_per_run": 7194,
+  "chance_reference": 0.5,
+  "statistics": "Mean and sample standard deviation",
+  "mia_statistics_formal_dp": false,
+  "groups": [
+    {
+      "name": "Random Forest",
+      "model": "Random Forest (non-private)",
+      "run_ids": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "number_of_runs": 3,
+      "model_seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_epsilon": null,
+      "membership_inference": {
+        "member_mean_loss": {
+          "mean": 0.15815800584889397,
+          "std_dev": 0.0004686714409957909
+        },
+        "non_member_mean_loss": {
+          "mean": 0.5599849876169247,
+          "std_dev": 0.0013602041123007957
+        },
+        "loss_gap": {
+          "mean": 0.4018269817680307,
+          "std_dev": 0.0015465087487483982
+        },
+        "attack_roc_auc": {
+          "mean": 0.8728258757832332,
+          "std_dev": 0.0010116753825016344
+        }
+      },
+      "validation": {
+        "accuracy": {
+          "mean": 0.7128162357520156,
+          "std_dev": 0.0018230298927723147
+        },
+        "roc_auc": {
+          "mean": 0.775034392937143,
+          "std_dev": 0.00046596314052084313
+        },
+        "precision": {
+          "mean": 0.6663356932470037,
+          "std_dev": 0.003652378717849273
+        },
+        "recall": {
+          "mean": 0.5848754854923464,
+          "std_dev": 0.0007914328570111782
+        },
+        "f1": {
+          "mean": 0.6229492922051085,
+          "std_dev": 0.001253107563524209
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.7111481790380874,
+          "std_dev": 0.0019261059856201085
+        },
+        "roc_auc": {
+          "mean": 0.7626075200047532,
+          "std_dev": 0.002120318675904464
+        },
+        "precision": {
+          "mean": 0.6676509518785406,
+          "std_dev": 0.0033874887931831907
+        },
+        "recall": {
+          "mean": 0.5732236691798035,
+          "std_dev": 0.0010469672595284111
+        },
+        "f1": {
+          "mean": 0.6168428305224753,
+          "std_dev": 0.0019211574217950595
+        }
+      },
+      "training_seconds": {
+        "mean": 3.8462423000000854,
+        "std_dev": 0.03017207341975172
+      },
+      "mia_calculation_seconds": {
+        "mean": 0.0041918666665878845,
+        "std_dev": 0.0001189762299834335
+      },
+      "achieved_epsilon": null,
+      "formal_dp_guarantee": false
+    },
+    {
+      "name": "Matched Neural Network",
+      "model": "Matched Neural Network",
+      "run_ids": [
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "number_of_runs": 3,
+      "model_seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_epsilon": null,
+      "membership_inference": {
+        "member_mean_loss": {
+          "mean": 0.5322935341660984,
+          "std_dev": 0.006036014669826106
+        },
+        "non_member_mean_loss": {
+          "mean": 0.575291197227434,
+          "std_dev": 0.0021921185429657286
+        },
+        "loss_gap": {
+          "mean": 0.04299766306133568,
+          "std_dev": 0.007490852469439347
+        },
+        "attack_roc_auc": {
+          "mean": 0.5198213706182885,
+          "std_dev": 0.0035353279135970877
+        }
+      },
+      "validation": {
+        "accuracy": {
+          "mean": 0.7046612918172551,
+          "std_dev": 0.0009763371098927853
+        },
+        "roc_auc": {
+          "mean": 0.764635351515373,
+          "std_dev": 0.004066413242632511
+        },
+        "precision": {
+          "mean": 0.6635121757650676,
+          "std_dev": 0.002901055320668091
+        },
+        "recall": {
+          "mean": 0.5517477724468814,
+          "std_dev": 0.012125980817651892
+        },
+        "f1": {
+          "mean": 0.6024218095838935,
+          "std_dev": 0.006021684248588408
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.6975257158743398,
+          "std_dev": 0.004593470014417071
+        },
+        "roc_auc": {
+          "mean": 0.7468248111300396,
+          "std_dev": 0.002430337049779832
+        },
+        "precision": {
+          "mean": 0.651121692714947,
+          "std_dev": 0.006627064638879269
+        },
+        "recall": {
+          "mean": 0.5478638336760339,
+          "std_dev": 0.01181861289136631
+        },
+        "f1": {
+          "mean": 0.595000924972461,
+          "std_dev": 0.008106447306236927
+        }
+      },
+      "training_seconds": {
+        "mean": 7.157973033333444,
+        "std_dev": 0.4002398039986392
+      },
+      "mia_calculation_seconds": {
+        "mean": 0.004484299999906701,
+        "std_dev": 0.0004338318456611978
+      },
+      "achieved_epsilon": null,
+      "formal_dp_guarantee": false
+    },
+    {
+      "name": "DP-SGD (epsilon=1)",
+      "model": "DP-SGD",
+      "run_ids": [
+        "E07",
+        "E08",
+        "E09"
+      ],
+      "number_of_runs": 3,
+      "model_seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_epsilon": 1,
+      "membership_inference": {
+        "member_mean_loss": {
+          "mean": 0.7862679349356331,
+          "std_dev": 0.00581792061157434
+        },
+        "non_member_mean_loss": {
+          "mean": 0.8542135629628839,
+          "std_dev": 0.005325702018097008
+        },
+        "loss_gap": {
+          "mean": 0.06794562802725072,
+          "std_dev": 0.0015283377980454568
+        },
+        "attack_roc_auc": {
+          "mean": 0.5056006113270959,
+          "std_dev": 0.00026714354216882585
+        }
+      },
+      "validation": {
+        "accuracy": {
+          "mean": 0.6874247057733296,
+          "std_dev": 0.0008493329061172647
+        },
+        "roc_auc": {
+          "mean": 0.7489946063411237,
+          "std_dev": 0.0012849665097956083
+        },
+        "precision": {
+          "mean": 0.7028389680027343,
+          "std_dev": 0.01202604105403357
+        },
+        "recall": {
+          "mean": 0.39798949051862004,
+          "std_dev": 0.014001876578519137
+        },
+        "f1": {
+          "mean": 0.507990936577799,
+          "std_dev": 0.008147531449575106
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.6749142804188676,
+          "std_dev": 0.0006996417788222738
+        },
+        "roc_auc": {
+          "mean": 0.7160070938037574,
+          "std_dev": 0.0011358828762633793
+        },
+        "precision": {
+          "mean": 0.6750618756540331,
+          "std_dev": 0.009252314604417843
+        },
+        "recall": {
+          "mean": 0.38336760338131143,
+          "std_dev": 0.0170158064257395
+        },
+        "f1": {
+          "mean": 0.48876912593638805,
+          "std_dev": 0.011336381469439213
+        }
+      },
+      "training_seconds": {
+        "mean": 16.0542584666667,
+        "std_dev": 0.314008565545914
+      },
+      "mia_calculation_seconds": {
+        "mean": 0.005022133333416908,
+        "std_dev": 0.0006573034789715734
+      },
+      "achieved_epsilon": {
+        "mean": 0.9929081691799877,
+        "std_dev": 0.0
+      },
+      "noise_multiplier": {
+        "mean": 3.203125,
+        "std_dev": 0.0
+      },
+      "privacy_budget_passed": true,
+      "delta": 1e-06,
+      "privacy_scope": "Fixed training partition only"
+    },
+    {
+      "name": "DP-SGD (epsilon=3)",
+      "model": "DP-SGD",
+      "run_ids": [
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "number_of_runs": 3,
+      "model_seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_epsilon": 3,
+      "membership_inference": {
+        "member_mean_loss": {
+          "mean": 0.8774734625515331,
+          "std_dev": 0.007373751421976188
+        },
+        "non_member_mean_loss": {
+          "mean": 0.9552590282277841,
+          "std_dev": 0.011340078832776476
+        },
+        "loss_gap": {
+          "mean": 0.07778556567625101,
+          "std_dev": 0.005153349734406733
+        },
+        "attack_roc_auc": {
+          "mean": 0.5054274061053411,
+          "std_dev": 0.00043968469185104566
+        }
+      },
+      "validation": {
+        "accuracy": {
+          "mean": 0.7103141506811231,
+          "std_dev": 0.002821487785680325
+        },
+        "roc_auc": {
+          "mean": 0.7601128699578308,
+          "std_dev": 0.0004155725303742406
+        },
+        "precision": {
+          "mean": 0.6785387153953132,
+          "std_dev": 0.00397695090669564
+        },
+        "recall": {
+          "mean": 0.5432944939456249,
+          "std_dev": 0.018008358600811993
+        },
+        "f1": {
+          "mean": 0.6032899982276736,
+          "std_dev": 0.010128249496569309
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.6896487813919007,
+          "std_dev": 0.0008025441606750826
+        },
+        "roc_auc": {
+          "mean": 0.7340735108023849,
+          "std_dev": 0.000676738555371684
+        },
+        "precision": {
+          "mean": 0.650184426262355,
+          "std_dev": 0.005839731166006146
+        },
+        "recall": {
+          "mean": 0.5087959789810372,
+          "std_dev": 0.016282180308518898
+        },
+        "f1": {
+          "mean": 0.5707093006917213,
+          "std_dev": 0.00821468120187898
+        }
+      },
+      "training_seconds": {
+        "mean": 16.563477600000017,
+        "std_dev": 0.32089305263437756
+      },
+      "mia_calculation_seconds": {
+        "mean": 0.005946866666514931,
+        "std_dev": 0.0008778790254558029
+      },
+      "achieved_epsilon": {
+        "mean": 2.994533547725997,
+        "std_dev": 0.0
+      },
+      "noise_multiplier": {
+        "mean": 1.34765625,
+        "std_dev": 0.0
+      },
+      "privacy_budget_passed": true,
+      "delta": 1e-06,
+      "privacy_scope": "Fixed training partition only"
+    },
+    {
+      "name": "DP-SGD (epsilon=5)",
+      "model": "DP-SGD",
+      "run_ids": [
+        "E13",
+        "E14",
+        "E15"
+      ],
+      "number_of_runs": 3,
+      "model_seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_epsilon": 5,
+      "membership_inference": {
+        "member_mean_loss": {
+          "mean": 0.8632244888367294,
+          "std_dev": 0.022875192769195925
+        },
+        "non_member_mean_loss": {
+          "mean": 0.9330131584222214,
+          "std_dev": 0.027335393205812873
+        },
+        "loss_gap": {
+          "mean": 0.06978866958549206,
+          "std_dev": 0.005656365773670906
+        },
+        "attack_roc_auc": {
+          "mean": 0.5051199494466437,
+          "std_dev": 0.0006380253280613238
+        }
+      },
+      "validation": {
+        "accuracy": {
+          "mean": 0.7100361412288018,
+          "std_dev": 0.002275605441165533
+        },
+        "roc_auc": {
+          "mean": 0.7610408434428372,
+          "std_dev": 0.00024616576408584344
+        },
+        "precision": {
+          "mean": 0.6744402106103621,
+          "std_dev": 0.00627007724265963
+        },
+        "recall": {
+          "mean": 0.551519305460361,
+          "std_dev": 0.016751476152454505
+        },
+        "f1": {
+          "mean": 0.6066718312334337,
+          "std_dev": 0.008371818289404127
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.6909461588360671,
+          "std_dev": 0.0011235618249450258
+        },
+        "roc_auc": {
+          "mean": 0.735577300169929,
+          "std_dev": 0.001147474025487262
+        },
+        "precision": {
+          "mean": 0.6489054830530161,
+          "std_dev": 0.005243708347997419
+        },
+        "recall": {
+          "mean": 0.5190769933744573,
+          "std_dev": 0.016568188950711393
+        },
+        "f1": {
+          "mean": 0.5766270883882149,
+          "std_dev": 0.008270237906525202
+        }
+      },
+      "training_seconds": {
+        "mean": 16.966066433333253,
+        "std_dev": 0.19363133412595757
+      },
+      "mia_calculation_seconds": {
+        "mean": 0.00527439999981046,
+        "std_dev": 4.3427986219143815e-05
+      },
+      "achieved_epsilon": {
+        "mean": 4.996317631422312,
+        "std_dev": 0.0
+      },
+      "noise_multiplier": {
+        "mean": 1.00341796875,
+        "std_dev": 0.0
+      },
+      "privacy_budget_passed": true,
+      "delta": 1e-06,
+      "privacy_scope": "Fixed training partition only"
+    },
+    {
+      "name": "DP-SGD (epsilon=10)",
+      "model": "DP-SGD",
+      "run_ids": [
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "number_of_runs": 3,
+      "model_seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_epsilon": 10,
+      "membership_inference": {
+        "member_mean_loss": {
+          "mean": 0.8324728153725717,
+          "std_dev": 0.024901859685778224
+        },
+        "non_member_mean_loss": {
+          "mean": 0.8933036249855603,
+          "std_dev": 0.034695501527826904
+        },
+        "loss_gap": {
+          "mean": 0.06083080961298859,
+          "std_dev": 0.010155867744475317
+        },
+        "attack_roc_auc": {
+          "mean": 0.5056122433600607,
+          "std_dev": 0.0002898646023675756
+        }
+      },
+      "validation": {
+        "accuracy": {
+          "mean": 0.711889537577611,
+          "std_dev": 0.0036707075007577448
+        },
+        "roc_auc": {
+          "mean": 0.7625535022022807,
+          "std_dev": 0.0006895614320280673
+        },
+        "precision": {
+          "mean": 0.6828823235850622,
+          "std_dev": 0.01614021230816917
+        },
+        "recall": {
+          "mean": 0.5421521590130226,
+          "std_dev": 0.017859923537759285
+        },
+        "f1": {
+          "mean": 0.604118342395628,
+          "std_dev": 0.005317408744671908
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.6922435362802335,
+          "std_dev": 0.0012118151080179815
+        },
+        "roc_auc": {
+          "mean": 0.7366436041105251,
+          "std_dev": 0.00036162216171263767
+        },
+        "precision": {
+          "mean": 0.6565507264025848,
+          "std_dev": 0.009804566485223968
+        },
+        "recall": {
+          "mean": 0.5067397761023532,
+          "std_dev": 0.019195306201777437
+        },
+        "f1": {
+          "mean": 0.5717380539359257,
+          "std_dev": 0.008838250764358301
+        }
+      },
+      "training_seconds": {
+        "mean": 17.88651149999987,
+        "std_dev": 0.8391376641186465
+      },
+      "mia_calculation_seconds": {
+        "mean": 0.0049628666668771375,
+        "std_dev": 0.0008897965913072843
+      },
+      "achieved_epsilon": {
+        "mean": 9.998778866367536,
+        "std_dev": 0.0
+      },
+      "noise_multiplier": {
+        "mean": 0.74615478515625,
+        "std_dev": 0.0
+      },
+      "privacy_budget_passed": true,
+      "delta": 1e-06,
+      "privacy_scope": "Fixed training partition only"
+    },
+    {
+      "name": "FedAvg",
+      "model": "FedAvg",
+      "run_ids": [
+        "E19",
+        "E20",
+        "E21"
+      ],
+      "number_of_runs": 3,
+      "model_seeds": [
+        42,
+        43,
+        44
+      ],
+      "target_epsilon": null,
+      "membership_inference": {
+        "member_mean_loss": {
+          "mean": 0.5644769551944167,
+          "std_dev": 0.0018412719414328087
+        },
+        "non_member_mean_loss": {
+          "mean": 0.582049900883303,
+          "std_dev": 0.0006044071645623556
+        },
+        "loss_gap": {
+          "mean": 0.01757294568888638,
+          "std_dev": 0.0017570576724142207
+        },
+        "attack_roc_auc": {
+          "mean": 0.5069007196582929,
+          "std_dev": 0.0008935286258149374
+        }
+      },
+      "validation": {
+        "accuracy": {
+          "mean": 0.7107774997683255,
+          "std_dev": 0.0009763371098927801
+        },
+        "roc_auc": {
+          "mean": 0.7670425899650204,
+          "std_dev": 0.0012743920127969435
+        },
+        "precision": {
+          "mean": 0.6779543229502938,
+          "std_dev": 0.016236560710654286
+        },
+        "recall": {
+          "mean": 0.5487777016221156,
+          "std_dev": 0.03462688338025717
+        },
+        "f1": {
+          "mean": 0.6058141396759511,
+          "std_dev": 0.014029960641034744
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.6966916875173755,
+          "std_dev": 0.0036777193648382003
+        },
+        "roc_auc": {
+          "mean": 0.7421699298548646,
+          "std_dev": 0.0005467417781752109
+        },
+        "precision": {
+          "mean": 0.6616512709044732,
+          "std_dev": 0.018870060797393236
+        },
+        "recall": {
+          "mean": 0.518848526387937,
+          "std_dev": 0.02968664541152528
+        },
+        "f1": {
+          "mean": 0.5809150951413667,
+          "std_dev": 0.010799412639422943
+        }
+      },
+      "training_seconds": {
+        "mean": 7.48968909999985,
+        "std_dev": 0.07921385439319487
+      },
+      "mia_calculation_seconds": {
+        "mean": 0.0052714333332914975,
+        "std_dev": 0.0003103653382488155
+      },
+      "achieved_epsilon": null,
+      "formal_dp_guarantee": false
+    }
+  ]
+}

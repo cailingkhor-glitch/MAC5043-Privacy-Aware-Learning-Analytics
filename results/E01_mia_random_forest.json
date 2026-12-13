@@ -1,0 +1,85 @@
+{
+  "run_id": "E01",
+  "source_experiment": "E01",
+  "evaluation_phase": "Phase 7",
+  "evaluation_type": "Controlled retraining",
+  "model": "Random Forest (non-private)",
+  "database": "mac5043_oulad_case_study",
+  "privacy": "Non-private",
+  "formal_dp_guarantee": false,
+  "random_seed": 42,
+  "split_seed": 42,
+  "n_estimators": 200,
+  "class_weight": "balanced",
+  "observation_window": "Day 0-60",
+  "records": 23977,
+  "training_records": 16783,
+  "validation_records": 3597,
+  "testing_records": 3597,
+  "features": [
+    "code_module",
+    "code_presentation",
+    "gender",
+    "region",
+    "highest_education",
+    "imd_band",
+    "age_band",
+    "disability",
+    "num_of_prev_attempts",
+    "studied_credits",
+    "date_registration",
+    "total_clicks",
+    "active_days",
+    "resources_accessed",
+    "clicks_day0_30",
+    "clicks_day31_60"
+  ],
+  "training_seconds": 3.8735232000003634,
+  "mia_calculation_seconds": 0.004078299999946466,
+  "validation": {
+    "accuracy": 0.713094245204337,
+    "roc_auc": 0.774496512405501,
+    "precision": 0.6666666666666666,
+    "recall": 0.5853324194653873,
+    "f1": 0.6233576642335766,
+    "confusion_matrix": [
+      [
+        1711,
+        427
+      ],
+      [
+        605,
+        854
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.7122602168473728,
+    "roc_auc": 0.765039550007662,
+    "precision": 0.6693290734824281,
+    "recall": 0.5743660041124058,
+    "f1": 0.6182220582810771,
+    "confusion_matrix": [
+      [
+        1724,
+        414
+      ],
+      [
+        621,
+        838
+      ]
+    ]
+  },
+  "membership_inference": {
+    "attack_method": "Loss-based MIA",
+    "attack_seed": 42,
+    "member_records": 3597,
+    "non_member_records": 3597,
+    "total_attack_records": 7194,
+    "member_mean_loss": 0.15820373281979966,
+    "non_member_mean_loss": 0.5584371666717827,
+    "loss_gap": 0.400233433851983,
+    "attack_roc_auc": 0.8739286260003065,
+    "chance_reference": 0.5
+  }
+}
