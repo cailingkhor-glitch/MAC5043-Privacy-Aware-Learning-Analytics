@@ -1,0 +1,174 @@
+{
+  "run_id": "E21",
+  "model": "FedAvg",
+  "database": "mac5043_oulad_case_study",
+  "privacy": "No formal DP",
+  "formal_dp_guarantee": false,
+  "deployment": "Local simulation",
+  "aggregation": "Sample-weighted FedAvg",
+  "random_seed": 44,
+  "split_seed": 42,
+  "partition_seed": 42,
+  "partition_strategy": "Random balanced IID approximation",
+  "observation_window": "Day 0-60",
+  "records": 23977,
+  "training_records": 16783,
+  "validation_records": 3597,
+  "testing_records": 3597,
+  "input_dimensions": 136,
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "trainable_parameters": 10881,
+  "preprocessing": "Fixed hashing and scaling",
+  "clients": 5,
+  "rounds": 10,
+  "local_epochs": 3,
+  "client_participation": 1.0,
+  "client_distribution": [
+    {
+      "client_id": 1,
+      "records": 3357,
+      "at_risk": 1366,
+      "not_at_risk": 1991,
+      "at_risk_rate": 0.4069109323801013
+    },
+    {
+      "client_id": 2,
+      "records": 3357,
+      "at_risk": 1418,
+      "not_at_risk": 1939,
+      "at_risk_rate": 0.4224009532320524
+    },
+    {
+      "client_id": 3,
+      "records": 3357,
+      "at_risk": 1360,
+      "not_at_risk": 1997,
+      "at_risk_rate": 0.4051236222817992
+    },
+    {
+      "client_id": 4,
+      "records": 3356,
+      "at_risk": 1332,
+      "not_at_risk": 2024,
+      "at_risk_rate": 0.39690107270560193
+    },
+    {
+      "client_id": 5,
+      "records": 3356,
+      "at_risk": 1330,
+      "not_at_risk": 2026,
+      "at_risk_rate": 0.3963051251489869
+    }
+  ],
+  "optimizer": "Adam",
+  "optimizer_reset_each_round": true,
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "loss_function": "BCEWithLogitsLoss",
+  "classification_threshold": 0.5,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "flower_version": "1.46.0",
+  "training_seconds": 7.393073200000117,
+  "training_history": [
+    {
+      "round": 1,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.6749452742844315
+    },
+    {
+      "round": 2,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.6478007348432009
+    },
+    {
+      "round": 3,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.6189299753061289
+    },
+    {
+      "round": 4,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5949137637285105
+    },
+    {
+      "round": 5,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5794801099599562
+    },
+    {
+      "round": 6,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5727637281724269
+    },
+    {
+      "round": 7,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5712050329416226
+    },
+    {
+      "round": 8,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.570000516192537
+    },
+    {
+      "round": 9,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.567718108714085
+    },
+    {
+      "round": 10,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5661307745453249
+    }
+  ],
+  "validation": {
+    "accuracy": 0.7117041979427301,
+    "roc_auc": 0.7684385040178345,
+    "precision": 0.6883928571428571,
+    "recall": 0.5284441398217957,
+    "f1": 0.5979061651803025,
+    "confusion_matrix": [
+      [
+        1789,
+        349
+      ],
+      [
+        688,
+        771
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.6994717820405894,
+    "roc_auc": 0.7427901461269715,
+    "precision": 0.6743542435424354,
+    "recall": 0.5010281014393421,
+    "f1": 0.5749115218246166,
+    "confusion_matrix": [
+      [
+        1785,
+        353
+      ],
+      [
+        728,
+        731
+      ]
+    ]
+  }
+}

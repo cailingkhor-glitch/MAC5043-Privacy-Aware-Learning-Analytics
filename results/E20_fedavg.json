@@ -1,0 +1,174 @@
+{
+  "run_id": "E20",
+  "model": "FedAvg",
+  "database": "mac5043_oulad_case_study",
+  "privacy": "No formal DP",
+  "formal_dp_guarantee": false,
+  "deployment": "Local simulation",
+  "aggregation": "Sample-weighted FedAvg",
+  "random_seed": 43,
+  "split_seed": 42,
+  "partition_seed": 42,
+  "partition_strategy": "Random balanced IID approximation",
+  "observation_window": "Day 0-60",
+  "records": 23977,
+  "training_records": 16783,
+  "validation_records": 3597,
+  "testing_records": 3597,
+  "input_dimensions": 136,
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "trainable_parameters": 10881,
+  "preprocessing": "Fixed hashing and scaling",
+  "clients": 5,
+  "rounds": 10,
+  "local_epochs": 3,
+  "client_participation": 1.0,
+  "client_distribution": [
+    {
+      "client_id": 1,
+      "records": 3357,
+      "at_risk": 1366,
+      "not_at_risk": 1991,
+      "at_risk_rate": 0.4069109323801013
+    },
+    {
+      "client_id": 2,
+      "records": 3357,
+      "at_risk": 1418,
+      "not_at_risk": 1939,
+      "at_risk_rate": 0.4224009532320524
+    },
+    {
+      "client_id": 3,
+      "records": 3357,
+      "at_risk": 1360,
+      "not_at_risk": 1997,
+      "at_risk_rate": 0.4051236222817992
+    },
+    {
+      "client_id": 4,
+      "records": 3356,
+      "at_risk": 1332,
+      "not_at_risk": 2024,
+      "at_risk_rate": 0.39690107270560193
+    },
+    {
+      "client_id": 5,
+      "records": 3356,
+      "at_risk": 1330,
+      "not_at_risk": 2026,
+      "at_risk_rate": 0.3963051251489869
+    }
+  ],
+  "optimizer": "Adam",
+  "optimizer_reset_each_round": true,
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "loss_function": "BCEWithLogitsLoss",
+  "classification_threshold": 0.5,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "flower_version": "1.46.0",
+  "training_seconds": 7.857504600000084,
+  "training_history": [
+    {
+      "round": 1,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.6734971690053377
+    },
+    {
+      "round": 2,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.6468215077389183
+    },
+    {
+      "round": 3,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.6181198093369737
+    },
+    {
+      "round": 4,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.596528042688415
+    },
+    {
+      "round": 5,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.582073634801459
+    },
+    {
+      "round": 6,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5751538844306897
+    },
+    {
+      "round": 7,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5719814573255972
+    },
+    {
+      "round": 8,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5705798105654047
+    },
+    {
+      "round": 9,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5688276774363711
+    },
+    {
+      "round": 10,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5672552108855803
+    }
+  ],
+  "validation": {
+    "accuracy": 0.7097581317764804,
+    "roc_auc": 0.7667479231196835,
+    "precision": 0.659247889485802,
+    "recall": 0.5887594242631939,
+    "f1": 0.6220130340333092,
+    "confusion_matrix": [
+      [
+        1694,
+        444
+      ],
+      [
+        600,
+        859
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.6925215457325549,
+    "roc_auc": 0.7417577168518232,
+    "precision": 0.6399682791435368,
+    "recall": 0.5531185743660041,
+    "f1": 0.5933823529411765,
+    "confusion_matrix": [
+      [
+        1684,
+        454
+      ],
+      [
+        652,
+        807
+      ]
+    ]
+  }
+}

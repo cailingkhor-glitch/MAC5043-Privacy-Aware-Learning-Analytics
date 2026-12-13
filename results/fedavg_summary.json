@@ -1,0 +1,197 @@
+{
+  "model": "FedAvg",
+  "run_ids": [
+    "E19",
+    "E20",
+    "E21"
+  ],
+  "number_of_runs": 3,
+  "model_seeds": [
+    42,
+    43,
+    44
+  ],
+  "split_seed": 42,
+  "partition_seed": 42,
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "clients": 5,
+  "rounds": 10,
+  "local_epochs": 3,
+  "client_participation": 1.0,
+  "aggregation": "Sample-weighted FedAvg",
+  "deployment": "Local simulation",
+  "privacy": "No formal DP",
+  "formal_dp_guarantee": false,
+  "secure_aggregation": false,
+  "partition_strategy": "Random balanced IID approximation",
+  "client_distribution": [
+    {
+      "client_id": 1,
+      "records": 3357,
+      "at_risk": 1366,
+      "not_at_risk": 1991,
+      "at_risk_rate": 0.4069109323801013
+    },
+    {
+      "client_id": 2,
+      "records": 3357,
+      "at_risk": 1418,
+      "not_at_risk": 1939,
+      "at_risk_rate": 0.4224009532320524
+    },
+    {
+      "client_id": 3,
+      "records": 3357,
+      "at_risk": 1360,
+      "not_at_risk": 1997,
+      "at_risk_rate": 0.4051236222817992
+    },
+    {
+      "client_id": 4,
+      "records": 3356,
+      "at_risk": 1332,
+      "not_at_risk": 2024,
+      "at_risk_rate": 0.39690107270560193
+    },
+    {
+      "client_id": 5,
+      "records": 3356,
+      "at_risk": 1330,
+      "not_at_risk": 2026,
+      "at_risk_rate": 0.3963051251489869
+    }
+  ],
+  "training_seconds": {
+    "mean": 7.558149200000116,
+    "std_dev": 0.2597062750007129
+  },
+  "initial_training_loss": {
+    "mean": 0.6791696340115767,
+    "std_dev": 0.008601430525053912
+  },
+  "final_training_loss": {
+    "mean": 0.5669274156327301,
+    "std_dev": 0.0006935067290635669
+  },
+  "validation": {
+    "accuracy": {
+      "mean": 0.7107774997683255,
+      "std_dev": 0.0009763371098927801
+    },
+    "roc_auc": {
+      "mean": 0.7670425899650204,
+      "std_dev": 0.0012743920127969435
+    },
+    "precision": {
+      "mean": 0.6779543229502938,
+      "std_dev": 0.016236560710654286
+    },
+    "recall": {
+      "mean": 0.5487777016221156,
+      "std_dev": 0.03462688338025717
+    },
+    "f1": {
+      "mean": 0.6058141396759511,
+      "std_dev": 0.014029960641034744
+    }
+  },
+  "test": {
+    "accuracy": {
+      "mean": 0.6966916875173755,
+      "std_dev": 0.0036777193648382003
+    },
+    "roc_auc": {
+      "mean": 0.7421699298548646,
+      "std_dev": 0.0005467417781752109
+    },
+    "precision": {
+      "mean": 0.6616512709044732,
+      "std_dev": 0.018870060797393236
+    },
+    "recall": {
+      "mean": 0.518848526387937,
+      "std_dev": 0.02968664541152528
+    },
+    "f1": {
+      "mean": 0.5809150951413667,
+      "std_dev": 0.010799412639422943
+    }
+  },
+  "round_history": [
+    {
+      "round": 1,
+      "weighted_local_training_loss": {
+        "mean": 0.6791696340115767,
+        "std_dev": 0.008601430525053912
+      }
+    },
+    {
+      "round": 2,
+      "weighted_local_training_loss": {
+        "mean": 0.6511527601785194,
+        "std_dev": 0.0066719029860580785
+      }
+    },
+    {
+      "round": 3,
+      "weighted_local_training_loss": {
+        "mean": 0.6245314185811228,
+        "std_dev": 0.010411491984589008
+      }
+    },
+    {
+      "round": 4,
+      "weighted_local_training_loss": {
+        "mean": 0.6021340920234463,
+        "std_dev": 0.011137254889333705
+      }
+    },
+    {
+      "round": 5,
+      "weighted_local_training_loss": {
+        "mean": 0.5860733052784556,
+        "std_dev": 0.009264890560439082
+      }
+    },
+    {
+      "round": 6,
+      "weighted_local_training_loss": {
+        "mean": 0.577003010616333,
+        "std_dev": 0.005406454611388739
+      }
+    },
+    {
+      "round": 7,
+      "weighted_local_training_loss": {
+        "mean": 0.5726823730689795,
+        "std_dev": 0.0019259563039733228
+      }
+    },
+    {
+      "round": 8,
+      "weighted_local_training_loss": {
+        "mean": 0.5708911919576133,
+        "std_dev": 0.0010805561297979036
+      }
+    },
+    {
+      "round": 9,
+      "weighted_local_training_loss": {
+        "mean": 0.5687380925461056,
+        "std_dev": 0.0009782726258477955
+      }
+    },
+    {
+      "round": 10,
+      "weighted_local_training_loss": {
+        "mean": 0.5669274156327301,
+        "std_dev": 0.0006935067290635669
+      }
+    }
+  ]
+}
