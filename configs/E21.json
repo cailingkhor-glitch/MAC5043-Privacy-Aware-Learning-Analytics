@@ -10,7 +10,7 @@
   "local_epochs": 3,
   "privacy": "No formal DP",
   "deployment": "Local simulation",
-  "status": "Planned",
+  "status": "Completed",
   "partition_seed": 42,
   "partition_strategy": "Random balanced IID approximation",
   "client_participation": 1.0,

@@ -2,13 +2,9 @@
 
 ## 1. Scope
 
-This assessment considers the proposed deployment of a Privacy-Aware Learning Analytics Data Management Framework within a Malaysian private higher education institution.
+This assessment considers the proposed deployment of a Privacy-Aware Learning Analytics Data Management Framework within a Malaysian private higher education institution. The research prototype uses the de-identified Open University Learning Analytics Dataset (OULAD) to evaluate academic risk prediction using Random Forest, Matched Neural Network, Differentially Private Stochastic Gradient Descent (DP-SGD) and Federated Averaging (FedAvg).
 
-The current research prototype uses the de-identified Open University Learning Analytics Dataset (OULAD) to evaluate academic risk prediction using Random Forest, Matched Neural Network, Differentially Private Stochastic Gradient Descent (DP-SGD) and Federated Averaging (FedAvg).
-
-The framework processes student demographic, registration, assessment and Virtual Learning Environment (VLE) interaction records within a defined Day-60 observation window.
-
-This assessment incorporates the technical evidence obtained during the Case Study and does not constitute institutional approval for real-world deployment.
+The local PostgreSQL and Python environment processes demographic, registration, assessment and Virtual Learning Environment (VLE) records. Day-60 predictors are derived from student attributes, registration and learning activity; final academic outcomes are used to construct prediction labels. The assessment covers research processing, model training, membership inference evaluation and conditional disclosure of aggregate results. It does not constitute institutional approval. Malaysian PDPA provides the local regulatory context; GDPR is a comparative framework subject to its territorial applicability.
 
 ## 2. DPIA Screening
 
@@ -22,36 +18,33 @@ This assessment incorporates the technical evidence obtained during the Case Stu
 | Innovative technology | Yes |
 | Significant automated decisions | Not intended |
 
-A full DPIA is proposed due to the combined risks of student profiling, systematic monitoring and educational data integration.
+A full institutional DPIA is proposed due to the combined risks of student profiling, systematic monitoring and educational data integration.
 
 ## 3. Necessity and Proportionality
 
-The framework uses a defined Day-60 observation window to support early identification of academically at-risk students.
+The Day-60 observation window supports early identification of academically at-risk students. The modelling dataset contains 23,977 unique students, split into 16,783 training, 3,597 validation and 3,597 testing records. The fixed split seed is 42.
 
-The modelling dataset contains 23,977 selected student records, divided into:
+SQL and preprocessing verification reported zero duplicate students, missing or invalid labels, overlapping split records, inconsistent click totals and invalid registration dates. All five relational integrity checks returned zero invalid records. VLE predictors are restricted to days 0–60. The neural preprocessing produces 136 encoded features from 16 original predictors.
 
-- Training: 16,783 records.
-- Validation: 3,597 records.
-- Testing: 3,597 records.
+Student identifiers are retained for internal linkage and integrity verification but excluded from predictors. Original final outcomes are also excluded from predictors; the derived binary at_risk label is used for supervised learning. The restricted analyst view contains 16 predictors and the binary label, without direct student identifiers or original outcomes.
 
-Student identifiers are retained for internal record linkage and integrity verification but excluded from model predictors.
-
-Disability-related information and other potentially sensitive attributes require separate necessity, legal and ethical assessment before institutional deployment.
-
-Predictions are intended to support academic intervention and human decision-making rather than automatically determine consequential student outcomes.
+Disability-related information and other potentially sensitive attributes require separate necessity, legal and ethical assessment. Predictor approval remains outstanding. The analyst view is not anonymous. Predictions are intended to support human academic intervention rather than automatically determine consequential student outcomes.
 
 ## 4. Implemented Privacy Engineering Measures
 
-| Privacy measure | Case study implementation |
+| Privacy measure | Case study implementation and verification |
 |---|---|
-| Data minimisation | Defined Day-60 observation window and selected predictors |
-| Identifier exclusion | Student identifiers excluded from model predictors |
-| Dataset integrity | Student-level uniqueness and dataset validation checks |
+| Data minimisation | Day-60 window, selected predictors and SQL runtime checks |
+| Identifier exclusion | Student IDs and original outcomes excluded from predictors |
+| Dataset integrity | Student uniqueness, split separation and relational integrity verified |
+| Database access control | Restricted NOLOGIN roles; analyst view SELECT only; 10/10 predefined unauthorised operations rejected |
 | Differential privacy | DP-SGD with epsilon targets of 1, 3, 5 and 10 |
-| Privacy accounting | RDP accountant, gradient clipping and Poisson sampling |
+| Privacy accounting | RDP, clipping, Poisson sampling and retrospective reconstruction of 24 runs |
 | Federated learning | Five simulated clients and sample-weighted FedAvg |
 | Membership privacy evaluation | Loss-based membership inference across 21 experiments |
 | Credential handling | Environment variables and runtime password entry |
+| Restricted storage | Data directory ACL reviewed; dataset and model exclusion rules configured; partial verification |
+| Retention and disposal | Proposed schedules and controlled disposal documented in ROPA |
 | Publication controls | Preliminary sensitive information scans and conditional release review |
 
 ## 5. Experimental Privacy Evidence
@@ -65,9 +58,7 @@ Predictions are intended to support academic intervention and human decision-mak
 | 5 | 4.996318 | 0.000001 | Passed |
 | 10 | 9.998779 | 0.000001 | Passed |
 
-All twelve DP-SGD membership evaluation runs satisfied their respective target privacy budgets.
-
-The designated epsilon = 1 configuration satisfied the research-specific PR3 acceptance criterion.
+All 12 original and 12 controlled-retraining DP-SGD result files satisfied their respective target budgets in retrospective accounting verification. The designated epsilon = 1 configuration satisfies PR3. PR4 reconstruction reproduced all 720 recorded epoch accounting values, using 66 steps per epoch, 30 epochs and 1,980 reconstructed steps per run. These steps were reconstructed from recorded parameters and were not independently logged during historical training.
 
 ### 5.2 Membership Inference Evaluation
 
@@ -81,92 +72,102 @@ The designated epsilon = 1 configuration satisfied the research-specific PR3 acc
 | DP-SGD (epsilon = 10) | 0.505612 |
 | FedAvg | 0.506901 |
 
-All 21 membership inference evaluations were completed.
+All 21 membership inference evaluations were completed. All three epsilon = 1 experiments satisfied the PR5 research-specific attack ROC-AUC threshold of 0.55 or below. Random Forest exhibited substantial empirical membership leakage, whereas DP-SGD and FedAvg showed near-chance discrimination under the selected loss-based attack. Near-chance performance does not establish immunity against alternative attacks.
 
-The three epsilon = 1 experiments satisfied the PR5 research-specific attack ROC-AUC threshold of 0.55 or below.
+### 5.3 Database Access Control Verification (PR1)
 
-Random Forest demonstrated substantial empirical membership leakage, whereas the DP-SGD and FedAvg configurations demonstrated near-chance membership discrimination under the selected loss-based attack.
+The administrator created restricted roles mac5043_analyst and mac5043_unauthorised. The analyst was granted SELECT access to public.day60_analyst_view, while direct access to raw tables and the original modelling view was restricted.
 
-Near-chance attack performance does not establish immunity against alternative attacks.
+| Verification | Observed result |
+|---|---|
+| Authorised analyst read | 23,977 records accessible |
+| Analyst view columns | 17; no id_student or final_result |
+| Analyst INSERT, UPDATE, DELETE and public schema CREATE privileges | Absent |
+| Predefined unauthorised operations rejected | 10/10 |
+| Rejection rate | 100% |
+| PR1 | Passed within simulated role-testing scope |
+
+Tests used SET ROLE within an administrative session, not independent authenticated accounts. Existing training scripts were not demonstrated to operate under the restricted analyst role.
+
+### 5.4 Storage and Retention Evidence (PR6–PR7)
+
+The data directory ACL listed SYSTEM, Administrators and the local account with full control. Only data/README.md was tracked under data/. Git exclusion rules cover dataset files in designated directories, credential files and common trained model artefacts. Individual file permissions, database storage, model storage, encryption, backup recovery and historical repository disclosure have not been fully verified. PR6 remains partially verified.
+
+The ROPA documents processing purposes, proposed retention periods and controlled disposal arrangements. Actual disposal and institutional approval remain pending. PR7 is documented; operational verification is outstanding.
 
 ## 6. Privacy Risk Assessment
 
 | Privacy risk | Initial risk | Mitigation and available evidence | Estimated residual risk |
 |---|---|---|---|
-| Unauthorised access | High | PostgreSQL access controls and runtime credential handling; access-control evidence requires final review | Medium |
-| Re-identification | High | De-identified research dataset, identifier exclusion and data minimisation | Medium |
-| Membership inference | High | DP-SGD accounting and completed empirical membership evaluation | Medium |
+| Unauthorised access | High | Restricted analyst view, role permissions, successful authorised read and 10/10 negative tests | Medium; independent authentication and storage controls pending |
+| Re-identification | High | De-identified source data, identifier exclusion and minimised view | Medium; demographic linkage risk remains |
+| Membership inference | High | DP-SGD accounting and completed empirical evaluation; Random Forest leakage observed | Medium for evaluated DP mechanisms; high for unrestricted Random Forest release |
 | Federated model-update leakage | High | Local simulation and exclusion of individual client updates from proposed publication | High for deployment without additional safeguards |
 | Algorithmic bias | High | Proposed subgroup evaluation and human oversight | High pending verification |
 | Incorrect predictions | Medium | Predictive performance evaluation and proposed human review | Medium |
 | Excessive retention | Medium | Proposed retention and controlled disposal procedures | Medium pending implementation verification |
-| Aggregate information leakage | High | Preliminary sensitive information review and conditional publication | Medium pending final disclosure review |
+| Aggregate information leakage | High | Preliminary information review and conditional publication | Medium pending final disclosure review |
+| Storage or backup exposure | High | Data directory ACL and Git exclusions reviewed | Medium to high pending encryption, file-level and backup verification |
 
-Residual risk ratings are provisional research assessments rather than verified institutional risk acceptance decisions.
+Residual ratings are provisional qualitative research assessments, not measured probabilities or institutional risk acceptance decisions. No unresolved risk is deemed accepted for production deployment.
 
 ## 7. Privacy Guarantee Boundaries
 
-The DP-SGD accounting results apply to individual training mechanisms under the stated fixed training partition and student-level privacy assumptions.
+The DP-SGD accounting results apply to individual training mechanisms under the stated fixed training partition and student-level privacy assumptions. They do not establish an end-to-end guarantee for all data preparation, selection or publication activities. The individual epsilon values do not represent cumulative privacy expenditure across all runs. Composition must be considered where multiple outputs concerning the same protected data are released.
 
-The individual epsilon values do not represent the cumulative privacy expenditure of all experimental runs.
-
-Membership inference statistics calculated directly from training and testing records are not formally differentially private releases.
-
-FedAvg is implemented as a local simulation without formal differential privacy or secure aggregation. Its membership inference evaluation targets the final global model rather than individual client models or intermediate updates.
-
-Cryptographically secure randomness remains disabled during DP-SGD experimentation.
+Membership inference statistics calculated directly from training and testing records are not formally differentially private releases. FedAvg is a local simulation without formal differential privacy or secure aggregation; the attack targets the final global model, not intermediate updates or client models. Cryptographically secure randomness remains disabled during DP-SGD experimentation.
 
 Additional privacy, security and governance measures are required before production deployment.
 
 ## 8. Publication and Disclosure Review
 
-A preliminary privacy release review has been conducted covering:
+The preliminary privacy release review covered 21 membership inference JSON files, one aggregate statistical summary and six Python implementation scripts. Subsequent comparative analysis produced two comparative result files, eight PNG figures and seven research tables (15 table files including the combined Markdown document). These new outputs require final disclosure review before public release.
 
-- Twenty-one membership inference result files.
-- One aggregate statistical summary.
-- Six Python implementation scripts.
-
-Raw student records, individual predictions, membership scores, database credentials and trained model weights are excluded from the proposed public release.
-
-Publication of aggregate experimental results remains conditional on dataset licensing, institutional requirements and residual disclosure risk assessment.
-
-Detailed release decisions are documented in `privacy_release_review.md`.
+Raw student records, individual predictions, membership scores, database credentials, local database files, trained model weights and individual client updates are excluded from the proposed public release. Source code and aggregate results may be considered for publication only following licensing, institutional and residual disclosure risk assessment. Preliminary keyword scans are not an exhaustive security audit. Detailed release decisions are documented in `privacy_release_review.md`.
 
 ## 9. Review and Approval
 
-The experimental findings provide evidence supporting the feasibility of the proposed privacy engineering measures.
+The experimental findings support the feasibility of the proposed privacy engineering measures but do not establish full compliance with the Malaysian PDPA or GDPR. Before real-world deployment, the institution must establish applicable lawful processing conditions, justify sensitive predictors, complete security and fairness assessments, provide applicable student rights procedures, verify retention and disposal and obtain governance approval.
 
-However, the successful completion of experimental privacy acceptance criteria does not establish full compliance with the Malaysian Personal Data Protection Act or the GDPR.
-
-Before real-world deployment, the institution must establish applicable lawful processing conditions, complete outstanding security and fairness assessments, verify retention and disposal procedures, and obtain appropriate governance approval.
-
-Unresolved high risks must be escalated before deployment. Regulatory consultation should be considered where legally applicable.
-
-The DPIA must be reviewed following significant changes to the framework, processing purposes, data categories or deployment environment.
+Unresolved high risks must be escalated before deployment. Regulatory consultation should be considered where legally applicable. The DPIA must be reviewed following significant changes to processing purposes, data categories, risks or deployment environment.
 
 ## 10. Verification Status
 
-- Experimental privacy accounting: Completed.
-- Membership inference evaluation: Completed.
-- Preliminary publication risk review: Completed.
-- Full organisational compliance verification: Pending.
-- Institutional DPIA approval: Not obtained.
-- Production deployment approval: Not obtained.
+| Requirement | Status |
+|---|---|
+| PR1 — Database access control | Passed within simulated role-testing scope |
+| PR2 — Data minimisation | Technical checks passed; predictor necessity and approval pending |
+| PR3 — Privacy budget | Passed within stated assumptions |
+| PR4 — Privacy accounting | Reconstruction verified; direct historical step logging absent |
+| PR5 — Membership inference | Passed within defined experimental scope |
+| PR6 — Restricted storage | Partially verified |
+| PR7 — Retention and disposal | Documented; operational verification and approval pending |
+| Preliminary publication review | Completed for original reviewed scope; final review pending |
+| Full organisational compliance | Pending |
+| Institutional DPIA approval | Not obtained |
+| Production deployment approval | Not obtained |
 
-This document represents an updated research-level DPIA supported by experimental evidence.
+This research-level DPIA records completed technical evidence and outstanding operational requirements. It is not a legal certification.
 
 ## 11. References
 
 1. GDPR, Articles 35 and 36. https://eur-lex.europa.eu/eli/reg/2016/679/oj
-2. Malaysian Personal Data Protection Act 2010.
+2. Malaysian Personal Data Protection Act 2010 (Act 709).
 3. Personal Data Protection (Amendment) Act 2024.
 4. National Institute of Standards and Technology (2025). Guidelines for Evaluating Differential Privacy Guarantees. NIST SP 800-226. https://doi.org/10.6028/NIST.SP.800-226
-5. MAC5043 Assignment 2, Section 6.5, Tables 6.7 and 6.8.
+5. MAC5043 Assignment 2, Section 6.5, Tables 6.7 and 6.8 (existing project reference, not independently rechecked in this revision).
 
 ## 12. Supporting Experimental Evidence
 
 - `results/dp_sgd_summary.json`
 - `results/fedavg_summary.json`
 - `results/mia_summary.json`
+- `results/comparative_summary.json`
+- `results/comparative_results.csv`
+- `results/figures/`
+- `results/tables/final_research_tables.md`
 - `compliance/privacy_release_review.md`
 - `compliance/verification_checklist.md`
+- `compliance/ROPA.md`
+
+Supporting local evidence screenshots: Phase9_02a_Data_Minimisation_Verification.png; Phase9_02b_SQL_Data_Minimisation_and_Integrity.png; Phase9_03f_Authorised_Analyst_Access.png; Phase9_03g_Unauthorised_Access_Verification.png; Phase9_04a_Restricted_Data_Storage.png (proposed evidence filenames; actual saved locations to be confirmed by researcher).

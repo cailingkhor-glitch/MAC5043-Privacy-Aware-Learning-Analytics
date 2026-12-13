@@ -27,9 +27,9 @@ The checklist distinguishes implemented technical controls, experimental verific
 | C01 | PDPA General Principle, Section 6 | Establish lawful processing purposes and assess sensitive personal data | Documented; institutional verification pending |
 | C02 | PDPA Notice and Choice, Section 7 | Establish an appropriate privacy notice and applicable notice procedures | Pending |
 | C03 | PDPA Disclosure, Section 8 | Restrict unauthorised disclosure and review proposed information releases | Partially verified |
-| C04 | PDPA Security, Section 9 | Implement database access restrictions and protected storage | Partially verified; access-control evidence review required |
+| C04 | PDPA Security, Section 9 | Implement database access restrictions and protected storage | Partially verified; restricted-role tests passed (10/10); storage and encryption verification incomplete |
 | C05 | PDPA Retention, Section 10 | Establish retention periods and verify controlled disposal | Documented; operational verification pending |
-| C06 | PDPA Data Integrity, Section 11 | Perform dataset validation and resolve key or relationship violations | Partially verified through dataset integrity checks |
+| C06 | PDPA Data Integrity, Section 11 | Perform dataset validation and resolve key or relationship violations | Technical integrity checks passed within the experimental scope |
 | C07 | PDPA Access, Section 12 | Establish authorised access and correction procedures | Pending |
 | C08 | PDPA Amendment Act 2024 | Assess applicable breach response, DPO, portability, processor security and transfer obligations | Documented at planning level; verification pending |
 | C09 | GDPR Article 5 | Apply purpose limitation, data minimisation, accuracy, security and accountability | Partially verified |
@@ -44,13 +44,13 @@ The checklist distinguishes implemented technical controls, experimental verific
 
 | ID | Original acceptance criterion | Available evidence | Status |
 |---|---|---|---|
-| PR1 | Reject 100% of predefined unauthorised database operations | Database permission test evidence requires final review | Pending verification |
-| PR2 | Exclude student identifiers and unapproved attributes from predictors, with at most one selected record per student | Identifier exclusion and student-level uniqueness checks completed; full predictor approval requires review | Partially verified |
+| PR1 | Reject 100% of predefined unauthorised database operations | Authorised analyst read of 23,977 records; 10/10 predefined unauthorised operations rejected (100%) | Passed within simulated role-testing scope |
+| PR2 | Exclude student identifiers and unapproved attributes from predictors, with at most one selected record per student | 23,977 unique students; zero duplicate students, missing or invalid labels, overlapping split records and observed SQL consistency violations; 16 predictors; identifiers and original outcomes excluded | Technical checks passed; predictor necessity and approval pending |
 | PR3 | Verify achieved epsilon does not exceed 1 at delta = 0.000001 for the designated DP-SGD experiment | Achieved epsilon = 0.992908 | Passed |
-| PR4 | Record epsilon, delta, clipping norm, noise multiplier, sampling settings, training steps and accounting method | DP-SGD accounting parameters recorded; exact training-step evidence requires confirmation | Partially verified |
+| PR4 | Record epsilon, delta, clipping norm, noise multiplier, sampling settings, training steps and accounting method | 24/24 original and retraining files and 720 epoch accounting values reproduced; 1,980 reconstructed steps per run | Reconstruction verified; direct historical step logging absent |
 | PR5 | Record membership inference ROC-AUC for every applicable model and seed; assess the epsilon = 1 threshold of 0.55 or below | All 21 evaluations completed; all three epsilon = 1 experiments satisfied the threshold | Passed |
-| PR6 | Verify restricted access to student-level data and model artefacts | Git ignore rules and preliminary disclosure checks completed; operational access restrictions require additional verification | Partially verified |
-| PR7 | Document processing purposes, retention periods and disposal procedures | Updated ROPA and proposed disposal arrangements documented | Documented; operational verification pending |
+| PR6 | Verify restricted access to student-level data and model artefacts | Restricted-role access tests passed; data directory ACL reviewed; only data/README.md tracked under data/; dataset and model exclusion rules configured; individual file, model storage and database storage permissions not fully verified | Partially verified |
+| PR7 | Document processing purposes, retention periods and disposal procedures | ROPA records purposes, proposed retention periods and controlled disposal arrangements | Documented; operational verification and approval pending |
 
 ## 5. Dataset and Feature Verification
 
@@ -65,6 +65,14 @@ The checklist distinguishes implemented technical controls, experimental verific
 | Student identifiers as predictors | Excluded |
 | Final outcome labels as predictors | Excluded |
 | Fixed dataset split seed | 42 |
+| Unique students | 23,977 |
+| Duplicate students | 0 |
+| Missing or invalid binary labels | 0 |
+| Invalid active-day counts, inconsistent click totals and late registrations | 0 for each tested condition |
+| Relational integrity violations | 0 across five checks |
+| Overlapping split records | 0 |
+| Original / encoded input features | 16 / 136 |
+| Neural preprocessing | Fixed transformations |
 
 The implemented dataset controls support data minimisation and integrity objectives. However, the necessity and appropriateness of all potentially sensitive predictors require separate institutional assessment.
 
@@ -79,7 +87,7 @@ The implemented dataset controls support data minimisation and integrity objecti
 | 5 | 4.996318 | 0.000001 | 1.003418 | Passed |
 | 10 | 9.998779 | 0.000001 | 0.746155 | Passed |
 
-All twelve DP-SGD membership evaluation runs satisfied their respective target privacy budgets.
+All twelve original and twelve controlled retraining DP-SGD runs satisfied their respective target budgets, as verified by retrospective RDP reconstruction.
 
 ### 6.2 Privacy Mechanism Settings
 
@@ -92,6 +100,9 @@ All twelve DP-SGD membership evaluation runs satisfied their respective target p
 | Poisson sampling | Enabled |
 | Training epochs | 30 |
 | Configured batch size | 256 |
+| Sampling rate | 1/66 (approximately 0.015152) |
+| Reconstructed steps per epoch | 66 |
+| Reconstructed accounting steps per run | 1,980 |
 | Delta | 0.000001 |
 | Secure randomness | Disabled for research experimentation |
 
@@ -99,7 +110,7 @@ The designated epsilon = 1 configuration satisfies PR3.
 
 The reported privacy expenditure applies to each individual training mechanism under the stated assumptions. It does not represent cumulative privacy expenditure across all experimental runs.
 
-Exact training-step verification remains outstanding under PR4.
+Retrospective RDP accounting reproduced all 24 result files and all 720 epoch-level epsilon values within a numerical tolerance of 1e-8. Historical optimiser steps were reconstructed from the recorded settings and training loop, not directly logged. The original direct-logging requirement therefore remains a limitation. The RDP warning about the largest alpha indicates potential for a tighter bound; the original settings were retained. No retraining was performed. The fixed-partition scope excludes end-to-end guarantees for label-stratified partitioning and other unaccounted processing.
 
 ## 7. Membership Inference Verification
 
@@ -167,6 +178,9 @@ The federated learning experiments demonstrate the feasibility of simulated dist
 |---|---|
 | Membership inference JSON files | 21 available |
 | Statistical summary JSON | Available |
+| Comparative analysis | Seven configurations compared; original and retraining results separated |
+| Research figures | Eight PNG files generated at 300 DPI |
+| Research tables | Seven tables; 15 CSV/Markdown files generated |
 | Sensitive JSON field scan | No specified sensitive fields detected |
 | Source code keyword scan | Six matches reviewed |
 | Hardcoded credentials in reviewed matches | None detected |
@@ -186,12 +200,13 @@ Public disclosure remains subject to applicable dataset licensing, institutional
 
 The following activities require further implementation or supporting evidence before institutional deployment:
 
-- Database permission and unauthorised access verification.
+- Independent login testing and integration of least-privilege access into existing training scripts, which still use the administrator account.
+- Recursive file permissions, model artefact and database storage verification, and repository history disclosure review.
 - Encryption and backup restoration verification.
 - Retention and secure disposal testing.
 - Assessment of student access and correction procedures.
 - Fairness and subgroup performance evaluation.
-- Verification of exact DP-SGD training steps.
+- Direct logging of optimiser/accounting steps in future runs (historical accounting reconstructed successfully).
 - Assessment of applicable breach notification and DPO obligations.
 - Lawful processing and sensitive-data assessment.
 - Final disclosure and international transfer review.
@@ -201,9 +216,9 @@ The following activities require further implementation or supporting evidence b
 
 The Case Study completed all 21 original model training experiments and all 21 membership inference evaluations.
 
-The experimental evidence satisfies the designated PR3 and PR5 privacy acceptance criteria.
+The experimental evidence satisfies PR1, PR3 and PR5 within their defined research scopes. PR1 rejected ten of ten predefined operations using SET ROLE in an administrator session; the analyst was able to read the approved 17-column view containing 23,977 records.
 
-PR2, PR4 and PR6 are partially verified. PR1 requires further evidence review. PR7 is documented, but operational verification remains outstanding.
+PR2 technical checks passed, but predictor necessity and approval remain outstanding, especially disability-related information. PR4 accounting reconstruction passed for 24 runs and 720 epoch values, but direct historical step logging was absent. PR6 remains partially verified. PR7 is documented; actual disposal and institutional approval remain outstanding. The analyst view retains student-level demographic and behavioural data and is not anonymous.
 
 These findings demonstrate progress towards the proposed privacy engineering objectives. They do not establish full legal compliance, institutional approval or production readiness.
 
@@ -218,6 +233,14 @@ The differential privacy and membership inference thresholds are research-specif
 | `results/dp_sgd_summary.json` | Original DP-SGD experiments and privacy accounting |
 | `results/fedavg_summary.json` | Federated learning performance |
 | `results/mia_summary.json` | Membership privacy and controlled retraining results |
+| `results/comparative_summary.json` | Comparative analysis |
+| `results/comparative_results.csv` | Comparative results |
+| `results/figures/` | Eight research figures |
+| `results/tables/` | Seven research tables |
+| Phase9_01a and Phase9_01b screenshots | E07 and cross-experiment accounting reconstruction |
+| Phase9_02a and Phase9_02b screenshots | Shared preprocessing and SQL integrity checks |
+| Phase9_03a through Phase9_03g screenshots | Baseline permissions, role/view configuration and positive/negative access tests |
+| Phase9_04a screenshot | Data folder ACL and Git exclusion evidence |
 | `compliance/DPIA.md` | Privacy impact and residual risk assessment |
 | `compliance/ROPA.md` | Processing activities and retention arrangements |
 | `compliance/privacy_release_review.md` | Preliminary disclosure verification |
@@ -229,4 +252,3 @@ The differential privacy and membership inference thresholds are research-specif
 3. General Data Protection Regulation (EU) 2016/679. https://eur-lex.europa.eu/eli/reg/2016/679/oj
 4. National Institute of Standards and Technology (2025). Guidelines for Evaluating Differential Privacy Guarantees. NIST SP 800-226. https://doi.org/10.6028/NIST.SP.800-226
 5. MAC5043 Assignment 2, Section 6.0 and Appendix 3.
-
