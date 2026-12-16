@@ -1,4 +1,3 @@
-
 # Legal, Regulatory and Ethical Compliance
 
 ## Purpose
@@ -19,29 +18,43 @@ The assessment considers a hypothetical Malaysian private higher education insti
 
 | File | Purpose |
 |---|---|
-| ROPA.md | Record of Processing Activities |
-| DPIA.md | Data Protection Impact Assessment |
-| verification_checklist.md | Compliance requirements, acceptance criteria and verification evidence |
-| privacy_release_review.md | Disclosure risk assessment and conditional release decisions |
+| [ROPA.md](ROPA.md) | Record of Processing Activities |
+| [DPIA.md](DPIA.md) | Data Protection Impact Assessment |
+| [verification_checklist.md](verification_checklist.md) | Compliance requirements, acceptance criteria and verification evidence |
+| [privacy_release_review.md](privacy_release_review.md) | Disclosure risk assessment and conditional release decisions |
 | tests/ | Technical compliance verification scripts |
 | logs/ | Sanitised verification results and historical supporting evidence |
+| ../tests/ | Privacy control unit and integration tests |
 
 ## Implementation Status
 
 The original compliance assessment and verification plan are documented in Section 6.0 and Appendix 3 of the Assignment 2 report.
 
-The final case study extends the original plan through completed experimental implementation and technical verification.
+The final case study extends the original plan through completed experimental implementation and technical verification. The following status reflects evidence available on 16 December 2026.
 
 ### Completed Experimental Activities
 
-- 35 original model training experiments.
-- 35 membership inference evaluations using controlled retraining.
-- Seven model configurations with five model seeds (42, 43, 44, 45 and 46).
-- Verification of 70 individual experimental result files.
+- 35 original model training experiments and 35 membership inference evaluations using controlled retraining.
+- Seven model configurations with five model seeds (42, 43, 44, 45 and 46); 70 individual experimental result files verified.
 - Differential privacy experiments with epsilon targets of 1, 3, 5 and 10.
-- Retrospective RDP accounting verification of 40 DP-SGD result files and 1,200 epoch-level epsilon values, with maximum absolute error of 0.0.
+- Retrospective RDP accounting verification of 40 DP-SGD result files and 1,200 epoch-level epsilon values, with maximum absolute error of 0.0 at tolerance 1e-8.
 - Simulated federated learning using five clients and ten communication rounds.
-- Generation of five statistical summaries, seven research tables and eight research figures.
+- Five expanded statistical summaries, eight research figures and nine individual research tables (19 CSV/Markdown files including the earlier seven-table combined document).
+- Three exploratory threshold tests and nine direct paired comparisons using two-sided Wilcoxon signed-rank tests and Holm correction. No comparison was significant at alpha = 0.05; five pairs provide limited power and non-significance does not establish equivalence.
+- Two separate supplementary efficiency and subgroup performance runs (S01 and S02), including training time, peak process working set and gender/age-band F1 gaps. FedAvg parameter traffic was estimated, not measured.
+
+### Additional Technical Verification
+
+| Control | Recorded evidence | Scope and limitations |
+|---|---|---|
+| Privacy control tests | 9/9 passed in original and fresh environments | Seven warnings; not production certification |
+| Data-subject access | 5/5 synthetic scenarios passed; row-level security demonstrated; objects rolled back | Simulated roles only; correction, other rights and operational identity verification pending |
+| Encryption in transit | PostgreSQL TLS 1.3 with TLS_AES_256_GCM_SHA384, using sslmode=require | Certificate identity and mandatory TLS enforcement unverified |
+| Storage encryption | Windows Device Encryption enabled | Encryption in progress at last inspection; completion unverified |
+| Backup and recovery | Separate database restored with 23,977 records and 23,977 unique students | Basic recovery only; full content integrity and operational recovery objectives unverified |
+| Temporary disposal | Recovery database and backup file removed; original modelling count preserved at 23,977 | Ordinary deletion, not secure erasure |
+| Dataset integrity | All seven SHA-256 checksums matched the local manifest | Not independent authentication of dataset origin |
+| Reproducibility | Fresh installation of 96 pinned packages, pip check and nine tests passed | VerifyOnly passed; full database-to-results workflow not run |
 
 ## Technical Privacy Acceptance Criteria
 
@@ -52,8 +65,8 @@ The final case study extends the original plan through completed experimental im
 | PR3 | Privacy budget | Passed; designated achieved epsilon = 0.992908 at delta = 0.000001 |
 | PR4 | Privacy accounting | 40/40 retrospective reconstructions passed; direct historical step logging absent |
 | PR5 | Membership inference | All 35 evaluations completed; all five epsilon = 1 experiments satisfied the research-specific attack ROC-AUC threshold of 0.55 or below |
-| PR6 | Restricted storage | Partially verified |
-| PR7 | Retention and disposal | Documented; operational verification and approval pending |
+| PR6 | Restricted storage | Partially verified; directory ACL and Git exclusions reviewed; device encryption completion and file-level permissions unverified |
+| PR7 | Retention and disposal | Documented; temporary recovery artefact disposal demonstrated; operational enforcement, secure erasure and approval pending |
 
 ## Supporting Experimental Evidence
 
@@ -69,44 +82,59 @@ The final case study extends the original plan through completed experimental im
 - `../results/figures_35_runs/`
 - `../src/verify_privacy_accounting.py`
 
-Historical setup verification evidence is retained in `logs/setup_verification.txt`.
+Additional evidence:
+
+| Evidence | Purpose |
+|---|---|
+| `../results/hypothesis_analysis_35_runs.json` | Exploratory threshold analysis |
+| `../results/statistical_comparisons_35_runs.json` | Nine direct paired comparisons |
+| `../results/S01_efficiency_fairness.json`, `../results/S02_efficiency_fairness.json` | Supplementary efficiency and fairness results |
+| `../src/evaluate_efficiency_fairness.py` | Supplementary evaluation implementation |
+| `../tests/test_privacy_controls.py` | Privacy control tests |
+| `logs/privacy_control_tests.xml` | Nine-test evidence with hostname removed |
+| `tests/verify_data_subject_access.sql` | Synthetic access demonstration |
+| `logs/data_subject_access_verification.txt` | Five access scenarios and rollback evidence |
+| `../dataset_sha256.txt` | Seven dataset checksums |
+| `../requirements-case-study-pinned.txt` | Pinned Windows Python environment |
+| `../scripts/reproduce_case_study.ps1` | Reproduction workflow; VerifyOnly passed |
+
+Historical setup verification evidence is retained in `logs/setup_verification.txt`. TLS, storage, recovery and clean-environment terminal or screenshot evidence should be retained locally or in the report after redaction. Candidate evidence remains subject to disclosure review.
 
 ## Outstanding Verification Activities
 
 The following requirements remain outstanding or partially verified:
 
-- Independent authentication and least-privilege integration.
-- Complete TLS and storage encryption verification.
-- File-level permissions and database storage security.
-- Backup restoration and recovery testing.
-- Operational retention and secure disposal verification.
-- Fairness and subgroup performance assessment.
-- Lawful processing and sensitive predictor necessity assessment.
-- Cumulative privacy accounting where applicable.
-- Final disclosure and repository history review.
+- Independent authentication and least-privilege integration into training scripts.
+- Certificate identity, mandatory TLS enforcement and completion of storage encryption.
+- File-level permissions and database storage security; full recovery integrity and operational recovery objectives.
+- Operational retention enforcement, secure erasure and disposal of the isolated reproduction workspace containing duplicate dataset files.
+- Operational data-subject identity verification, correction and other applicable rights.
+- Broader fairness and subgroup performance assessment beyond the two exploratory runs, transparency and human oversight.
+- Lawful processing and sensitive predictor necessity assessment; applicable breach notification, DPO and other governance obligations.
+- Cumulative privacy accounting where applicable and direct optimiser-step logging in future runs.
+- Full database-to-results reproduction verification.
+- Final candidate-file disclosure, staged-file and repository history review.
 - Institutional governance and deployment approval.
 
 ## Privacy Guarantee Boundaries
 
-DP-SGD privacy accounting applies to individual training mechanisms under the stated student-level and fixed training partition assumptions.
+DP-SGD privacy accounting applies to individual training mechanisms under the stated student-level and fixed training partition assumptions. It does not establish end-to-end privacy for upstream dataset selection or label-stratified splitting, nor a cumulative privacy guarantee for all experiments and releases.
 
-Retrospective accounting reconstructs historical privacy expenditure but does not establish direct historical optimiser-step logging.
+Retrospective accounting reconstructs historical privacy expenditure but does not establish direct historical optimiser-step logging. S02 achieved epsilon = 0.992908 at delta = 0.000001 and is an additional privacy-consuming mechanism outside the 40 historical reconstructions.
 
-Membership inference results are empirical privacy measurements and are not themselves formally differentially private releases.
+Membership inference results, predictive metrics and subgroup statistics are not themselves established as formally differentially private releases. Small subgroup suppression (minimum size 30) does not eliminate disclosure or differencing risks. S02 showed larger gender and age-band F1 gaps than S01; one run per model does not establish general fairness effects or discrimination.
 
-FedAvg is implemented as a local simulation without formal differential privacy or secure aggregation.
-
-Secure randomness was disabled during experimental DP-SGD training.
+FedAvg is implemented as a local simulation without formal differential privacy or secure aggregation. Secure randomness was disabled during experimental DP-SGD training.
 
 The implemented controls and experimental findings do not establish complete legal compliance, institutional approval or production readiness.
 
 ## Data Protection and Release Status
 
-Raw student records, student identifiers, individual predictions, individual membership scores, passwords, private keys, trained model weights, individual federated client updates and sensitive verification outputs must not be committed to a public repository.
+Raw student records, student identifiers, individual predictions, individual membership scores, passwords, private keys, trained model weights, individual federated client updates, database backups, isolated reproduction workspaces and sensitive verification outputs must not be committed to a public repository.
 
-Source code, experimental configurations, aggregate results, research tables and figures remain subject to final disclosure review, applicable licensing requirements and institutional approval.
+Source code, experimental configurations, aggregate results, research tables and figures remain subject to final disclosure review, applicable licensing requirements and institutional approval. Review supplementary subgroup outputs jointly with other totals for inferable small-group information, inspect new logs and metadata, and resolve historical author email disclosure before public release.
 
-Public release remains conditional. Successful experimental verification does not independently authorise publication.
+Public release remains conditional. Successful experimental verification does not independently authorise publication. Local version control is distinct from public publication.
 
 ## References
 

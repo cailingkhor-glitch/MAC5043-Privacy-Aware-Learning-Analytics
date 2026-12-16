@@ -1,5 +1,7 @@
 # Data Protection Impact Assessment (DPIA)
 
+Revision: 16 December 2026 — research-level assessment; institutional approval pending.
+
 ## 1. Scope
 
 This assessment considers the proposed deployment of a Privacy-Aware Learning Analytics Data Management Framework within a Malaysian private higher education institution. The research prototype uses the de-identified Open University Learning Analytics Dataset (OULAD) to evaluate academic risk prediction using Random Forest, Matched Neural Network, Differentially Private Stochastic Gradient Descent (DP-SGD) and Federated Averaging (FedAvg).
@@ -44,7 +46,13 @@ Disability-related information and other potentially sensitive attributes requir
 | Membership privacy evaluation | Loss-based membership inference across 35 controlled retraining evaluations |
 | Credential handling | Environment variables and runtime password entry |
 | Restricted storage | Data directory ACL reviewed; dataset and model exclusion rules configured; partial verification |
-| Retention and disposal | Proposed schedules and controlled disposal documented in ROPA |
+| Retention and disposal | ROPA schedules documented; temporary recovery database and backup deletion verified |
+| Encryption in transit | PostgreSQL TLS 1.3 demonstrated using sslmode=require |
+| Backup and recovery | Separate recovery database restored; record and unique-student counts verified |
+| Privacy control testing | Nine unit and integration tests passed in original and fresh environments |
+| Data-subject access | Five synthetic access scenarios passed using simulated roles and row-level security |
+| Reproducibility | Seven dataset checksums matched; pinned environment and nine tests verified |
+| Fairness evaluation | Two exploratory supplementary runs; gender and age-band F1 gaps recorded |
 | Publication controls | Preliminary sensitive information scans and conditional release review |
 
 ## 5. Experimental Privacy Evidence
@@ -91,43 +99,66 @@ Tests used SET ROLE within an administrative session, not independent authentica
 
 ### 5.4 Storage and Retention Evidence (PR6–PR7)
 
-The data directory ACL listed SYSTEM, Administrators and the local account with full control. Only data/README.md was tracked under data/. Git exclusion rules cover dataset files in designated directories, credential files and common trained model artefacts. Individual file permissions, database storage, model storage, encryption, backup recovery and historical repository disclosure have not been fully verified. PR6 remains partially verified.
+The data directory ACL listed SYSTEM, Administrators and the local account with full control. Only data/README.md was tracked under data/. Git exclusion rules cover dataset files in designated directories, credential files and common trained model artefacts. Windows Device Encryption was enabled and encryption was in progress at the last inspection; completion and protection status remain unverified. Individual file permissions, database and model storage coverage and historical repository disclosure remain incompletely verified. PR6 remains partially verified. TLS 1.3 was demonstrated with TLS_AES_256_GCM_SHA384 using sslmode=require; certificate identity and mandatory TLS enforcement have not been verified.
 
-The ROPA documents processing purposes, proposed retention periods and controlled disposal arrangements. Actual disposal and institutional approval remain pending. PR7 is documented; operational verification is outstanding.
+The ROPA documents processing purposes, proposed retention periods and controlled disposal arrangements. A custom-format backup was successfully restored into a separate database with 23,977 records and 23,977 unique students. The recovery database and temporary backup were then deleted; the original modelling count remained 23,977. This verifies basic recovery and ordinary disposal, not full record-level recovery integrity or secure erasure. PR7 is documented with a limited disposal demonstration; operational retention enforcement and institutional approval remain pending. The isolated reproduction workspace contains duplicate student-level data and its disposal has not been verified.
+
+### 5.5 Additional technical verification
+
+| Control | Result and limitation |
+|---|---|
+| Privacy tests | 9/9 passed in original and isolated environments; seven warnings, including disabled secure randomness and RDP order range |
+| Data-subject access | 5/5 synthetic scenarios passed; row-level security and cross-student access rejection demonstrated; objects rolled back and original count preserved; independent authentication, correction and other rights remain unverified |
+| Clean environment | Seven SHA-256 checksums matched, 96 pinned packages installed, pip check passed and nine tests passed; full database-to-results reproduction not run |
+
+### 5.6 Exploratory fairness and efficiency evidence
+
+| Metric | S01 matched neural network | S02 DP-SGD (epsilon = 1) |
+|---|---:|---:|
+| Training time (s) | 7.463460 | 17.687305 |
+| Peak process working set (MiB) | 475.746094 | 487.171875 |
+| Gender F1 gap | 0.060724 | 0.157010 |
+| Age-band F1 gap | 0.045944 | 0.188022 |
+
+Both supplementary runs used model seed 42 and the fixed dataset split. S02 showed larger observed subgroup disparities. One run per model does not establish general fairness effects or discrimination. Small subgroups were suppressed using a minimum size of 30; suppression does not eliminate inferential disclosure risks. Peak memory includes imports and preprocessing and excludes database server memory. FedAvg parameter traffic was estimated at 4.150772 MiB, not measured.
+
+The original five-seed threshold analysis reported 96.074344% ROC-AUC retention and 0.505634 attack ROC-AUC, meeting the respective descriptive criteria of 95% and 0.55. Training overhead of 141.303282% did not meet the 30% criterion. Three threshold tests and nine direct paired comparisons were not statistically significant at alpha = 0.05 after Holm correction. Limited power and a fixed dataset split restrict inference; non-significance does not establish equivalence.
 
 ## 6. Privacy Risk Assessment
 
 | Privacy risk | Initial risk | Mitigation and available evidence | Estimated residual risk |
 |---|---|---|---|
-| Unauthorised access | High | Restricted analyst view, role permissions, successful authorised read and 10/10 negative tests | Medium; independent authentication and storage controls pending |
+| Unauthorised access | High | Restricted analyst view, role permissions, successful authorised read and 10/10 negative tests | Medium; TLS demonstrated but independent authentication, mandatory TLS, certificate identity and storage controls remain pending |
 | Re-identification | High | De-identified source data, identifier exclusion and minimised view | Medium; demographic linkage risk remains |
 | Membership inference | High | DP-SGD accounting and completed empirical evaluation; Random Forest leakage observed | Medium for evaluated DP mechanisms; high for unrestricted Random Forest release |
 | Federated model-update leakage | High | Local simulation and exclusion of individual client updates from proposed publication | High for deployment without additional safeguards |
-| Algorithmic bias | High | Proposed subgroup evaluation and human oversight | High pending verification |
+| Algorithmic bias | High | Exploratory gender and age-band F1 evaluation found larger disparities for S02; human oversight proposed | High; broader fairness assessment and mitigation pending |
 | Incorrect predictions | Medium | Predictive performance evaluation and proposed human review | Medium |
-| Excessive retention | Medium | Proposed retention and controlled disposal procedures | Medium pending implementation verification |
-| Aggregate information leakage | High | Preliminary information review and conditional publication | Medium pending final disclosure review |
-| Storage or backup exposure | High | Data directory ACL and Git exclusions reviewed | Medium to high pending encryption, file-level and backup verification |
+| Excessive retention | Medium | Documented retention procedures and verified temporary recovery artefact deletion | Medium; operational enforcement, duplicate workspace disposal and secure erasure pending |
+| Aggregate information leakage | High | Preliminary information review, subgroup suppression and conditional publication | Medium pending final disclosure review, including differencing risks |
+| Storage or backup exposure | High | Data directory ACL and Git exclusions reviewed; TLS and basic backup recovery demonstrated | Medium to high; storage encryption completion, file-level controls and full recovery integrity pending |
+
+Additional risk considerations include synthetic access tests not establishing real request handling and the risk of inferring small subgroup counts from published totals. No residual risk rating has been lowered solely because a limited technical demonstration passed.
 
 Residual ratings are provisional qualitative research assessments, not measured probabilities or institutional risk acceptance decisions. No unresolved risk is deemed accepted for production deployment.
 
 ## 7. Privacy Guarantee Boundaries
 
-The DP-SGD accounting results apply to individual training mechanisms under the stated fixed training partition and student-level privacy assumptions. They do not establish an end-to-end guarantee for all data preparation, selection or publication activities. The individual epsilon values do not represent cumulative privacy expenditure across all runs. Composition must be considered where multiple outputs concerning the same protected data are released.
+The DP-SGD accounting results apply to individual training mechanisms under the stated fixed training partition and student-level privacy assumptions. They do not establish an end-to-end guarantee for all data preparation, selection or publication activities. The individual epsilon values do not represent cumulative privacy expenditure across all runs. Composition must be considered where multiple outputs concerning the same protected data are released. Supplementary S02 achieved epsilon = 0.992908 at delta = 0.000001 and represents an additional training mechanism outside the 40 historical reconstructions. No cumulative release guarantee is claimed.
 
-Membership inference statistics calculated directly from training and testing records are not formally differentially private releases. FedAvg is a local simulation without formal differential privacy or secure aggregation; the attack targets the final global model, not intermediate updates or client models. Cryptographically secure randomness remains disabled during DP-SGD experimentation.
+Membership inference statistics, predictive metrics and subgroup statistics calculated directly from student records are not established as formally differentially private releases. Upstream selection and label-stratified splitting are outside the fixed-partition accounting guarantee. FedAvg is a local simulation without formal differential privacy or secure aggregation; the attack targets the final global model, not intermediate updates or client models. Cryptographically secure randomness remains disabled during DP-SGD experimentation.
 
 Additional privacy, security and governance measures are required before production deployment.
 
 ## 8. Publication and Disclosure Review
 
-The preliminary privacy release review covered 21 membership inference JSON files, one aggregate statistical summary and six Python implementation scripts. This historical review does not establish disclosure safety for the expanded study. The current candidate release scope includes 70 individual experimental result files, five expanded statistical summaries, two comparative result files, eight PNG figures and seven research tables (15 table files including the combined Markdown document), 35 experiment configurations, updated source scripts, PR4 accounting evidence and revised documentation. Final file-level disclosure review, figure and metadata inspection, and repository history review remain pending.
+The preliminary privacy release review covered 21 membership inference JSON files, one aggregate statistical summary and six Python implementation scripts. This historical review does not establish disclosure safety for the expanded study. The current candidate release scope includes 70 individual experimental result files, five expanded statistical summaries, two comparative result files, eight PNG figures and nine individual research tables (19 CSV/Markdown files including the earlier seven-table combined document), 35 experiment configurations, updated source scripts, PR4 accounting evidence and revised documentation. The candidate scope also includes supplementary results S01 and S02, two statistical analysis JSON files, new scripts and sanitised test evidence, dataset checksums and pinned dependencies. Targeted current-file and historical keyword checks and visual and reported metadata inspection of all eight figures were completed; final candidate-file, staged-file and broader repository history review remain pending. Historical author email disclosure requires a decision. Subgroup outputs must be reviewed jointly with other totals for differencing risks.
 
-Raw student records, individual predictions, membership scores, database credentials, local database files, trained model weights and individual client updates are excluded from the proposed public release. Source code and aggregate results may be considered for publication only following licensing, institutional and residual disclosure risk assessment. Preliminary keyword scans are not an exhaustive security audit. Detailed release decisions are documented in `privacy_release_review.md`.
+Raw student records, individual predictions, membership scores, database credentials, local database files and backups, private keys, isolated reproduction workspaces, trained model weights and individual client updates are excluded from the proposed public release. Source code and aggregate results may be considered for publication only following licensing, institutional and residual disclosure risk assessment. Preliminary keyword scans are not an exhaustive security audit. Detailed release decisions are documented in `privacy_release_review.md`.
 
 ## 9. Review and Approval
 
-The experimental findings support the feasibility of the proposed privacy engineering measures but do not establish full compliance with the Malaysian PDPA or GDPR. Before real-world deployment, the institution must establish applicable lawful processing conditions, justify sensitive predictors, complete security and fairness assessments, provide applicable student rights procedures, verify retention and disposal and obtain governance approval.
+The experimental findings support the feasibility of the proposed privacy engineering measures but do not establish full compliance with the Malaysian PDPA or GDPR. Before real-world deployment, the institution must establish applicable lawful processing conditions, justify sensitive predictors, complete security and fairness assessments beyond the limited demonstrations, provide applicable student rights procedures including correction, verify operational retention and secure disposal and obtain governance approval.
 
 Unresolved high risks must be escalated before deployment. Regulatory consultation should be considered where legally applicable. The DPIA must be reviewed following significant changes to processing purposes, data categories, risks or deployment environment.
 
@@ -140,9 +171,14 @@ Unresolved high risks must be escalated before deployment. Regulatory consultati
 | PR3 — Privacy budget | Passed within stated assumptions |
 | PR4 — Privacy accounting | 40/40 reconstructions verified; 1,200 epoch values reproduced with zero numerical error; direct historical step logging absent |
 | PR5 — Membership inference | Passed within defined experimental scope; 35 evaluations completed and all five epsilon = 1 runs met the acceptance threshold |
-| PR6 — Restricted storage | Partially verified |
-| PR7 — Retention and disposal | Documented; operational verification and approval pending |
-| Preliminary publication review | Completed for original reviewed scope; final review pending |
+| PR6 — Restricted storage | Partially verified; storage encryption completion and file-level controls unverified |
+| PR7 — Retention and disposal | Documented; temporary recovery artefact deletion verified; operational enforcement, secure erasure and approval pending |
+| Privacy control tests | 9/9 passed |
+| Data-subject access | 5/5 synthetic scenarios passed; operational rights procedures pending |
+| TLS and recovery | TLS 1.3 and basic restoration demonstrated; full security verification pending |
+| Fairness | Exploratory subgroup evaluation completed; high residual risk retained |
+| Reproducibility | VerifyOnly passed; full workflow unverified |
+| Preliminary publication review | Targeted screening and eight figure inspections completed; final candidate review pending |
 | Full organisational compliance | Pending |
 | Institutional DPIA approval | Not obtained |
 | Production deployment approval | Not obtained |
@@ -176,5 +212,24 @@ Paths are relative to the repository root.
 - `compliance/privacy_release_review.md`
 - `compliance/verification_checklist.md`
 - `compliance/ROPA.md`
+
+Additional evidence (repository-relative paths):
+
+- `tests/test_privacy_controls.py`
+- `compliance/logs/privacy_control_tests.xml` (hostname removed)
+- `compliance/tests/verify_data_subject_access.sql`
+- `compliance/logs/data_subject_access_verification.txt`
+- `results/S01_efficiency_fairness.json`
+- `results/S02_efficiency_fairness.json`
+- `src/evaluate_efficiency_fairness.py`
+- `results/hypothesis_analysis_35_runs.json`
+- `results/statistical_comparisons_35_runs.json`
+- `results/tables_35_runs/08_hypothesis_outcomes.md`
+- `results/tables_35_runs/09_statistical_comparisons.md`
+- `dataset_sha256.txt`
+- `requirements-case-study-pinned.txt`
+- `scripts/reproduce_case_study.ps1`
+
+TLS, storage, recovery and clean-environment evidence should be retained locally or in the report after redaction; saved screenshot locations have not been independently confirmed.
 
 Supporting local evidence screenshots: Phase9_02a_Data_Minimisation_Verification.png; Phase9_02b_SQL_Data_Minimisation_and_Integrity.png; Phase9_03f_Authorised_Analyst_Access.png; Phase9_03g_Unauthorised_Access_Verification.png; Phase9_04a_Restricted_Data_Storage.png (proposed evidence filenames; actual saved locations to be confirmed by researcher).

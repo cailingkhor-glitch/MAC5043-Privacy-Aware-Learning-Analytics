@@ -1,0 +1,167 @@
+{
+  "phase": "Phase 22",
+  "number_of_runs_per_configuration": 5,
+  "model_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "split_seed": 42,
+  "target_epsilon": 1.0,
+  "significance_level": 0.05,
+  "statistical_test": "Two-sided Wilcoxon signed-rank with exhaustive sign permutations",
+  "multiple_comparison_correction": "Holm",
+  "analysis_status": "Exploratory",
+  "model_retraining": false,
+  "neural_network_roc_auc": {
+    "mean": 0.7455723675057111,
+    "std_dev": 0.0024435948977627295,
+    "values": [
+      0.7484360483717399,
+      0.7440293497795369,
+      0.748009035238842,
+      0.7433019527836319,
+      0.744085451354805
+    ]
+  },
+  "dp_sgd_roc_auc": {
+    "mean": 0.7163037589337751,
+    "std_dev": 0.0033530286354654204,
+    "values": [
+      0.7165748417454707,
+      0.7155228570640859,
+      0.7175104557307277,
+      0.7205699150654208,
+      0.7113407250631704
+    ]
+  },
+  "neural_network_training_seconds": {
+    "mean": 7.143812799989246,
+    "std_dev": 0.37040470765868355,
+    "values": [
+      7.607943499984685,
+      7.179641499998979,
+      7.155094299989287,
+      7.205435699986992,
+      6.570948999986285
+    ]
+  },
+  "dp_sgd_training_seconds": {
+    "mean": 17.23825474001351,
+    "std_dev": 1.8349802558007664,
+    "values": [
+      16.695443200005684,
+      18.569847500009928,
+      19.70679690001998,
+      15.641595500026597,
+      15.577590600005351
+    ]
+  },
+  "dp_sgd_attack_auc": {
+    "mean": 0.5056344794788911,
+    "std_dev": 0.0002848994553132224,
+    "values": [
+      0.505745064945775,
+      0.505292343131215,
+      0.5057644259042978,
+      0.5059796764810882,
+      0.5053908869320796
+    ]
+  },
+  "hypotheses": [
+    {
+      "research_question": "RQ2",
+      "dimension": "Predictive utility",
+      "metric": "ROC-AUC retention (%)",
+      "threshold": 95.0,
+      "observed": 96.0743437059164,
+      "threshold_met": true,
+      "differences": {
+        "mean": 0.00801000980334956,
+        "std_dev": 0.003922949748219674,
+        "values": [
+          0.005560595792317824,
+          0.008694974773525876,
+          0.006901872253827879,
+          0.014433059920970548,
+          0.004459546276105675
+        ]
+      },
+      "test": {
+        "statistic": 0.0,
+        "p_value": 0.0625,
+        "holm_p_value": 0.1875
+      },
+      "statistically_significant": false,
+      "descriptive_outcome": "Threshold met",
+      "inferential_outcome": "Insufficient evidence to reject equality"
+    },
+    {
+      "research_question": "RQ3",
+      "dimension": "Privacy protection",
+      "metric": "MIA attack ROC-AUC",
+      "threshold": 0.55,
+      "observed": 0.5056344794788911,
+      "threshold_met": true,
+      "differences": {
+        "mean": -0.04436552052110894,
+        "std_dev": 0.0002848994553132224,
+        "values": [
+          -0.044254935054225064,
+          -0.044707656868785084,
+          -0.044235574095702224,
+          -0.04402032351891183,
+          -0.04460911306792048
+        ]
+      },
+      "test": {
+        "statistic": 0.0,
+        "p_value": 0.0625,
+        "holm_p_value": 0.1875
+      },
+      "statistically_significant": false,
+      "descriptive_outcome": "Threshold met",
+      "inferential_outcome": "Insufficient evidence to reject equality"
+    },
+    {
+      "research_question": "RQ4",
+      "dimension": "Computational efficiency",
+      "metric": "Training overhead (%)",
+      "threshold": 30.0,
+      "observed": 141.30328191185887,
+      "threshold_met": false,
+      "differences": {
+        "mean": 7.951298100027488,
+        "std_dev": 1.7774284564905067,
+        "values": [
+          6.805116650025592,
+          9.236313550011255,
+          10.405174310033908,
+          6.274529090043506,
+          7.03535690002318
+        ]
+      },
+      "test": {
+        "statistic": 0.0,
+        "p_value": 0.0625,
+        "holm_p_value": 0.1875
+      },
+      "statistically_significant": false,
+      "descriptive_outcome": "Threshold not met",
+      "inferential_outcome": "Insufficient evidence to reject equality"
+    }
+  ],
+  "limitations": [
+    "Five runs provide limited statistical power.",
+    "Minimum two-sided exact p-value is 0.0625.",
+    "All runs share the same dataset partition.",
+    "Tests assume independent symmetric differences.",
+    "Threshold attainment is descriptive.",
+    "Non-significance does not establish equivalence.",
+    "Tests against thresholds differ from direct model comparisons.",
+    "Membership inference does not establish formal privacy.",
+    "Peak memory consumption is not evaluated here."
+  ]
+}

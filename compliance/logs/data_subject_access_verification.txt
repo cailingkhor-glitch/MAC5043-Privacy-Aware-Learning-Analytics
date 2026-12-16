@@ -1,0 +1,74 @@
+Pager usage is off.
+============================================================
+MAC5043 FINAL CASE STUDY
+Phase 24: Data-subject Right of Access
+============================================================
+BEGIN
+CREATE ROLE
+CREATE ROLE
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+INSERT 0 2
+REVOKE
+GRANT
+GRANT
+ALTER TABLE
+CREATE POLICY
+
+DSR01: Authorised student access request
+SET
+psql:compliance/tests/verify_data_subject_access.sql:132: NOTICE:  DSR01: PASSED
+DO
+ student_reference |           programme           | active_days | total_clicks
+-------------------+-------------------------------+-------------+--------------
+ DEMO001           | Synthetic Computing Programme |          25 |          350
+(1 row)
+
+
+DSR02: Cross-student access rejection
+psql:compliance/tests/verify_data_subject_access.sql:158: NOTICE:  DSR02: PASSED
+DO
+RESET
+
+DSR03: Unauthorised requester rejection
+SET
+psql:compliance/tests/verify_data_subject_access.sql:180: NOTICE:  DSR03: PASSED
+DO
+RESET
+
+DSR04: Second student access request
+SET
+psql:compliance/tests/verify_data_subject_access.sql:226: NOTICE:  DSR04: PASSED
+DO
+ student_reference |           programme           | active_days | total_clicks
+-------------------+-------------------------------+-------------+--------------
+ DEMO002           | Synthetic Computing Programme |          18 |          210
+(1 row)
+
+RESET
+ROLLBACK
+
+DSR05: Demonstration cleanup and dataset count
+ final_dataset_count | dataset_count_preserved
+---------------------+-------------------------
+               23977 | t
+(1 row)
+
+DSR05: PASSED
+
+============================================================
+FINAL DATA-SUBJECT ACCESS VERIFICATION
+============================================================
+Total verification scenarios: 5
+Passed scenarios: 5
+Failed scenarios: 0
+Data source: Synthetic records only
+Authentication: Simulated database roles
+Row-level security: Verified
+Unauthorised access: Rejected
+Demonstration objects: Rolled back
+Original dataset count: Preserved
+C14 technical access demonstration: PASSED
+Full operational legal compliance: Not established
+============================================================

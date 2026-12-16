@@ -4,12 +4,12 @@
 
 This review evaluates the proposed limited release of source code and aggregate experimental results generated during the MAC5043 Privacy-Aware Learning Analytics Case Study using the de-identified Open University Learning Analytics Dataset (OULAD).
 
-The preliminary Phase 7 review covered 21 membership inference evaluation files, one statistical summary and six Python implementation scripts. The expanded review scope covers all 70 individual experimental result files (35 original training and 35 controlled retraining evaluations), five expanded statistical summaries, the comparative JSON and CSV outputs, eight PNG research figures, seven research tables (seven CSV files, seven individual Markdown files and one combined Markdown document), updated implementation and analysis scripts, 35 experiment configurations, the expanded PR4 accounting evidence and verification script, and revised project and compliance documentation. Generation and consistency checks are complete. On 16 December 2026, targeted current-file and historical keyword checks, dataset profile inspection, and visual and metadata inspection of the eight expanded figures were reviewed. Full candidate-file content review and staged-file verification remain pending. The original Phase 7 scans have not been treated as evidence of a completed review of the expanded outputs.
+The preliminary Phase 7 review covered 21 membership inference evaluation files, one statistical summary and six Python implementation scripts. The expanded review scope covers all 70 individual experimental result files (35 original training and 35 controlled retraining evaluations), five expanded statistical summaries, the comparative JSON and CSV outputs, eight PNG research figures, nine individual research tables (nine CSV files, nine individual Markdown files and the earlier seven-table combined Markdown document), updated implementation and analysis scripts, 35 experiment configurations, the expanded PR4 accounting evidence and verification script, and revised project and compliance documentation. Generation and consistency checks are complete. On 16 December 2026, targeted current-file and historical keyword checks, dataset profile inspection, and visual and metadata inspection of the eight expanded figures were reviewed. Full candidate-file content review and staged-file verification remain pending. The original Phase 7 scans have not been treated as evidence of a completed review of the expanded outputs. The candidate scope now also includes S01 and S02 supplementary results, two statistical analysis JSON files, tables 08–09, privacy unit tests and sanitised evidence, synthetic data-subject access tests and logs, dataset checksums, pinned dependencies and the final reproduction script. Targeted review and subgroup disclosure mitigation have been completed for the supplementary outputs; final disclosure review of the candidate release remains pending.
 
 ## 2. Technical Verification
 
 | Verification | Result |
-|---|---|
+| --- | --- |
 | Original training experiments | 35 completed |
 | Controlled retraining and membership inference evaluations | 35 completed |
 | Expanded statistical summaries | Five available; all 70 individual result files parsed and training and MIA verification checks passed |
@@ -20,22 +20,38 @@ The preliminary Phase 7 review covered 21 membership inference evaluation files,
 | Student identifier exclusion | Verified in reviewed preprocessing and analyst view |
 | Comparative analysis | Seven configurations compared; five input summaries loaded and consistency checks passed |
 | Research figures | Eight PNG files generated at approximately 300 DPI; generation, visual and reported metadata checks passed |
-| Research tables | Seven tables generated in 15 files; generation checks passed |
+| Research tables | Nine individual tables in 19 files including the earlier combined document; final content review pending |
 | Database access control (PR1) | Authorised read of 23,977 records; 10/10 predefined unauthorised operations rejected under simulated roles |
 | Data minimisation (PR2) | 23,977 unique students; technical checks passed; predictor necessity and approval pending |
 | Privacy accounting (PR4) | 40/40 files (20 original and 20 controlled retraining) and 1,200 epoch values reconstructed; maximum absolute error 0.0 at tolerance 1e-8; 1,980 reconstructed steps per run |
-| Local storage (PR6) | Data directory ACL reviewed; file-level, model and database storage checks incomplete |
+| Local storage (PR6) | Data directory ACL reviewed; Windows Device Encryption enabled but completion unverified; file-level, model and database storage checks incomplete |
 | Git exclusions | Dataset, credential and model exclusion rules configured; only data/README.md tracked under data/ at inspection |
-| Retention and disposal (PR7) | Documented; operational verification and approval pending |
+| Retention and disposal (PR7) | Documented; temporary recovery database and backup deletion verified; operational enforcement, secure erasure and approval pending |
 | Expanded results keyword scan | 12 matches, all in oulad_profile.json; confirmed as schema names, data types and missing-value counts; no actual student identifiers in the inspected profile |
-| Current credential keyword scan | 16 matching lines across five scripts; runtime prompts, environment variables and credential handling only; no hardcoded credentials identified in reviewed matches |
+| Current credential keyword scan | Earlier scan: 16 matching lines across five scripts; subsequent staged-index keyword review: 13 matching files; no hardcoded credentials identified in reviewed matches; not exhaustive |
 | Historical credential inspection | Five matching commits reviewed; no hardcoded credentials identified in supplied patches; not an exhaustive history audit |
 | Historical sensitive filename inspection | Eight expected research CSV paths returned by selected extension search; no raw dataset, credential, model or database filenames identified within that search |
 | Figure visual inspection | Eight of eight figures reviewed; no visible student identifiers, individual predictions or credentials identified |
 | Figure metadata inspection | Eight of eight original PNGs reported only Software (Matplotlib 3.11.2) and dpi (299.9994 on each axis); no personal information identified in reported metadata |
 | Commit author metadata | Personal email address present in historical commits; publication decision pending |
-| Expanded results, scripts and documentation disclosure review | Targeted screening completed; full candidate-file and staged-file review pending |
+| Expanded results, scripts and documentation disclosure review | Targeted screening and staged filename review completed; all 25 staged paths reviewed by filename; full candidate-file content review pending |
 | Current tracked-file ignore-rule check | No matches reported; targeted historical checks completed, exhaustive history review not performed |
+
+### 2.1 Additional verification on 16 December 2026
+
+| Verification | Result and boundary |
+| --- | --- |
+| Privacy unit tests | 9/9 passed in original and isolated environments; seven warnings; XML hostname removed and test counts rechecked |
+| Data-subject access | 5/5 synthetic scenarios passed using simulated roles and row-level security; rollback and original record count verified |
+| TLS | TLS 1.3 with TLS_AES_256_GCM_SHA384 using sslmode=require; certificate identity and mandatory TLS enforcement unverified |
+| Backup and recovery | Separate database restored with 23,977 records and 23,977 unique students; full record-level integrity not established |
+| Temporary disposal | Recovery database and backup file removed; original modelling count preserved; ordinary deletion only |
+| Dataset and environment | Seven checksums matched; 96 pinned packages installed; pip check and nine unit tests passed in isolated environment |
+| Full reproduction | Script created; VerifyOnly passed; complete database-to-results execution not verified |
+| Statistical analysis | Three threshold tests and nine direct paired comparisons completed; no significant results at alpha = 0.05 |
+| Supplementary evaluation | S01 and S02 completed; peak memory, training time and gender/age-band F1 gaps recorded; no individual predictions or weights saved by the script |
+
+The isolated reproduction workspace contains copies of student-level data and must remain local. Its disposal has not been verified. New logs, scripts and results require separate disclosure inspection even where technical tests passed.
 
 The preliminary keyword scans do not constitute an exhaustive security or disclosure audit. Generation and consistency checks do not establish that outputs are safe for public release. Git exclusions do not establish that sensitive files were never committed in repository history. Historical training steps were reconstructed rather than directly logged.
 
@@ -44,7 +60,7 @@ The preliminary keyword scans do not constitute an exhaustive security or disclo
 All 35 membership inference evaluations were completed using controlled retraining and a consistent loss-based evaluation methodology, with five model seeds per configuration. Each evaluation uses 3,597 member and 3,597 non-member records.
 
 | Model configuration | Mean attack ROC-AUC | Achieved epsilon |
-|---|---:|---:|
+| --- | --- | --- |
 | Random Forest | 0.872367 | N/A |
 | Matched Neural Network | 0.520349 | N/A |
 | DP-SGD (epsilon = 1) | 0.505634 | 0.992908 |
@@ -59,10 +75,16 @@ Random Forest showed substantial empirical membership discrimination. The other 
 
 Original training results and controlled retraining results are distinguished in the comparative outputs. Privacy-utility comparisons use predictive and attack metrics from the same controlled retraining runs.
 
+### 3.1 Additional statistical and subgroup findings
+
+The threshold analysis recorded ROC-AUC retention of 96.074344%, attack ROC-AUC of 0.505634 and training overhead of 141.303282%. The first two descriptive thresholds were met; the 30% overhead threshold was not met. The three Wilcoxon tests had raw p = 0.0625 and Holm-adjusted p = 0.1875. Nine direct comparisons had raw p = 0.0625 and Holm-adjusted p = 0.5625. None was statistically significant. Five paired observations provide limited power and non-significance does not establish equivalence.
+
+S01 and S02 are separate exploratory runs using seed 42. Gender F1 gaps were 0.060724 and 0.157010; age-band gaps were 0.045944 and 0.188022, respectively. A minimum subgroup size of 30 was used. Suppression alone does not eliminate disclosure or differencing risks, particularly when subgroup counts can be inferred from totals. Subgroup statistics are not formally DP. S02 achieved epsilon 0.992908 at delta 0.000001 and is additional to the 40 historical accounting reconstructions. No cumulative privacy guarantee is claimed.
+
 ## 4. Proposed Information Release Decisions
 
 | Information category | Release decision |
-|---|---|
+| --- | --- |
 | Python implementation scripts | Eligible after final source review |
 | Experimental configurations | Eligible after final review |
 | Aggregate predictive metrics | Conditional release |
@@ -71,7 +93,13 @@ Original training results and controlled retraining results are distinguished in
 | Aggregate statistical summaries | Conditional release |
 | Comparative JSON and CSV outputs | Conditional release after file-level review |
 | Eight research figures | Visual and reported metadata checks completed; release remains conditional on final approval and residual risk review |
-| Seven research tables and combined Markdown document | Conditional release after content review |
+| Nine individual research tables and earlier combined Markdown document | Conditional release after content review |
+| Statistical analysis JSON and tables 08–09 | Conditional release after review of per-run values and disclosure risk |
+| S01 and S02 supplementary results | Detailed subgroup counts and subgroup-level F1 scores withheld; original F1 gaps preserved; conditional release subject to residual disclosure review |
+| Privacy unit test and synthetic access evidence | Conditional release after verifying sanitisation, synthetic content and absence of personal paths, hostnames or credentials |
+| Dataset checksum manifest and pinned requirements | Conditional release after content review; no raw CSV files included |
+| Reproduction script | Conditional release after source review; full execution unverified |
+| Reproduction workspace and local virtual environments | Excluded |
 | DPIA, ROPA and verification checklist | Conditional release after governance and disclosure review |
 | Raw OULAD records and derived student-level datasets | Excluded |
 | Student identifiers | Excluded |
@@ -87,7 +115,7 @@ The OULAD dataset is available under CC BY 4.0. Appropriate attribution must be 
 
 ## 5. Privacy Guarantee Boundaries
 
-The DP-SGD accounting results apply to individual training mechanisms under the specified fixed training partition and student-level privacy assumptions. The reported epsilon values do not represent cumulative privacy expenditure across all experimental runs or all released outputs.
+The DP-SGD accounting results apply to individual training mechanisms under the specified fixed training partition and student-level privacy assumptions. The reported epsilon values do not represent cumulative privacy expenditure across all experimental runs or all released outputs. S02 introduces an additional training mechanism; composition must be assessed for any applicable jointly released mechanisms. Non-DP metrics require separate disclosure assessment.
 
 Membership inference statistics and predictive metrics calculated directly using training or testing records are not established as formally differentially private releases. Aggregation, conversion to tables or plotting does not independently establish differential privacy. The privacy of upstream preprocessing and dataset selection must also be considered when assessing an end-to-end guarantee.
 
@@ -98,7 +126,7 @@ Secure randomness remains disabled in the experimental DP-SGD implementation. Pr
 ## 6. Residual Risk and Mitigation
 
 | Residual risk | Mitigation and remaining limitation |
-|---|---|
+| --- | --- |
 | Membership inference | Empirical evaluation and DP-SGD accounting; exclude trained weights from proposed release |
 | Aggregate information leakage | Review all comparative files, figures and tables; aggregate outputs are not automatically DP |
 | Cumulative privacy expenditure | Assess composition of mechanisms and releases where applicable |
@@ -109,8 +137,10 @@ Secure randomness remains disabled in the experimental DP-SGD implementation. Pr
 | Federated model-update leakage | Exclude individual client updates; secure aggregation not implemented |
 | Accidental dataset publication | Git ignore rules and explicit staging; selected historical filename checks completed; exhaustive history review not performed |
 | Unauthorised database access | Restricted roles and analyst view; ten negative tests passed within simulated scope |
-| Storage or backup exposure | Directory ACL reviewed; encryption, file-level permissions and backup recovery not fully verified |
-| Excessive retention | Proposed ROPA retention and disposal procedures; actual disposal pending |
+| Storage or backup exposure | Directory ACL reviewed; TLS and basic backup recovery demonstrated; device encryption completion, TLS enforcement, certificate identity and file-level permissions unverified |
+| Excessive retention | Proposed ROPA procedures; temporary recovery artefacts deleted; isolated workspace disposal, operational retention and secure erasure remain unverified |
+| Subgroup disclosure and differencing | Detailed subgroup counts and subgroup-level F1 scores removed from S01 and S02; synthetic functional verification and original result comparison passed; residual cross-output disclosure risks remain subject to review |
+| Evidence metadata | Unit-test XML hostname removed; inspect all new logs, screenshots and source files before release |
 
 ## 7. Review Outcome
 
@@ -120,10 +150,10 @@ Before any public release:
 
 - Review individual experiment JSON files, accounting evidence, statistical summaries and comparative JSON, CSV and Markdown outputs for identifiers, individual predictions, individual losses and sensitive fields.
 - Retain the completed visual and reported metadata review evidence for all eight figures; recheck if any figure is regenerated.
-- Review new source scripts, configurations, compliance documents and any evidence intended for publication for credentials and personal information.
+- Review new source scripts, configurations, compliance documents and any evidence intended for publication for credentials and personal information. Inspect the sanitised XML and synthetic SQL log, statistical results, supplementary subgroup outputs, checksum manifest and reproduction script. Assess inferable small-group counts across outputs; redact or withhold where needed.
 - Verify the explicit staged-file list, including newly created files; extend historical inspection where necessary and decide whether historical author email disclosure is acceptable.
 - Confirm appropriate dataset attribution, institutional requirements and residual disclosure risk decisions.
-- Keep raw datasets, model weights, individual client updates, local database files and credentials excluded.
+- Keep raw datasets, model weights, individual client updates, local database files, credentials and isolated reproduction workspaces excluded. Confirm local retention and disposal arrangements for duplicate datasets.
 
 Current release decision: conditional; final disclosure review and applicable approval pending. Local version control is distinct from public publication. Do not push unreviewed outputs to a public repository.
 
@@ -144,8 +174,43 @@ This assessment does not constitute institutional approval, legal certification 
 - `compliance/DPIA.md`
 - `compliance/ROPA.md`
 
+Additional evidence (paths relative to repository root):
+
+- `results/hypothesis_analysis_35_runs.json`
+- `results/statistical_comparisons_35_runs.json`
+- `results/tables_35_runs/08_hypothesis_outcomes.md`
+- `results/tables_35_runs/09_statistical_comparisons.md`
+- `results/S01_efficiency_fairness.json`
+- `results/S02_efficiency_fairness.json`
+- `src/evaluate_efficiency_fairness.py`
+- `tests/test_privacy_controls.py`
+- `compliance/logs/privacy_control_tests.xml`
+- `compliance/tests/verify_data_subject_access.sql`
+- `compliance/logs/data_subject_access_verification.txt`
+- `dataset_sha256.txt`
+- `requirements-case-study-pinned.txt`
+- `scripts/reproduce_case_study.ps1`
+
+### 7.1 Subgroup Disclosure Mitigation — 16 December 2026
+
+The supplementary fairness results initially contained subgroup counts that allowed suppressed age-band counts to be reconstructed through differencing.
+
+To mitigate this risk, detailed subgroup counts and subgroup-level F1 scores were removed from the candidate release versions of S01 and S02. The evaluation script was also updated to withhold these details from its JSON and terminal outputs.
+
+Verification results:
+
+- Original experimental files retained in a private local backup.
+- Original experimental values and F1 gaps preserved.
+- Python syntax verification passed.
+- Synthetic subgroup evaluation passed.
+- Small subgroup exclusion test passed.
+- F1 gap calculation test passed.
+- Detailed subgroup disclosure control test passed.
+
+The identified disclosure issue has been mitigated within the supplementary outputs. Residual cross-output disclosure risks, broader repository history review and applicable publication approvals remain outstanding.
+
 ## 8. References
 
-1. National Institute of Standards and Technology (2025). Guidelines for Evaluating Differential Privacy Guarantees. NIST Special Publication 800-226. https://doi.org/10.6028/NIST.SP.800-226
-2. Kuzilek, J., Hlosta, M., and Zdrahal, Z. (2017). Open University Learning Analytics dataset. Scientific Data, 4, 170171. https://doi.org/10.1038/sdata.2017.171
-3. UCI Machine Learning Repository. Open University Learning Analytics Dataset (CC BY 4.0). https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset
+- National Institute of Standards and Technology (2025). Guidelines for Evaluating Differential Privacy Guarantees. NIST Special Publication 800-226. https://doi.org/10.6028/NIST.SP.800-226
+- Kuzilek, J., Hlosta, M., and Zdrahal, Z. (2017). Open University Learning Analytics dataset. Scientific Data, 4, 170171. https://doi.org/10.1038/sdata.2017.171
+- UCI Machine Learning Repository. Open University Learning Analytics Dataset (CC BY 4.0). https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset

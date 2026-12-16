@@ -1,0 +1,66 @@
+{
+  "run_id": "S02",
+  "model": "DP-SGD (epsilon=1)",
+  "evaluation_type": "Supplementary exploratory run",
+  "model_seed": 42,
+  "split_seed": 42,
+  "epochs": 30,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "classification_threshold": 0.5,
+  "device": "CPU",
+  "training_records": 16783,
+  "testing_records": 3597,
+  "trainable_parameters": 10881,
+  "training_seconds": 17.687305000028573,
+  "process_peak_before_training_mib": 480.7890625,
+  "process_peak_at_training_end_mib": 487.171875,
+  "memory_measurement": "Process lifetime peak working set through end of training, including imports and data preparation",
+  "psutil_version": "7.2.2",
+  "parameter_storage_bytes": 43524,
+  "test_roc_auc": 0.7160654394420362,
+  "test_f1": 0.46947935368043087,
+  "privacy": {
+    "target_epsilon": 1.0,
+    "achieved_epsilon": 0.9929081691799877,
+    "delta": 1e-06,
+    "noise_multiplier": 3.203125,
+    "max_grad_norm": 1.0,
+    "privacy_budget_passed": true,
+    "secure_mode": false
+  },
+  "fairness": {
+    "gender": {
+      "f1_gap": 0.15700984782137656,
+      "disclosure_control": "Detailed subgroup counts and metrics withheld"
+    },
+    "age_band": {
+      "f1_gap": 0.18802177858439195,
+      "disclosure_control": "Detailed subgroup counts and metrics withheld"
+    }
+  },
+  "minimum_subgroup_size": 30,
+  "fedavg_communication_estimate": {
+    "clients": 5,
+    "rounds": 10,
+    "transfers_per_client_per_round": 2,
+    "parameter_payload_bytes": 43524,
+    "total_payload_bytes": 4352400,
+    "total_payload_mib": 4.1507720947265625,
+    "measured_network_traffic": false
+  },
+  "limitations": [
+    "One supplementary run per model.",
+    "Fairness analysis is exploratory.",
+    "F1 gaps do not establish overall fairness.",
+    "Small subgroups are suppressed.",
+    "Aggregate subgroup metrics are not formally DP.",
+    "Peak memory includes process initialization.",
+    "Database server memory is excluded.",
+    "Parameter storage excludes optimizer states.",
+    "Communication estimate excludes protocol overhead.",
+    "Supplementary DP training adds privacy expenditure.",
+    "Original experiments remain unchanged.",
+    "Public release requires disclosure review."
+  ]
+}

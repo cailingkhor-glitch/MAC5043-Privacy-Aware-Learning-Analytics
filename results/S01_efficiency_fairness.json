@@ -1,0 +1,58 @@
+{
+  "run_id": "S01",
+  "model": "Matched Neural Network",
+  "evaluation_type": "Supplementary exploratory run",
+  "model_seed": 42,
+  "split_seed": 42,
+  "epochs": 30,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "classification_threshold": 0.5,
+  "device": "CPU",
+  "training_records": 16783,
+  "testing_records": 3597,
+  "trainable_parameters": 10881,
+  "training_seconds": 7.463460099999793,
+  "process_peak_before_training_mib": 475.74609375,
+  "process_peak_at_training_end_mib": 475.74609375,
+  "memory_measurement": "Process lifetime peak working set through end of training, including imports and data preparation",
+  "psutil_version": "7.2.2",
+  "parameter_storage_bytes": 43524,
+  "test_roc_auc": 0.7484360483717399,
+  "test_f1": 0.6043590690801626,
+  "privacy": null,
+  "fairness": {
+    "gender": {
+      "f1_gap": 0.06072401712728692,
+      "disclosure_control": "Detailed subgroup counts and metrics withheld"
+    },
+    "age_band": {
+      "f1_gap": 0.04594418305077341,
+      "disclosure_control": "Detailed subgroup counts and metrics withheld"
+    }
+  },
+  "minimum_subgroup_size": 30,
+  "fedavg_communication_estimate": {
+    "clients": 5,
+    "rounds": 10,
+    "transfers_per_client_per_round": 2,
+    "parameter_payload_bytes": 43524,
+    "total_payload_bytes": 4352400,
+    "total_payload_mib": 4.1507720947265625,
+    "measured_network_traffic": false
+  },
+  "limitations": [
+    "One supplementary run per model.",
+    "Fairness analysis is exploratory.",
+    "F1 gaps do not establish overall fairness.",
+    "Small subgroups are suppressed.",
+    "Aggregate subgroup metrics are not formally DP.",
+    "Peak memory includes process initialization.",
+    "Database server memory is excluded.",
+    "Parameter storage excludes optimizer states.",
+    "Communication estimate excludes protocol overhead.",
+    "Supplementary DP training adds privacy expenditure.",
+    "Original experiments remain unchanged.",
+    "Public release requires disclosure review."
+  ]
+}

@@ -1,5 +1,7 @@
 # Record of Processing Activities (ROPA)
 
+Revision: 16 December 2026 — research-level record; institutional approval pending.
+
 ## 1. Scope
 
 This record supports the Privacy-Aware Learning Analytics Data Management Framework developed for the MAC5043 Case Study. The compliance assessment considers a hypothetical Malaysian private higher education institution processing real student information. The research prototype uses the de-identified Open University Learning Analytics Dataset (OULAD) to evaluate academic risk prediction, differential privacy, federated learning and membership inference risks.
@@ -18,8 +20,8 @@ This document distinguishes completed experimental activities from proposed inst
 | Data Protection Officer | To be established according to applicable institutional and legal requirements |
 | International transfers | No transfer of identifiable student records is planned; external hosting and disclosure require review |
 | Implemented security measures | Restricted database roles and analyst view, identifier exclusion, runtime credential handling and Git exclusion rules |
-| Additional security measures | File-level and database storage restrictions, encryption and backup recovery require further verification |
-| Data disposal | Proposed controlled deletion of expired records, derived datasets and backups |
+| Additional security measures | TLS 1.3 and basic backup recovery demonstrated; certificate identity, mandatory TLS, storage encryption completion and file-level protections remain unverified |
+| Data disposal | Proposed controlled deletion of expired records, derived datasets and backups; temporary recovery artefact deletion demonstrated |
 
 Controller contact details, processor arrangements, recipient authorisation and applicable Data Protection Officer responsibilities must be established before real-world deployment. The restricted roles were tested within an administrative session; independent user authentication and migration of the existing training scripts to least-privilege access have not been demonstrated.
 
@@ -33,6 +35,8 @@ Controller contact details, processor arrangements, recipient authorisation and 
 - Analysis of privacy–utility trade-offs.
 - Research reporting and reproducibility.
 - Verification of privacy engineering controls.
+- Exploratory subgroup performance and computational efficiency assessment.
+- Dataset integrity and isolated environment reproducibility verification.
 
 Student predictions are intended to support academic intervention and human decision-making rather than automatically determine consequential student outcomes.
 
@@ -51,6 +55,9 @@ Student predictions are intended to support academic intervention and human deci
 | Individual prediction losses | Local membership inference calculations |
 | Privacy accounting parameters | Differential privacy verification |
 | Aggregate experimental results | Research analysis and reporting |
+| Gender and age-band subgroup statistics | Exploratory fairness evaluation; conditional disclosure only |
+| Synthetic access demonstration records | Test row-level access restrictions without real student records |
+| Dataset checksums and dependency versions | Reproducibility and integrity verification |
 
 Student identifiers and original academic outcomes are excluded from model predictors and the restricted analyst view. The binary at_risk label is retained in the view for supervised evaluation. Individual prediction probabilities and membership inference losses are processed locally and are not intended for publication.
 
@@ -77,11 +84,15 @@ Disability-related information and other potentially sensitive predictors requir
 | Federated learning | Five simulated clients and ten communication rounds |
 | Membership evaluation | Loss-based membership inference |
 | Attack records per evaluation | 7,194 |
-| Statistical analysis | Mean and sample standard deviation across five model seeds (42, 43, 44, 45 and 46) |
+| Statistical analysis | Mean and sample standard deviation across five model seeds (42, 43, 44, 45 and 46); three exploratory threshold tests and nine direct paired Wilcoxon comparisons with Holm correction |
 | Comparative analysis | Seven configurations; original and controlled retraining metrics kept separate |
-| Research outputs | Eight PNG figures and seven comparative tables, with 15 table output files |
+| Research outputs | Eight PNG figures and nine individual research tables, with 19 CSV/Markdown files including the earlier seven-table combined document |
 | Restricted analyst view | 23,977 records; 16 predictors and one binary label; no student identifier or original outcome columns |
 | Database permission tests | Authorised read succeeded; 10/10 predefined unauthorised operations rejected |
+| Supplementary evaluations | S01 and S02, seed 42; training time, peak process working set and gender/age-band F1 gaps; separate from original experiments |
+| Privacy control tests | 9/9 passed in original and fresh environments |
+| Synthetic access verification | 5/5 scenarios passed; simulated roles and row-level security; demonstration rolled back |
+| Reproducibility | Seven SHA-256 checksums matched; 96 pinned packages installed; pip check and nine tests passed; full workflow not run |
 
 All 35 original training experiments and 35 membership inference evaluations have been completed, with five repetitions per configuration. Accounting reconstruction using Opacus 1.6.0 used saved parameters and epoch histories, with 66 reconstructed steps per epoch and 30 epochs per run, not direct historical step logs. No additional model training was performed for that reconstruction.
 
@@ -100,10 +111,12 @@ All 35 original training experiments and 35 membership inference evaluations hav
 | Individual membership scores and losses | Researcher | During local evaluation only |
 | Audit and experiment logs | Researcher and administrator | 12 months |
 | Aggregate experimental results | Researcher and supervisor | According to institutional research policy |
+| Temporary recovery databases and backups | Authorised researcher and administrator | Only for the recovery demonstration; deletion verified |
+| Isolated reproduction workspace containing duplicate dataset files | Authorised researcher | Only as necessary for reproducibility and approved research retention; disposal pending |
 
 The retention periods remain proposed and require institutional approval. They are research policy choices, not statutory durations. The recipient designations do not independently grant database or file access; the analyst role is limited to the restricted modelling view.
 
-Expired records, derived datasets, model artefacts and associated backups must be handled through controlled disposal procedures. The proposed procedure is to identify expired artefacts, confirm applicable retention obligations and approval, remove authorised copies and address backups according to their retention schedule, then document and verify disposal. Actual disposal has not been demonstrated. Data must not be deleted prematurely while assessment and legitimate research retention requirements remain outstanding.
+Expired records, derived datasets, model artefacts and associated backups must be handled through controlled disposal procedures. The proposed procedure is to identify expired artefacts, confirm applicable retention obligations and approval, remove authorised copies and address backups according to their retention schedule, then document and verify disposal. On 16 December 2026, a custom-format backup was restored into a separate database containing 23,977 records and 23,977 unique students. The recovery database and temporary backup file were subsequently deleted; the original modelling count remained 23,977. This demonstrates ordinary temporary artefact disposal, not secure erasure, full record-level recovery integrity or institutional retention enforcement. The isolated reproduction workspace contains duplicate student-level data and its disposal has not been verified. Data must not be deleted prematurely while assessment and legitimate research retention requirements remain outstanding.
 
 ## 7. Technical and Organisational Security Measures
 
@@ -119,19 +132,23 @@ Expired records, derived datasets, model artefacts and associated backups must b
 | Local data directory permissions (PR6) | Windows directory ACL reviewed; full control displayed for SYSTEM, Administrators and local user; individual files, model and database storage not fully verified |
 | Git ignore rules | Dataset, credential and model exclusions configured; only data/README.md tracked under data/ at inspection; current tracked-file ignore-rule check returned no matches; historical commits not exhaustively audited |
 | Preliminary disclosure review | Completed for original Phase 7 scope; expanded outputs, source code and documentation require final disclosure review |
-| Encryption and backup recovery | Not verified |
-| Retention and secure disposal (PR7) | Documented; operational verification pending |
+| Encryption in transit | PostgreSQL TLS 1.3 with TLS_AES_256_GCM_SHA384 using sslmode=require; certificate identity and mandatory TLS enforcement unverified |
+| Storage encryption | Windows Device Encryption enabled; encryption in progress at last inspection; completion and protection status unverified |
+| Backup recovery | Separate database restored; 23,977 records and 23,977 unique students recovered; full content integrity and operational recovery objectives unverified |
+| Privacy control tests | 9/9 passed; seven warnings, including disabled secure randomness and RDP order range |
+| Data-subject access | 5/5 synthetic scenarios passed; independent authentication, correction and other rights unverified |
+| Retention and secure disposal (PR7) | Documented; temporary recovery artefact deletion verified; operational enforcement and secure erasure pending |
 | Institutional governance approval | Pending |
 
-The implemented experimental measures do not establish complete operational or legal compliance. Secure randomness was disabled during DP-SGD experimentation. Accounting applies per training mechanism under stated assumptions, not cumulatively to all experimental releases.
+The implemented experimental measures do not establish complete operational or legal compliance. Secure randomness was disabled during DP-SGD experimentation. Accounting applies per training mechanism under stated student-level and fixed-partition assumptions, not cumulatively to all experimental releases. S02 achieved epsilon = 0.992908 at delta = 0.000001 and adds a mechanism outside the 40 historical reconstructions. Upstream selection and label-stratified splitting are outside the fixed-partition accounting guarantee.
 
 ## 8. Data Disclosure and Publication
 
-The proposed research release excludes raw student-level datasets, student identifiers, individual prediction probabilities, individual membership scores and losses, database credentials, local database files, trained model weights and individual federated client updates.
+The proposed research release excludes raw student-level datasets, student identifiers, individual prediction probabilities, individual membership scores and losses, database credentials, local database files and backups, private keys, isolated reproduction workspaces, trained model weights and individual federated client updates.
 
-Source code, experimental configurations and aggregate results may be considered for release following appropriate disclosure review. The expanded study produced comparative JSON and CSV outputs, eight research figures and seven comparative tables (15 table files). The candidate release scope also includes 70 individual experimental result files, five expanded statistical summaries, 35 configurations, updated source scripts, PR4 accounting evidence and revised documentation. These outputs are candidates for review, not approved public releases. Final file-level disclosure inspection, figure and metadata inspection, and repository history review remain pending.
+Source code, experimental configurations and aggregate results may be considered for release following appropriate disclosure review. The expanded study produced comparative JSON and CSV outputs, eight research figures and nine individual research tables (19 CSV/Markdown files including the earlier seven-table combined document). The candidate release scope also includes 70 individual experimental result files, five expanded statistical summaries, 35 configurations, updated source scripts, PR4 accounting evidence and revised documentation. These outputs are candidates for review, not approved public releases. Targeted current-file and historical keyword screening and visual and reported metadata inspection of all eight figures were completed. Candidate scope also includes supplementary S01/S02 results, statistical analysis files, sanitised test evidence, checksum manifest, pinned dependencies and the reproduction script. Final candidate-file, staged-file and broader history review remain pending; historical author email disclosure requires a decision.
 
-Aggregate membership inference statistics are not themselves formally differentially private. Publication remains conditional on applicable dataset licensing, institutional requirements and residual disclosure risk assessment. Any use of external repositories or international hosting services must be assessed against applicable disclosure and transfer requirements before release.
+Aggregate membership inference, predictive and subgroup statistics are not established as formally differentially private. S01 and S02 showed gender F1 gaps of 0.060724 and 0.157010 and age-band gaps of 0.045944 and 0.188022 respectively. These single-run comparisons are exploratory. Minimum subgroup size 30 was used; suppression alone does not prevent disclosure through differencing with other totals. Review jointly and redact or withhold where needed. Publication remains conditional on applicable dataset licensing, institutional requirements and residual disclosure risk assessment. Any use of external repositories or international hosting services must be assessed against applicable disclosure and transfer requirements before release.
 
 Further details are documented in `privacy_release_review.md`.
 
@@ -139,7 +156,7 @@ Further details are documented in `privacy_release_review.md`.
 
 Applicable lawful processing conditions must be established before real-world deployment. Sensitive personal data, including disability-related information where applicable, requires separate necessity and legal assessment.
 
-GDPR is used as a comparative compliance framework, subject to its territorial applicability. Institutional requirements concerning transparency, student rights, data security, retention, human oversight and breach response must be assessed before production deployment. The proposed ROPA must be reviewed whenever processing purposes, data categories, recipients, retention or deployment arrangements change.
+GDPR is used as a comparative compliance framework, subject to its territorial applicability. Institutional requirements concerning transparency, student rights, data security, retention, human oversight and breach response must be assessed before production deployment. Five synthetic access scenarios demonstrated technical access restrictions, not real request handling or full rights compliance. Controller and DPO contact details, approved recipient categories, transfer safeguards where applicable, and formal retention approval remain to be established. The proposed ROPA must be reviewed whenever processing purposes, data categories, recipients, retention or deployment arrangements change.
 
 ## 10. Verification Status
 
@@ -152,9 +169,14 @@ GDPR is used as a comparative compliance framework, subject to its territorial a
 | PR4 — Privacy accounting | 40/40 reconstructions verified; 1,200 epoch values reproduced with zero numerical error; direct historical step logging absent |
 | PR5 — Membership inference | Passed within defined attack and threshold scope; 35 evaluations completed and all five epsilon = 1 runs met the acceptance threshold |
 | PR6 — Restricted storage | Partially verified |
-| PR7 — Retention and disposal | Documented; operational verification and approval pending |
+| PR7 — Retention and disposal | Documented; limited temporary disposal demonstration passed; operational enforcement, secure erasure and approval pending |
 | Comparative analysis, research figures and tables | Completed |
-| Preliminary privacy release review | Completed for original Phase 7 scope; expanded disclosure review pending |
+| Preliminary privacy release review | Targeted screening and eight figure inspections completed; final candidate review pending |
+| Privacy control tests | 9/9 passed |
+| Data-subject access | 5/5 synthetic scenarios passed; operational rights procedures pending |
+| TLS and backup recovery | Demonstrated within test scope; full security verification pending |
+| Fairness and efficiency | Two exploratory supplementary runs completed; broader assessment pending |
+| Reproducibility | VerifyOnly passed; full database-to-results workflow unverified |
 | Full organisational compliance assessment | Pending |
 | Institutional approval | Not obtained |
 | Production deployment approval | Not obtained |
@@ -167,6 +189,7 @@ This ROPA represents a research-level processing record. Proposed institutional 
 2. Malaysian Personal Data Protection Act 2010, particularly Section 10: Retention Principle.
 3. Personal Data Protection (Amendment) Act 2024.
 4. MAC5043 Assignment 2, Section 6.1, Tables 6.1 and 6.2.
+5. National Institute of Standards and Technology (2025). Guidelines for Evaluating Differential Privacy Guarantees. NIST SP 800-226. https://doi.org/10.6028/NIST.SP.800-226
 
 ## 12. Supporting Evidence
 
@@ -187,3 +210,22 @@ Paths are relative to the repository root.
 - `compliance/privacy_release_review.md`
 - `compliance/verification_checklist.md`
 - Phase 9 SQL access control, data minimisation, accounting reconstruction and local storage verification outputs retained as research evidence; screenshot locations are not assumed to be tracked in Git.
+
+Additional evidence (repository-relative paths):
+
+- `tests/test_privacy_controls.py`
+- `compliance/logs/privacy_control_tests.xml`
+- `compliance/tests/verify_data_subject_access.sql`
+- `compliance/logs/data_subject_access_verification.txt`
+- `results/S01_efficiency_fairness.json`
+- `results/S02_efficiency_fairness.json`
+- `src/evaluate_efficiency_fairness.py`
+- `results/hypothesis_analysis_35_runs.json`
+- `results/statistical_comparisons_35_runs.json`
+- `results/tables_35_runs/08_hypothesis_outcomes.md`
+- `results/tables_35_runs/09_statistical_comparisons.md`
+- `dataset_sha256.txt`
+- `requirements-case-study-pinned.txt`
+- `scripts/reproduce_case_study.ps1`
+
+TLS, storage, recovery and clean-environment evidence should be retained locally or in the report after redaction; saved screenshot locations remain unverified.

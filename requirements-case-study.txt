@@ -37,3 +37,5 @@ threadpoolctl==3.8.0
 torch==2.15.0+cpu
 typing_extensions==4.16.0
 tzdata==2026.6
+flwr==1.46.0
+psutil==7.2.2

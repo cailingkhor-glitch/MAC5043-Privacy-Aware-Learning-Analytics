@@ -1,0 +1,397 @@
+{
+  "phase": "Phase 22",
+  "analysis": "Direct paired model comparisons",
+  "analysis_status": "Exploratory",
+  "proposed_model": "DP-SGD (epsilon=1)",
+  "model_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "split_seed": 42,
+  "attack_seed": 42,
+  "number_of_pairs_per_comparison": 5,
+  "number_of_comparisons": 9,
+  "significance_level": 0.05,
+  "statistical_test": "Two-sided Wilcoxon signed-rank with exhaustive sign permutations",
+  "multiple_comparison_correction": "Holm",
+  "model_retraining": false,
+  "experiment_groups": {
+    "Random Forest": {
+      "suffix": "random_forest",
+      "ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E22",
+        "E23"
+      ]
+    },
+    "Matched Neural Network": {
+      "suffix": "neural_network",
+      "ids": [
+        "E04",
+        "E05",
+        "E06",
+        "E24",
+        "E25"
+      ]
+    },
+    "FedAvg": {
+      "suffix": "fedavg",
+      "ids": [
+        "E19",
+        "E20",
+        "E21",
+        "E34",
+        "E35"
+      ]
+    },
+    "DP-SGD (epsilon=1)": {
+      "suffix": "dp_sgd",
+      "ids": [
+        "E07",
+        "E08",
+        "E09",
+        "E26",
+        "E27"
+      ]
+    }
+  },
+  "observations": {
+    "Random Forest": {
+      "test_roc_auc": [
+        0.765039550007662,
+        0.76114722271556,
+        0.7616357872910376,
+        0.7648649939634705,
+        0.7620116678453339
+      ],
+      "attack_roc_auc": [
+        0.8739286260003065,
+        0.8726083322918607,
+        0.8719406690575324,
+        0.8721944869728573,
+        0.8711639120389532
+      ],
+      "training_seconds": [
+        3.9032098000170663,
+        3.8392510999692604,
+        3.8674301999853924,
+        3.9260637999977916,
+        4.088044699979946
+      ]
+    },
+    "Matched Neural Network": {
+      "test_roc_auc": [
+        0.7484360483717399,
+        0.7440293497795369,
+        0.748009035238842,
+        0.7433019527836319,
+        0.744085451354805
+      ],
+      "attack_roc_auc": [
+        0.5161353300857934,
+        0.5231837237484145,
+        0.5201450580206577,
+        0.5217088515288084,
+        0.5205705740172536
+      ],
+      "training_seconds": [
+        7.607943499984685,
+        7.179641499998979,
+        7.155094299989287,
+        7.205435699986992,
+        6.570948999986285
+      ]
+    },
+    "FedAvg": {
+      "test_roc_auc": [
+        0.7419619265857993,
+        0.7417577168518232,
+        0.7427901461269715,
+        0.7419433329208532,
+        0.7412928752281731
+      ],
+      "attack_roc_auc": [
+        0.5059266560517603,
+        0.5070931441416019,
+        0.5076823587815164,
+        0.5074661807336589,
+        0.5064848390555593
+      ],
+      "training_seconds": [
+        7.423869800000148,
+        7.857504600000084,
+        7.393073200000117,
+        7.78041010000743,
+        7.436042200017255
+      ]
+    },
+    "DP-SGD (epsilon=1)": {
+      "test_roc_auc": [
+        0.7165748417454707,
+        0.7155228570640859,
+        0.7175104557307277,
+        0.7205699150654208,
+        0.7113407250631704
+      ],
+      "attack_roc_auc": [
+        0.505745064945775,
+        0.505292343131215,
+        0.5057644259042978,
+        0.5059796764810882,
+        0.5053908869320796
+      ],
+      "training_seconds": [
+        16.695443200005684,
+        18.569847500009928,
+        19.70679690001998,
+        15.641595500026597,
+        15.577590600005351
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "dp_mean": 0.7163037589337751,
+      "dp_std_dev": 0.0033530286354654204,
+      "baseline_mean": 0.7629398443646128,
+      "baseline_std_dev": 0.0018635003115219392,
+      "mean_difference": -0.0466360854306,
+      "difference_std_dev": 0.002847442220770538,
+      "paired_differences": [
+        -0.048464708262,
+        -0.045624365651,
+        -0.04412533156,
+        -0.044295078898,
+        -0.050670942782
+      ],
+      "wilcoxon_statistic": 0.0,
+      "p_value": 0.0625,
+      "number_of_pairs": 5,
+      "nonzero_pairs": 5,
+      "proposed_model": "DP-SGD (epsilon=1)",
+      "baseline": "Random Forest",
+      "metric": "test_roc_auc",
+      "holm_p_value": 0.5625,
+      "statistically_significant": false,
+      "interpretation": "Not statistically significant"
+    },
+    {
+      "dp_mean": 0.5056344794788911,
+      "dp_std_dev": 0.0002848994553132224,
+      "baseline_mean": 0.872367205272302,
+      "baseline_std_dev": 0.0010192958707239503,
+      "mean_difference": -0.3667327257936,
+      "difference_std_dev": 0.000992982087987173,
+      "paired_differences": [
+        -0.368183561055,
+        -0.367315989161,
+        -0.366176243153,
+        -0.366214810492,
+        -0.365773025107
+      ],
+      "wilcoxon_statistic": 0.0,
+      "p_value": 0.0625,
+      "number_of_pairs": 5,
+      "nonzero_pairs": 5,
+      "proposed_model": "DP-SGD (epsilon=1)",
+      "baseline": "Random Forest",
+      "metric": "attack_roc_auc",
+      "holm_p_value": 0.5625,
+      "statistically_significant": false,
+      "interpretation": "Not statistically significant"
+    },
+    {
+      "dp_mean": 17.23825474001351,
+      "dp_std_dev": 1.8349802558007664,
+      "baseline_mean": 3.9247999199898915,
+      "baseline_std_dev": 0.09711652054032004,
+      "mean_difference": 13.3134548200238,
+      "difference_std_dev": 1.906580374516346,
+      "paired_differences": [
+        12.792233399989,
+        14.730596400041,
+        15.839366700035,
+        11.715531700029,
+        11.489545900025
+      ],
+      "wilcoxon_statistic": 0.0,
+      "p_value": 0.0625,
+      "number_of_pairs": 5,
+      "nonzero_pairs": 5,
+      "proposed_model": "DP-SGD (epsilon=1)",
+      "baseline": "Random Forest",
+      "metric": "training_seconds",
+      "holm_p_value": 0.5625,
+      "statistically_significant": false,
+      "interpretation": "Not statistically significant"
+    },
+    {
+      "dp_mean": 0.7163037589337751,
+      "dp_std_dev": 0.0033530286354654204,
+      "baseline_mean": 0.7455723675057111,
+      "baseline_std_dev": 0.0024435948977627295,
+      "mean_difference": -0.0292686085718,
+      "difference_std_dev": 0.003988275525999942,
+      "paired_differences": [
+        -0.031861206626,
+        -0.028506492715,
+        -0.030498579508,
+        -0.022732037718,
+        -0.032744726292
+      ],
+      "wilcoxon_statistic": 0.0,
+      "p_value": 0.0625,
+      "number_of_pairs": 5,
+      "nonzero_pairs": 5,
+      "proposed_model": "DP-SGD (epsilon=1)",
+      "baseline": "Matched Neural Network",
+      "metric": "test_roc_auc",
+      "holm_p_value": 0.5625,
+      "statistically_significant": false,
+      "interpretation": "Not statistically significant"
+    },
+    {
+      "dp_mean": 0.5056344794788911,
+      "dp_std_dev": 0.0002848994553132224,
+      "baseline_mean": 0.5203487074801855,
+      "baseline_std_dev": 0.002632990505316078,
+      "mean_difference": -0.014714228001200001,
+      "difference_std_dev": 0.002745405682692634,
+      "paired_differences": [
+        -0.01039026514,
+        -0.017891380617,
+        -0.014380632116,
+        -0.015729175048,
+        -0.015179687085
+      ],
+      "wilcoxon_statistic": 0.0,
+      "p_value": 0.0625,
+      "number_of_pairs": 5,
+      "nonzero_pairs": 5,
+      "proposed_model": "DP-SGD (epsilon=1)",
+      "baseline": "Matched Neural Network",
+      "metric": "attack_roc_auc",
+      "holm_p_value": 0.5625,
+      "statistically_significant": false,
+      "interpretation": "Not statistically significant"
+    },
+    {
+      "dp_mean": 17.23825474001351,
+      "dp_std_dev": 1.8349802558007664,
+      "baseline_mean": 7.143812799989246,
+      "baseline_std_dev": 0.37040470765868355,
+      "mean_difference": 10.0944419400244,
+      "difference_std_dev": 1.7793451295757097,
+      "paired_differences": [
+        9.087499700021,
+        11.390206000011,
+        12.551702600031,
+        8.43615980004,
+        9.006641600019
+      ],
+      "wilcoxon_statistic": 0.0,
+      "p_value": 0.0625,
+      "number_of_pairs": 5,
+      "nonzero_pairs": 5,
+      "proposed_model": "DP-SGD (epsilon=1)",
+      "baseline": "Matched Neural Network",
+      "metric": "training_seconds",
+      "holm_p_value": 0.5625,
+      "statistically_significant": false,
+      "interpretation": "Not statistically significant"
+    },
+    {
+      "dp_mean": 0.7163037589337751,
+      "dp_std_dev": 0.0033530286354654204,
+      "baseline_mean": 0.7419491995427241,
+      "baseline_std_dev": 0.0005419443650459894,
+      "mean_difference": -0.025645440608800002,
+      "difference_std_dev": 0.0030555630209788518,
+      "paired_differences": [
+        -0.02538708484,
+        -0.026234859788,
+        -0.025279690396,
+        -0.021373417855,
+        -0.029952150165
+      ],
+      "wilcoxon_statistic": 0.0,
+      "p_value": 0.0625,
+      "number_of_pairs": 5,
+      "nonzero_pairs": 5,
+      "proposed_model": "DP-SGD (epsilon=1)",
+      "baseline": "FedAvg",
+      "metric": "test_roc_auc",
+      "holm_p_value": 0.5625,
+      "statistically_significant": false,
+      "interpretation": "Not statistically significant"
+    },
+    {
+      "dp_mean": 0.5056344794788911,
+      "dp_std_dev": 0.0002848994553132224,
+      "baseline_mean": 0.5069306357528194,
+      "baseline_std_dev": 0.0007219790250116373,
+      "mean_difference": -0.0012961562738,
+      "difference_std_dev": 0.0007001154974574932,
+      "paired_differences": [
+        -0.000181591106,
+        -0.00180080101,
+        -0.001917932877,
+        -0.001486504253,
+        -0.001093952123
+      ],
+      "wilcoxon_statistic": 0.0,
+      "p_value": 0.0625,
+      "number_of_pairs": 5,
+      "nonzero_pairs": 5,
+      "proposed_model": "DP-SGD (epsilon=1)",
+      "baseline": "FedAvg",
+      "metric": "attack_roc_auc",
+      "holm_p_value": 0.5625,
+      "statistically_significant": false,
+      "interpretation": "Not statistically significant"
+    },
+    {
+      "dp_mean": 17.23825474001351,
+      "dp_std_dev": 1.8349802558007664,
+      "baseline_mean": 7.5781799800050065,
+      "baseline_std_dev": 0.2220352252055661,
+      "mean_difference": 9.6600747600086,
+      "difference_std_dev": 1.8602405407346325,
+      "paired_differences": [
+        9.271573400006,
+        10.71234290001,
+        12.31372370002,
+        7.861185400019,
+        8.141548399988
+      ],
+      "wilcoxon_statistic": 0.0,
+      "p_value": 0.0625,
+      "number_of_pairs": 5,
+      "nonzero_pairs": 5,
+      "proposed_model": "DP-SGD (epsilon=1)",
+      "baseline": "FedAvg",
+      "metric": "training_seconds",
+      "holm_p_value": 0.5625,
+      "statistically_significant": false,
+      "interpretation": "Not statistically significant"
+    }
+  ],
+  "limitations": [
+    "Five paired runs provide limited statistical power.",
+    "Minimum exact two-sided p-value with five nonzero pairs is 0.0625.",
+    "All runs share the same dataset partition.",
+    "Inference is conditional on the experimental design.",
+    "Matching seeds does not guarantee independent or symmetric paired differences.",
+    "DP-specific random seeds were not recorded.",
+    "Non-significance does not establish equivalence.",
+    "Membership inference is not a formal DP guarantee.",
+    "Training times may be affected by system load.",
+    "Random Forest differs in architecture and preprocessing.",
+    "FedAvg is a local simulation without formal DP."
+  ]
+}

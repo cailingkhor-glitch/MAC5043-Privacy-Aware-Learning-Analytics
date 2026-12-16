@@ -19,7 +19,7 @@ The objective is to examine predictive utility, privacy leakage and computationa
 - Matplotlib 3.11.2 and Flower 1.46.0 were reported in the completed experimental outputs.
 - Internet access if dependencies or the dataset must be downloaded.
 
-Consult `requirements.txt` and `requirements-case-study.txt` for dependency specifications. Verify that it covers the full case study before attempting a fresh installation; the original baseline setup alone is not evidence of complete end-to-end reproducibility.
+The final environment is recorded in `requirements-case-study-pinned.txt` (96 pinned packages), with `requirements-case-study.txt` providing the case study dependency specification. The pinned environment includes PyTorch 2.15.0+cpu, Opacus 1.6.0, Flower 1.46.0, psutil 7.2.2 and pytest 9.2.0. Fresh installation and dependency compatibility checks passed on Windows with Python 3.13.5 on 16 December 2026.
 
 ## 3. Dataset and Data Preparation
 
@@ -43,7 +43,7 @@ The local database used for the final case study is `mac5043_oulad_case_study`. 
 
 Student identifiers and original final outcomes are excluded from predictors. SQL runtime checks reported zero duplicate students, missing or invalid labels, selected observation-window inconsistencies and relational integrity violations. Preprocessing reported no overlapping split records or missing/infinite features. Predictor necessity, including disability-related attributes, remains subject to separate assessment.
 
-Raw data, credentials and local trained model artefacts are excluded from the proposed release.
+All seven local CSV files have SHA-256 digests recorded in `dataset_sha256.txt`. All seven matched during isolated environment verification. This establishes consistency with the recorded local files, not independent authentication of the original download. Raw data, credentials and local trained model artefacts are excluded from the proposed release.
 
 ## 4. Setup and Reproduction
 
@@ -65,7 +65,27 @@ powershell -ExecutionPolicy Bypass -File experiments\run_all.ps1 -CheckOnly
 
 These commands are retained from the original README. They have not been verified as a complete final-case-study automation pipeline. Review their contents before execution.
 
-### 4.2 Final case study workflow
+### 4.2 Automated final case study workflow
+
+Place the seven OULAD CSV files in `data/` before running the workflow. `scripts/download_data.ps1` is available for dataset acquisition; downloaded files must match the recorded checksums. PostgreSQL 17 with TLS enabled and a working local administrator login is required for full reproduction. Python 3.13 must be available through the Windows `py` launcher.
+
+From the repository root in CMD, verify the environment without retraining:
+
+```cmd
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\reproduce_case_study.ps1 -VerifyOnly
+```
+
+On 16 December 2026 this command verified all seven checksums, installed 96 pinned dependencies in a fresh isolated workspace, reported no broken requirements and passed all nine privacy control tests (seven warnings). No database was created and the full experimental pipeline was not run.
+
+The intended full workflow is:
+
+```cmd
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\reproduce_case_study.ps1
+```
+
+The script is designed to copy inputs into a separate workspace, create `mac5043_final_reproduction` (refusing an existing database), require TLS, import data, execute training and membership inference, regenerate analyses and run supplementary evaluations and unit tests. It does not overwrite the original result directory by design. Full execution remains unverified; review the script and prerequisites before use. It does not reproduce host-level security settings or guarantee identical stochastic DP-SGD results. The isolated workspace contains copies of student-level data and must remain local and be disposed of according to the retention plan.
+
+### 4.3 Manual final case study workflow
 
 Use the existing case study database, local dataset and compatible Python environment. In CMD, from the repository root, activate the virtual environment at its actual location. For a conventional repository-local environment:
 
@@ -113,7 +133,14 @@ python src\generate_figures.py
 python src\verify_privacy_accounting.py
 ```
 
-These nine analysis and accounting verification commands completed successfully in the existing case study environment. A fresh end-to-end reconstruction of the entire final pipeline has not been independently verified.
+These nine analysis and accounting verification commands completed successfully in the existing case study environment. Additional statistical analysis commands, also executed successfully, are:
+
+```cmd
+python src\analyse_hypotheses.py
+python src\compare_statistical_significance.py
+```
+
+Supplementary runs S01 and S02 were executed with `src/evaluate_efficiency_fairness.py --run-id S01` and `--run-id S02` respectively (prefix each invocation with `python`). They are separate from the 35 original experiments and should not be repeated merely to regenerate documentation. The script refuses to overwrite its existing supplementary results. A fresh end-to-end reconstruction of the entire pipeline remains unverified.
 
 ## 5. Experiment Configurations
 
@@ -127,7 +154,7 @@ These nine analysis and accounting verification commands completed successfully 
 | E16–E18, E32–E33 | DP-SGD | Epsilon = 10 | Completed |
 | E19–E21, E34–E35 | FedAvg | No formal differential privacy | Completed |
 
-There are 35 original training runs and 35 membership inference evaluations using controlled retraining, covering seven configurations and five model seeds (42, 43, 44, 45 and 46). Split and attack sampling seeds are fixed at 42. Execution status is based on recorded results; some configuration metadata may still say `Planned` and should be reconciled separately.
+There are 35 original training runs and 35 membership inference evaluations using controlled retraining, covering seven configurations and five model seeds (42, 43, 44, 45 and 46). Split and attack sampling seeds are fixed at 42. All 35 configuration files were verified as `Completed` on 16 December 2026. Supplementary runs S01 and S02 are reported separately.
 
 Matched neural architectures use 136–64–32–1 units, Adam, learning rate 0.001 and batch size 256. Central neural training uses 30 epochs. DP-SGD uses RDP accounting, Poisson sampling, maximum gradient norm 1.0 and delta = 0.000001. FedAvg uses five simulated clients, ten communication rounds, three local epochs per round, full participation and sample-weighted aggregation with a balanced IID-approximation partition.
 
@@ -189,6 +216,41 @@ Original training and controlled retraining results are preserved separately. Th
 - `results/mia_summary_35_runs.json`
 - `results/privacy_accounting_verification_40_runs.json`
 
+### 6.5 Exploratory statistical hypothesis analysis
+
+The threshold analysis used five seed-matched observations for the designated epsilon = 1 configuration and the matched neural baseline where applicable. Two-sided exact Wilcoxon signed-rank tests and Holm adjustment were used at alpha = 0.05.
+
+| Research question | Criterion | Observed | Descriptive outcome | Raw p | Holm p |
+|---|---|---:|---|---:|---:|
+| RQ2: Predictive utility | ROC-AUC retention >= 95% | 96.074344% | Met | 0.0625 | 0.1875 |
+| RQ3: Privacy protection | Attack ROC-AUC <= 0.55 | 0.505634 | Met | 0.0625 | 0.1875 |
+| RQ4: Computational efficiency | Training overhead <= 30% | 141.303282% | Not met | 0.0625 | 0.1875 |
+
+Nine additional paired comparisons assessed epsilon = 1 DP-SGD against Random Forest, matched neural network and FedAvg for predictive ROC-AUC, attack ROC-AUC and training time. All nine had raw p = 0.0625 and Holm-adjusted p = 0.5625; none was statistically significant. With five nonzero pairs, the minimum attainable two-sided exact p-value is 0.0625. The analyses are exploratory, conditional on a shared fixed split, and do not establish equivalence or statistical confirmation of threshold attainment. Threshold tests and direct model comparisons are distinct.
+
+Evidence: `results/hypothesis_analysis_35_runs.json`, `results/statistical_comparisons_35_runs.json`, and individual tables 08 and 09 in `results/tables_35_runs/`. The original combined Markdown table document contains the earlier seven tables; the two new tables are separate (nine individual tables, 19 CSV/Markdown files including the earlier combined document).
+
+### 6.6 Supplementary efficiency and subgroup performance
+
+S01 (matched neural network) and S02 (DP-SGD, epsilon = 1) used model seed 42 and the fixed split seed 42. These are separate exploratory runs, not additions to the five-seed original summaries.
+
+| Metric | S01 | S02 |
+|---|---:|---:|
+| Training time (s) | 7.463460 | 17.687305 |
+| Peak process working set (MiB) | 475.746094 | 487.171875 |
+| Parameter storage (bytes) | 43,524 | 43,524 |
+| Achieved epsilon | N/A | 0.992908 |
+| Gender F1 gap | 0.060724 | 0.157010 |
+| Age-band F1 gap | 0.045944 | 0.188022 |
+
+Peak memory includes imports and data preparation and excludes database server memory. Parameter storage excludes optimiser states and serialisation overhead. For five FedAvg clients and ten rounds, assuming one full parameter upload and download per client per round, estimated parameter traffic is 4,352,400 bytes (4.150772 MiB); actual network traffic and protocol overhead were not measured.
+
+Detailed subgroup counts and subgroup-level F1 scores are withheld following disclosure review. Original aggregate F1 gaps are preserved.
+
+The minimum subgroup size was 30. S02 exhibited larger observed F1 disparities; one run per model is insufficient to establish general fairness effects or discrimination. Subgroup metrics are not formally DP and require disclosure review, including consideration of small groups and differencing risks. S02 is an additional privacy-consuming training mechanism and is not included in the 40 historical accounting reconstructions. No individual predictions or weights were saved by the supplementary script.
+
+Evidence: `results/S01_efficiency_fairness.json`, `results/S02_efficiency_fairness.json` and `src/evaluate_efficiency_fairness.py`.
+
 ## 7. Repository Structure
 
 | Path | Content |
@@ -198,7 +260,10 @@ Original training and controlled retraining results are preserved separately. Th
 | `data/` | Dataset documentation and excluded local CSV files |
 | `src/` | Data preparation, training, membership evaluation and comparative analysis |
 | `sql/` | Database creation, imports, feature views and integrity checks |
-| `scripts/` | Dataset download and original baseline reproduction |
+| `scripts/` | Dataset download, original baseline and final case study reproduction |
+| `tests/` | Nine privacy control tests |
+| `dataset_sha256.txt` | Seven dataset file checksums |
+| `requirements-case-study-pinned.txt` | Verified Windows environment snapshot |
 | `configs/` | 35 experiment configurations |
 | `experiments/` | Original Windows reproduction entry point |
 | `results/` | Experiment results, summaries, figures and tables |
@@ -214,10 +279,23 @@ Original training and controlled retraining results are preserved separately. Th
 | PR3 — Privacy budget | Epsilon = 0.992908 at delta = 0.000001; designated criterion passed |
 | PR4 — Privacy accounting | 40/40 reconstructions verified; 1,200 epoch values reproduced with zero numerical error; direct historical step logging absent |
 | PR5 — Membership inference | 35 evaluations completed; all five epsilon = 1 runs met attack AUC <= 0.55 |
-| PR6 — Restricted storage | Partially verified; directory ACL and Git exclusions reviewed |
-| PR7 — Retention and disposal | Documented; operational verification and approval pending |
+| PR6 — Restricted storage | Partially verified; directory ACL and Git exclusions reviewed; device encryption enabled but completion unverified |
+| PR7 — Retention and disposal | Documented; temporary recovery database and backup deletion demonstrated; secure erasure and institutional approval pending |
 
 PostgreSQL restricted roles `mac5043_analyst` and `mac5043_unauthorised` were created in the local case study environment. The analyst was granted SELECT access to `public.day60_analyst_view`, which excludes student identifiers and original outcome categories. Permission tests used SET ROLE within an administrative session. These controls were demonstrated locally; this README does not establish that the role setup is automated or that training scripts authenticate with least privilege.
+
+Additional technical demonstrations completed on 16 December 2026:
+
+| Control | Verified outcome and scope |
+|---|---|
+| Privacy unit tests | 9/9 passed, including clipping, noise calibration, accounting progression and private training integration; also passed in a fresh environment |
+| Data-subject access | 5/5 synthetic-record scenarios passed using simulated roles and row-level security; demonstration rolled back and original count preserved |
+| Encryption in transit | PostgreSQL TLS 1.3, TLS_AES_256_GCM_SHA384, verified with sslmode=require; certificate identity and mandatory TLS enforcement not verified |
+| Storage encryption | Windows Device Encryption enabled; encryption was in progress at last inspection; completion unverified |
+| Backup and recovery | Custom-format backup restored into a separate database; 23,977 records and 23,977 unique students recovered |
+| Temporary data disposal | Recovery database removed and backup file deleted; original modelling count remained 23,977; ordinary deletion, not secure erasure |
+
+Evidence includes `tests/test_privacy_controls.py`, `compliance/logs/privacy_control_tests.xml` (hostname removed), `compliance/tests/verify_data_subject_access.sql`, and `compliance/logs/data_subject_access_verification.txt`. TLS, storage and recovery terminal or screenshot evidence should be retained locally or in the report after redaction. These demonstrations are not evidence of full operational legal compliance.
 
 The original setup verification on 2 December 2026 reported 39 passed checks and zero failures. Its historical evidence is in `compliance/logs/setup_verification.txt`. The original check can be invoked with:
 
@@ -234,10 +312,10 @@ See [DPIA](compliance/DPIA.md), [ROPA](compliance/ROPA.md), [verification checkl
 - DP accounting is per training mechanism under the fixed-partition and student-level assumptions. Cumulative release accounting and preprocessing assumptions require separate assessment. Secure randomness was disabled for experimentation.
 - Empirical membership inference covers one loss-based attack and five model seeds. Aggregate attack metrics are not themselves formally DP releases.
 - FedAvg is a local simulation without formal DP or secure aggregation; timings exclude real network costs.
-- Restricted-role tests do not establish independent authentication or production security. File-level, model storage, database storage, encryption and backup recovery checks remain incomplete.
-- Retention and disposal procedures are proposed; actual disposal and institutional approval are pending.
-- Predictor necessity, fairness, subgroup evaluation, lawful processing and human oversight require additional assessment before deployment.
-- Full fresh-environment reproduction, dependency completeness and configuration status metadata require final review.
+- Restricted-role tests do not establish independent authentication or least-privilege training. TLS encryption and basic backup recovery were demonstrated; certificate identity, mandatory TLS, full storage encryption, file-level permissions and production recovery integrity remain unverified.
+- Retention procedures are documented and temporary recovery artefacts were deleted. Secure erasure, operational retention enforcement and institutional approval remain pending.
+- Predictor necessity, lawful processing and human oversight require assessment before deployment. Synthetic access tests do not cover all data-subject rights. Exploratory subgroup evaluation revealed larger F1 gaps for S02; broader fairness assessment remains pending.
+- Clean-environment installation and nine unit tests passed; full database-to-results reproduction remains unverified. Exact DP-SGD results may vary because independent sampling and noise seeds were not recorded. The supplementary DP run adds privacy expenditure; no cumulative release guarantee is claimed.
 - Raw student data, individual predictions, membership scores, credentials, trained weights and individual client updates are excluded from the proposed public release. Source code, figures, tables and aggregate results remain conditional on final disclosure review and applicable institutional requirements.
 
 **Public release is not authorised by this README.** Review the candidate files and applicable requirements before pushing or distributing them. No production deployment or institutional approval is claimed.

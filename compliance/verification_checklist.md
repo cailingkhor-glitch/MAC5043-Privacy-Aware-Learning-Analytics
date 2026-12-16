@@ -27,18 +27,18 @@ The checklist distinguishes implemented technical controls, experimental verific
 | C01 | PDPA General Principle, Section 6 | Establish lawful processing purposes and assess sensitive personal data | Documented; institutional verification pending |
 | C02 | PDPA Notice and Choice, Section 7 | Establish an appropriate privacy notice and applicable notice procedures | Pending |
 | C03 | PDPA Disclosure, Section 8 | Restrict unauthorised disclosure and review proposed information releases | Partially verified |
-| C04 | PDPA Security, Section 9 | Implement database access restrictions and protected storage | Partially verified; restricted-role tests passed (10/10); storage and encryption verification incomplete |
-| C05 | PDPA Retention, Section 10 | Establish retention periods and verify controlled disposal | Documented; operational verification pending |
+| C04 | PDPA Security, Section 9 | Implement database access restrictions and protected storage | Partially verified; 10/10 restricted-role tests passed; TLS 1.3 demonstrated; full storage protection and TLS enforcement remain unverified |
+| C05 | PDPA Retention, Section 10 | Establish retention periods and verify controlled disposal | Partially verified; temporary recovery database and backup deletion confirmed; operational retention enforcement and secure erasure pending |
 | C06 | PDPA Data Integrity, Section 11 | Perform dataset validation and resolve key or relationship violations | Technical integrity checks passed within the experimental scope |
-| C07 | PDPA Access, Section 12 | Establish authorised access and correction procedures | Pending |
+| C07 | PDPA Access, Section 12 | Establish authorised access and correction procedures | Partially verified; five synthetic access scenarios passed; correction and operational identity verification pending |
 | C08 | PDPA Amendment Act 2024 | Assess applicable breach response, DPO, portability, processor security and transfer obligations | Documented at planning level; verification pending |
 | C09 | GDPR Article 5 | Apply purpose limitation, data minimisation, accuracy, security and accountability | Partially verified |
 | C10 | GDPR Articles 6 and 9 | Establish applicable lawful processing bases and special-category safeguards | Pending institutional assessment |
 | C11 | GDPR Article 25 | Apply privacy-by-design measures, identifier exclusion, DP-SGD and simulated FedAvg | Partially verified through experimental implementation |
-| C12 | GDPR Article 32 | Verify access restrictions, encryption, recovery and appropriate security measures | Partially verified; additional security tests required |
+| C12 | GDPR Article 32 | Verify access restrictions, encryption, recovery and appropriate security measures | Partially verified; restricted-role tests, TLS 1.3 and basic backup recovery demonstrated; additional security tests required |
 | C13 | GDPR Article 35 | Document privacy risks, mitigation measures and residual risks through a DPIA | Research-level DPIA completed; institutional approval pending |
-| C14 | GDPR Articles 15–22 | Establish and verify applicable data subject rights procedures | Pending |
-| C15 | Education sector and ethical requirements | Evaluate fairness, transparency and human oversight | Documented; additional verification required |
+| C14 | GDPR Articles 15–22 | Establish and verify applicable data subject rights procedures | Partially verified; 5/5 synthetic right-of-access scenarios passed; other rights and operational procedures pending |
+| C15 | Education sector and ethical requirements | Evaluate fairness, transparency and human oversight | Partially verified; exploratory gender and age-band F1 evaluation completed; broader fairness, transparency and human oversight assessment pending |
 
 ## 4. Technical Privacy Acceptance Criteria
 
@@ -49,8 +49,8 @@ The checklist distinguishes implemented technical controls, experimental verific
 | PR3 | Verify achieved epsilon does not exceed 1 at delta = 0.000001 for the designated DP-SGD experiment | Achieved epsilon = 0.992908 | Passed |
 | PR4 | Record epsilon, delta, clipping norm, noise multiplier, sampling settings, training steps and accounting method | 40/40 original and retraining files and 1,200 epoch accounting values reproduced; maximum absolute error 0.0; 1,980 reconstructed steps per run | Reconstruction verified; direct historical step logging absent |
 | PR5 | Record membership inference ROC-AUC for every applicable model and seed; assess the epsilon = 1 threshold of 0.55 or below | All 35 evaluations completed; all five epsilon = 1 experiments satisfied the threshold | Passed |
-| PR6 | Verify restricted access to student-level data and model artefacts | Restricted-role access tests passed; data directory ACL reviewed; only data/README.md tracked under data/; dataset and model exclusion rules configured; individual file, model storage and database storage permissions not fully verified | Partially verified |
-| PR7 | Document processing purposes, retention periods and disposal procedures | ROPA records purposes, proposed retention periods and controlled disposal arrangements | Documented; operational verification and approval pending |
+| PR6 | Verify restricted access to student-level data and model artefacts | Restricted-role access tests passed; data directory ACL reviewed; only data/README.md tracked under data/; dataset and model exclusion rules configured; Windows Device Encryption enabled but completion unverified; individual file, model storage and database storage permissions not fully verified | Partially verified |
+| PR7 | Document processing purposes, retention periods and disposal procedures | ROPA records purposes, proposed retention periods and controlled disposal arrangements; temporary recovery database and backup file removed; original modelling count preserved | Documented; limited disposal demonstration passed; operational enforcement, secure erasure and approval pending |
 
 ## 5. Dataset and Feature Verification
 
@@ -73,6 +73,7 @@ The checklist distinguishes implemented technical controls, experimental verific
 | Overlapping split records | 0 |
 | Original / encoded input features | 16 / 136 |
 | Neural preprocessing | Fixed transformations |
+| Dataset SHA-256 verification | Seven of seven local CSV files matched the recorded manifest in a fresh workspace |
 
 The implemented dataset controls support data minimisation and integrity objectives. However, the necessity and appropriateness of all potentially sensitive predictors require separate institutional assessment.
 
@@ -174,6 +175,33 @@ Near-chance attack ROC-AUC does not establish immunity against alternative priva
 
 The federated learning experiments demonstrate the feasibility of simulated distributed training. They do not establish production-level protection against malicious participants, intermediate model-update leakage or alternative inference attacks.
 
+### 8.1 Supplementary technical verification (16 December 2026)
+
+| Control | Recorded evidence | Remaining limitation |
+|---|---|---|
+| Privacy unit tests | 9/9 passed in original and fresh environments; zero failures | Seven warnings, including disabled secure randomness and RDP order range; tests do not certify production privacy |
+| Data-subject access | 5/5 synthetic scenarios passed using simulated roles and row-level security; demonstration rolled back and original modelling count remained 23,977 | Independent authentication, real request handling, correction and other rights not verified |
+| Encryption in transit | PostgreSQL TLS 1.3 with TLS_AES_256_GCM_SHA384 using sslmode=require | Certificate identity and mandatory encrypted connection enforcement not verified |
+| Storage encryption | Windows Device Encryption enabled; encryption in progress at last inspection | Completion, protection status and full storage coverage unverified |
+| Backup and restoration | Custom-format backup restored into separate database; 23,977 records and 23,977 unique students recovered | Record-by-record integrity and operational recovery objectives not established |
+| Temporary data disposal | Recovery database absent, backup file absent and original modelling count preserved at 23,977 | Ordinary deletion, not forensic secure erasure or operational retention enforcement |
+| Clean environment | Seven checksums matched, 96 pinned packages installed, pip check passed, nine tests passed | Full database-to-results reproduction not run |
+
+### 8.2 Exploratory fairness and efficiency
+
+| Metric | S01 matched neural network | S02 DP-SGD (epsilon = 1) |
+|---|---:|---:|
+| Training time (s) | 7.463460 | 17.687305 |
+| Peak process working set (MiB) | 475.746094 | 487.171875 |
+| Gender F1 gap | 0.060724 | 0.157010 |
+| Age-band F1 gap | 0.045944 | 0.188022 |
+
+Both supplementary runs used seed 42 and the fixed dataset split. Small age subgroups were suppressed using a minimum size of 30. One run per model does not establish general fairness effects. Subgroup metrics are not formally DP releases. S02 achieved epsilon 0.992908 at delta 0.000001 and adds privacy expenditure outside the 40 historical reconstructions. No cumulative guarantee is claimed. Peak process memory includes imports and preprocessing, excludes database server memory, and is not training-only memory. The FedAvg parameter payload estimate is 4.150772 MiB, excluding protocol overhead; it is not measured network traffic.
+
+### 8.3 Exploratory statistical verification
+
+The threshold analysis reported ROC-AUC retention of 96.074344% (95% criterion met), attack ROC-AUC of 0.505634 (0.55 criterion met), and training overhead of 141.303282% (30% criterion not met). The three two-sided Wilcoxon tests had raw p = 0.0625 and Holm-adjusted p = 0.1875. Nine direct paired comparisons had raw p = 0.0625 and Holm-adjusted p = 0.5625. None was significant at alpha = 0.05. The five-pair design has limited statistical power and a minimum attainable two-sided exact p-value of 0.0625; non-significance does not establish equivalence. These are research-specific criteria, not legal requirements.
+
 ## 9. Preliminary Publication Verification
 
 | Verification activity | Result |
@@ -182,7 +210,8 @@ The federated learning experiments demonstrate the feasibility of simulated dist
 | Statistical summary JSON | Five expanded summaries available |
 | Comparative analysis | Seven configurations compared; original and retraining results separated |
 | Research figures | Eight PNG files generated at 300 DPI |
-| Research tables | Seven tables; 15 CSV/Markdown files generated |
+| Research tables | Nine individual tables; 19 CSV/Markdown files including the earlier seven-table combined document |
+| Supplementary and statistical outputs | Two supplementary JSON files, two statistical analysis JSON files and tables 08–09; disclosure review pending |
 | Sensitive JSON field scan | No specified sensitive fields detected in the original Phase 7 review; expanded outputs pending disclosure inspection |
 | Source code keyword scan | Six matches reviewed in the original Phase 7 scope; expanded source review pending |
 | Hardcoded credentials in reviewed matches | None detected |
@@ -204,10 +233,10 @@ The following activities require further implementation or supporting evidence b
 
 - Independent login testing and integration of least-privilege access into existing training scripts, which still use the administrator account.
 - Recursive file permissions, model artefact and database storage verification, and repository history disclosure review.
-- Encryption and backup restoration verification.
-- Retention and secure disposal testing.
-- Assessment of student access and correction procedures.
-- Fairness and subgroup performance evaluation.
+- Verify completion of storage encryption, certificate identity and mandatory TLS enforcement; extend basic recovery testing to full integrity and operational recovery requirements.
+- Operational retention enforcement and secure erasure; ordinary temporary artefact deletion has been demonstrated.
+- Operational identity verification, correction and remaining data-subject rights; synthetic access testing is complete within its limited scope.
+- Broader fairness and subgroup assessment beyond the two exploratory supplementary runs.
 - Direct logging of optimiser/accounting steps in future runs (historical accounting reconstructed successfully).
 - Assessment of applicable breach notification and DPO obligations.
 - Lawful processing and sensitive-data assessment.
@@ -220,7 +249,7 @@ The Case Study completed all 35 original model training experiments and all 35 m
 
 The experimental evidence satisfies PR1, PR3 and PR5 within their defined research scopes. PR1 rejected ten of ten predefined operations using SET ROLE in an administrator session; the analyst was able to read the approved 17-column view containing 23,977 records.
 
-PR2 technical checks passed, but predictor necessity and approval remain outstanding, especially disability-related information. PR4 accounting reconstruction passed for 40 runs and 1,200 epoch values with maximum absolute error 0.0, but direct historical step logging was absent. PR6 remains partially verified. PR7 is documented; actual disposal and institutional approval remain outstanding. The analyst view retains student-level demographic and behavioural data and is not anonymous.
+PR2 technical checks passed, but predictor necessity and approval remain outstanding, especially disability-related information. PR4 accounting reconstruction passed for 40 runs and 1,200 epoch values with maximum absolute error 0.0, but direct historical step logging was absent. PR6 remains partially verified. PR7 is documented and temporary recovery artefact disposal was verified; operational retention enforcement, secure erasure and institutional approval remain outstanding. The analyst view retains student-level demographic and behavioural data and is not anonymous.
 
 These findings demonstrate progress towards the proposed privacy engineering objectives. They do not establish full legal compliance, institutional approval or production readiness.
 
@@ -238,7 +267,7 @@ The differential privacy and membership inference thresholds are research-specif
 | `results/comparative_summary_35_runs.json` | Comparative analysis |
 | `results/comparative_results_35_runs.csv` | Comparative results |
 | `results/figures_35_runs/` | Eight research figures |
-| `results/tables_35_runs/` | Seven research tables |
+| `results/tables_35_runs/` | Nine individual research tables; earlier combined document retains seven |
 | `results/privacy_accounting_verification_40_runs.json` | Expanded PR4 reconstruction evidence |
 | `src/verify_privacy_accounting.py` | Retrospective accounting verification script |
 | Phase9_01a and Phase9_01b screenshots | E07 and cross-experiment accounting reconstruction |
@@ -248,6 +277,21 @@ The differential privacy and membership inference thresholds are research-specif
 | `compliance/DPIA.md` | Privacy impact and residual risk assessment |
 | `compliance/ROPA.md` | Processing activities and retention arrangements |
 | `compliance/privacy_release_review.md` | Preliminary disclosure verification |
+
+Additional evidence (paths relative to repository root):
+
+| Evidence | Purpose |
+|---|---|
+| `tests/test_privacy_controls.py` | Privacy control unit tests |
+| `compliance/logs/privacy_control_tests.xml` | Sanitised nine-test report (hostname removed) |
+| `compliance/tests/verify_data_subject_access.sql` | Synthetic access demonstration |
+| `compliance/logs/data_subject_access_verification.txt` | Five access scenarios and rollback evidence |
+| `results/S01_efficiency_fairness.json`, `results/S02_efficiency_fairness.json` | Supplementary exploratory results |
+| `results/hypothesis_analysis_35_runs.json`, `results/statistical_comparisons_35_runs.json` | Statistical evidence |
+| `dataset_sha256.txt`, `requirements-case-study-pinned.txt` | Dataset manifest and pinned environment |
+| `scripts/reproduce_case_study.ps1` | Reproduction workflow; VerifyOnly passed, full run unverified |
+
+TLS, storage, recovery and clean-environment terminal evidence should be retained locally or in the report after redaction. All newly generated candidate release files remain subject to disclosure review.
 
 ## 13. References
 
