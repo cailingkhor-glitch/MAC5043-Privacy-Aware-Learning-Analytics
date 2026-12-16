@@ -1,7 +1,7 @@
 """
 MAC5043 Final Case Study
 Statistical summary of matched non-private
-neural network experiments E04-E06.
+neural network experiments E04-E06, E24-E25.
 """
 
 import json
@@ -12,8 +12,8 @@ from statistics import mean, stdev
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 
-RUN_IDS = ["E04", "E05", "E06"]
-SEEDS = [42, 43, 44]
+RUN_IDS = ["E04", "E05", "E06", "E24", "E25"]
+SEEDS = [42, 43, 44, 45, 46]
 
 METRICS = [
     "accuracy",
@@ -25,7 +25,7 @@ METRICS = [
 
 runs = []
 
-# Load and verify all three experiments
+# Load and verify all five experiments
 for run_id, seed in zip(RUN_IDS, SEEDS):
 
     path = RESULTS / f"{run_id}_neural_network.json"
@@ -156,10 +156,10 @@ print("\n" + "=" * 60)
 print("MAC5043 MATCHED NEURAL NETWORK EXPERIMENT SUMMARY")
 print("=" * 60)
 
-print("Experiments: E04, E05, E06")
-print("Model seeds: 42, 43, 44")
+print("Experiments: E04, E05, E06, E24, E25")
+print("Model seeds: 42, 43, 44, 45, 46")
 print("Fixed split seed: 42")
-print("Number of runs: 3")
+print("Number of runs: 5")
 
 print("Architecture: 136 -> 64 -> 32 -> 1")
 print("Trainable parameters: 10,881")
@@ -203,7 +203,7 @@ print(
 
 
 # Save statistical summary
-output = RESULTS / "neural_network_summary.json"
+output = RESULTS / "neural_network_summary_5_runs.json"
 
 with open(output, "w", encoding="utf-8") as file:
 
@@ -211,7 +211,7 @@ with open(output, "w", encoding="utf-8") as file:
 
 
 print("\n" + "=" * 60)
-print("All three experiments verified successfully.")
+print("All five experiments verified successfully.")
 print("Matched neural network summary completed.")
 print(f"Results saved to: {output}")
 print("=" * 60)

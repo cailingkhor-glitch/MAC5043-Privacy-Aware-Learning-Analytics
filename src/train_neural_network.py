@@ -122,7 +122,7 @@ def main():
     parser.add_argument(
         "--run-id",
         required=True,
-        choices=["E04", "E05", "E06"]
+        choices=["E04", "E05", "E06", "E24", "E25"]
     )
 
     args = parser.parse_args()

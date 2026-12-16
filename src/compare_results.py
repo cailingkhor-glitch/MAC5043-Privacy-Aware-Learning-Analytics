@@ -39,7 +39,7 @@ CONFIGURATIONS = [
     "FedAvg",
 ]
 
-SEEDS = [42, 43, 44]
+SEEDS = [42, 43, 44, 45, 46]
 
 
 def load_json(filename):
@@ -123,7 +123,7 @@ def verify_experiments(data, expected_ids):
         f"Unexpected experiment IDs: {run_ids}"
     )
 
-    assert data["number_of_runs"] == 3
+    assert data["number_of_runs"] == 5
 
 
 def verify_seeds(data):
@@ -153,7 +153,7 @@ def make_original_group(
     group = {
         "configuration": name,
         "run_ids": run_ids,
-        "number_of_runs": 3,
+        "number_of_runs": 5,
         "target_epsilon": target_epsilon,
         "achieved_epsilon": None,
         "noise_multiplier": None,
@@ -196,7 +196,7 @@ def attach_mia_results(group, mia):
 
     assert group["run_ids"] == mia["run_ids"]
 
-    assert mia["number_of_runs"] == 3
+    assert mia["number_of_runs"] == 5
 
     assert mia["model_seeds"] == SEEDS
 
@@ -371,7 +371,7 @@ def build_csv_row(group):
         "experiments": ",".join(
             group["run_ids"]
         ),
-        "number_of_runs": 3,
+        "number_of_runs": 5,
         "target_epsilon": group["target_epsilon"],
         "achieved_epsilon": None,
         "retraining_achieved_epsilon": None,
@@ -602,38 +602,38 @@ def main():
     print("=" * 70)
 
     rf = load_json(
-        "random_forest_summary.json"
+        "random_forest_summary_5_runs.json"
     )
 
     nn = load_json(
-        "neural_network_summary.json"
+        "neural_network_summary_5_runs.json"
     )
 
     dp = load_json(
-        "dp_sgd_summary.json"
+        "dp_sgd_summary_20_runs.json"
     )
 
     fed = load_json(
-        "fedavg_summary.json"
+        "fedavg_summary_5_runs.json"
     )
 
     mia = load_json(
-        "mia_summary.json"
+        "mia_summary_35_runs.json"
     )
 
     for summary in [rf, nn, dp, fed]:
 
         verify_seeds(summary)
 
-    assert dp["number_of_runs"] == 12
+    assert dp["number_of_runs"] == 20
 
     assert dp["delta"] == 1e-6
 
-    assert mia["number_of_runs"] == 21
+    assert mia["number_of_runs"] == 35
 
     assert mia["number_of_configurations"] == 7
 
-    assert mia["runs_per_configuration"] == 3
+    assert mia["runs_per_configuration"] == 5
 
     assert mia["model_seeds"] == SEEDS
 
@@ -663,20 +663,20 @@ def main():
         make_original_group(
             "Random Forest",
             rf,
-            ["E01", "E02", "E03"],
+            ["E01", "E02", "E03", "E22", "E23"],
         ),
         make_original_group(
             "Matched Neural Network",
             nn,
-            ["E04", "E05", "E06"],
+            ["E04", "E05", "E06", "E24", "E25"],
         ),
     ]
 
     dp_ids = {
-        1: ["E07", "E08", "E09"],
-        3: ["E10", "E11", "E12"],
-        5: ["E13", "E14", "E15"],
-        10: ["E16", "E17", "E18"],
+        1: ["E07", "E08", "E09", "E26", "E27"],
+        3: ["E10", "E11", "E12", "E28", "E29"],
+        5: ["E13", "E14", "E15", "E30", "E31"],
+        10: ["E16", "E17", "E18", "E32", "E33"],
     }
 
     dp_groups = {
@@ -702,7 +702,7 @@ def main():
         make_original_group(
             "FedAvg",
             fed,
-            ["E19", "E20", "E21"],
+            ["E19", "E20", "E21", "E34", "E35"],
         )
     )
 
@@ -741,9 +741,9 @@ def main():
         for run_id in group["run_ids"]
     ]
 
-    assert experiment_ids == [
+    assert sorted(experiment_ids) == [
         f"E{i:02d}"
-        for i in range(1, 22)
+        for i in range(1, 36)
     ]
 
     print("\n" + "=" * 70)
@@ -754,7 +754,7 @@ def main():
 
     print("Five input summaries: PASSED")
     print("Seven configurations: PASSED")
-    print("Twenty-one experiment IDs: PASSED")
+    print("Thirty-five experiment IDs: PASSED")
     print("Model seed consistency: PASSED")
     print("Dataset split seed consistency: PASSED")
     print("Standard deviation normalisation: PASSED")
@@ -775,8 +775,8 @@ def main():
         "dataset": "OULAD",
         "observation_window": "Day 0-60",
         "number_of_configurations": 7,
-        "original_training_runs": 21,
-        "controlled_retraining_runs": 21,
+        "original_training_runs": 35,
+        "controlled_retraining_runs": 35,
         "model_seeds": SEEDS,
         "split_seed": 42,
         "attack_seed": 42,
@@ -797,7 +797,7 @@ def main():
         "groups": groups,
         "fedavg_round_history": fed["round_history"],
         "limitations": [
-            "Three model seeds provide descriptive "
+            "Five model seeds provide descriptive "
             "rather than inferential statistics.",
             "DP accounting applies to individual "
             "training runs under stated assumptions.",
@@ -813,7 +813,7 @@ def main():
     }
 
     json_output = (
-        RESULTS / "comparative_summary.json"
+        RESULTS / "comparative_summary_35_runs.json"
     )
 
     json_output.write_text(
@@ -831,7 +831,7 @@ def main():
     ]
 
     csv_output = (
-        RESULTS / "comparative_results.csv"
+        RESULTS / "comparative_results_35_runs.csv"
     )
 
     with csv_output.open(

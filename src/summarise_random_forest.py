@@ -1,6 +1,6 @@
 # MAC5043 Final Case Study
 # Random Forest experimental summary
-# Experiments E01-E03
+# Experiments E01-E03, E22-E23
 
 import json
 from pathlib import Path
@@ -9,8 +9,8 @@ from statistics import mean, stdev
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 
-run_ids = ["E01", "E02", "E03"]
-expected_seeds = [42, 43, 44]
+run_ids = ["E01", "E02", "E03", "E22", "E23"]
+expected_seeds = [42, 43, 44, 45, 46]
 
 runs = []
 
@@ -71,10 +71,10 @@ print("\n" + "=" * 60)
 print("MAC5043 RANDOM FOREST EXPERIMENT SUMMARY")
 print("=" * 60)
 
-print("Experiments: E01, E02, E03")
-print("Model seeds: 42, 43, 44")
+print("Experiments: E01, E02, E03, E22, E23")
+print("Model seeds: 42, 43, 44, 45, 46")
 print("Fixed split seed: 42")
-print("Number of runs: 3")
+print("Number of runs: 5")
 
 # Calculate validation and test statistics
 for split in ["validation", "test"]:
@@ -124,13 +124,13 @@ print(f"Mean: {mean(times):.6f} seconds")
 print(f"Std Dev: {stdev(times):.6f} seconds")
 
 # Save aggregate results
-output = RESULTS / "random_forest_summary.json"
+output = RESULTS / "random_forest_summary_5_runs.json"
 
 with open(output, "w", encoding="utf-8") as file:
     json.dump(summary, file, indent=2)
 
 print("\n" + "=" * 60)
-print("All three experiments verified successfully.")
+print("All five experiments verified successfully.")
 print("Random Forest summary completed.")
 print(f"Results saved to: {output}")
 print("=" * 60)

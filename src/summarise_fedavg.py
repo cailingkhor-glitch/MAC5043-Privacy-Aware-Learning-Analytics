@@ -14,8 +14,8 @@ from statistics import mean, stdev
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 
-RUN_IDS = ["E19", "E20", "E21"]
-SEEDS = [42, 43, 44]
+RUN_IDS = ["E19", "E20", "E21", "E34", "E35"]
+SEEDS = [42, 43, 44, 45, 46]
 
 METRICS = [
     "accuracy",
@@ -300,9 +300,9 @@ def main():
     print("MAC5043 FEDAVG STATISTICAL SUMMARY")
     print("=" * 65)
 
-    print("Experiments: E19-E21")
-    print("Total runs: 3")
-    print("Model seeds: 42, 43, 44")
+    print("Experiments: E19-E21, E34-E35")
+    print("Total runs: 5")
+    print("Model seeds: 42, 43, 44, 45, 46")
     print("Fixed split seed: 42")
     print("Fixed partition seed: 42")
     print("Clients: 5")
@@ -370,7 +370,7 @@ def main():
             f"{values['std_dev']:>14.6f}"
         )
 
-    output = RESULTS / "fedavg_summary.json"
+    output = RESULTS / "fedavg_summary_5_runs.json"
 
     output.write_text(
         json.dumps(
@@ -382,7 +382,7 @@ def main():
     )
 
     print("\n" + "=" * 65)
-    print("All 3 experiments verified successfully.")
+    print("All 5 experiments verified successfully.")
     print("FedAvg statistical summary completed.")
     print("Results saved to:", output)
     print("=" * 65)

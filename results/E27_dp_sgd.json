@@ -1,0 +1,202 @@
+{
+  "run_id": "E27",
+  "model": "DP-SGD",
+  "database": "mac5043_oulad_case_study",
+  "privacy": "Differential Privacy",
+  "privacy_unit": "Student",
+  "privacy_scope": "Fixed training partition only",
+  "target_epsilon": 1.0,
+  "achieved_epsilon": 0.9929081691799877,
+  "delta": 1e-06,
+  "noise_multiplier": 3.203125,
+  "max_grad_norm": 1.0,
+  "privacy_accountant": "RDP",
+  "privacy_budget_passed": true,
+  "poisson_sampling": true,
+  "sample_rate": 0.015151515151515152,
+  "secure_mode": false,
+  "random_seed": 46,
+  "dp_randomness": "Independent unrecorded seeds",
+  "split_seed": 42,
+  "observation_window": "Day 0-60",
+  "records": 23977,
+  "training_records": 16783,
+  "validation_records": 3597,
+  "testing_records": 3597,
+  "input_dimensions": 136,
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "trainable_parameters": 10881,
+  "preprocessing": "Fixed hashing and scaling",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "epochs": 30,
+  "loss_function": "BCEWithLogitsLoss",
+  "classification_threshold": 0.5,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "opacus_version": "1.6.0",
+  "calibration_seconds": 0.1416748999909032,
+  "training_seconds": 15.577590600005351,
+  "training_history": [
+    {
+      "epoch": 1,
+      "epsilon": 0.19429976418706368
+    },
+    {
+      "epoch": 2,
+      "epsilon": 0.24859380792100821
+    },
+    {
+      "epoch": 3,
+      "epsilon": 0.30219160301563475
+    },
+    {
+      "epoch": 4,
+      "epsilon": 0.3495965159195497
+    },
+    {
+      "epoch": 5,
+      "epsilon": 0.3916798627382001
+    },
+    {
+      "epoch": 6,
+      "epsilon": 0.4299785603112366
+    },
+    {
+      "epoch": 7,
+      "epsilon": 0.4654059220182792
+    },
+    {
+      "epoch": 8,
+      "epsilon": 0.49851435075987655
+    },
+    {
+      "epoch": 9,
+      "epsilon": 0.5297547587186939
+    },
+    {
+      "epoch": 10,
+      "epsilon": 0.5594468927880288
+    },
+    {
+      "epoch": 11,
+      "epsilon": 0.5877309303014191
+    },
+    {
+      "epoch": 12,
+      "epsilon": 0.6149173898461755
+    },
+    {
+      "epoch": 13,
+      "epsilon": 0.6410650709368146
+    },
+    {
+      "epoch": 14,
+      "epsilon": 0.6662603744487876
+    },
+    {
+      "epoch": 15,
+      "epsilon": 0.6906209229249145
+    },
+    {
+      "epoch": 16,
+      "epsilon": 0.714193130845155
+    },
+    {
+      "epoch": 17,
+      "epsilon": 0.7371084186413482
+    },
+    {
+      "epoch": 18,
+      "epsilon": 0.7594938430380792
+    },
+    {
+      "epoch": 19,
+      "epsilon": 0.7813066950777889
+    },
+    {
+      "epoch": 20,
+      "epsilon": 0.8024652451071611
+    },
+    {
+      "epoch": 21,
+      "epsilon": 0.8234129909982714
+    },
+    {
+      "epoch": 22,
+      "epsilon": 0.8435419690128517
+    },
+    {
+      "epoch": 23,
+      "epsilon": 0.8636396924312861
+    },
+    {
+      "epoch": 24,
+      "epsilon": 0.8829310484425064
+    },
+    {
+      "epoch": 25,
+      "epsilon": 0.9022224044537267
+    },
+    {
+      "epoch": 26,
+      "epsilon": 0.9208747004016287
+    },
+    {
+      "epoch": 27,
+      "epsilon": 0.9393312840438648
+    },
+    {
+      "epoch": 28,
+      "epsilon": 0.9576588873498082
+    },
+    {
+      "epoch": 29,
+      "epsilon": 0.975283528264898
+    },
+    {
+      "epoch": 30,
+      "epsilon": 0.9929081691799877
+    }
+  ],
+  "validation": {
+    "accuracy": 0.6864053377814846,
+    "roc_auc": 0.7446259499599595,
+    "precision": 0.6891428571428572,
+    "recall": 0.4132967786154901,
+    "f1": 0.5167095115681234,
+    "confusion_matrix": [
+      [
+        1866,
+        272
+      ],
+      [
+        856,
+        603
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.6722268557130943,
+    "roc_auc": 0.7113407250631704,
+    "precision": 0.6616628175519631,
+    "recall": 0.39273474982864975,
+    "f1": 0.49290322580645163,
+    "confusion_matrix": [
+      [
+        1845,
+        293
+      ],
+      [
+        886,
+        573
+      ]
+    ]
+  }
+}

@@ -59,7 +59,7 @@ parser = argparse.ArgumentParser(
 parser.add_argument(
     "--run-id",
     required=True,
-    choices=["E01", "E02", "E03"]
+    choices=["E01", "E02", "E03", "E22", "E23"]
 )
 
 args = parser.parse_args()
@@ -83,6 +83,8 @@ expected_seeds = {
     "E01": 42,
     "E02": 43,
     "E03": 44,
+    "E22": 45,
+    "E23": 46,
 }
 
 assert seed == expected_seeds[run_id]

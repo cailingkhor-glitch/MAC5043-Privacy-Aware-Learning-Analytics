@@ -40,7 +40,7 @@ parser = argparse.ArgumentParser(
 parser.add_argument(
     "--run-id",
     required=True,
-    choices=["E01", "E02", "E03"]
+    choices=["E01", "E02", "E03", "E22", "E23"]
 )
 
 args = parser.parse_args()

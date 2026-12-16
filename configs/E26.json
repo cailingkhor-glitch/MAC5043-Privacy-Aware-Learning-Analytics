@@ -1,0 +1,26 @@
+{
+  "run_id": "E26",
+  "model": "DP-SGD",
+  "dataset": "OULAD",
+  "observation_day": 60,
+  "seed": 45,
+  "split_seed": 42,
+  "target_epsilon": 1,
+  "delta": 1e-06,
+  "privacy_unit": "Student",
+  "status": "Completed",
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "epochs": 30,
+  "loss_function": "BCEWithLogitsLoss",
+  "classification_threshold": 0.5,
+  "device": "cpu",
+  "max_grad_norm": 1.0
+}

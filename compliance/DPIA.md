@@ -39,9 +39,9 @@ Disability-related information and other potentially sensitive attributes requir
 | Dataset integrity | Student uniqueness, split separation and relational integrity verified |
 | Database access control | Restricted NOLOGIN roles; analyst view SELECT only; 10/10 predefined unauthorised operations rejected |
 | Differential privacy | DP-SGD with epsilon targets of 1, 3, 5 and 10 |
-| Privacy accounting | RDP, clipping, Poisson sampling and retrospective reconstruction of 24 runs |
+| Privacy accounting | RDP, clipping, Poisson sampling and retrospective reconstruction of 40 runs (20 original and 20 controlled retraining) |
 | Federated learning | Five simulated clients and sample-weighted FedAvg |
-| Membership privacy evaluation | Loss-based membership inference across 21 experiments |
+| Membership privacy evaluation | Loss-based membership inference across 35 controlled retraining evaluations |
 | Credential handling | Environment variables and runtime password entry |
 | Restricted storage | Data directory ACL reviewed; dataset and model exclusion rules configured; partial verification |
 | Retention and disposal | Proposed schedules and controlled disposal documented in ROPA |
@@ -58,21 +58,21 @@ Disability-related information and other potentially sensitive attributes requir
 | 5 | 4.996318 | 0.000001 | Passed |
 | 10 | 9.998779 | 0.000001 | Passed |
 
-All 12 original and 12 controlled-retraining DP-SGD result files satisfied their respective target budgets in retrospective accounting verification. The designated epsilon = 1 configuration satisfies PR3. PR4 reconstruction reproduced all 720 recorded epoch accounting values, using 66 steps per epoch, 30 epochs and 1,980 reconstructed steps per run. These steps were reconstructed from recorded parameters and were not independently logged during historical training.
+All 20 original and 20 controlled-retraining DP-SGD result files satisfied their respective target budgets in retrospective accounting verification. The designated epsilon = 1 configuration satisfies PR3. PR4 reconstruction using Opacus 1.6.0 reproduced all 1,200 recorded epoch accounting values with maximum absolute error 0.0 at a numerical tolerance of 1e-8, without model retraining, using 66 steps per epoch, 30 epochs and 1,980 reconstructed steps per run. These steps were reconstructed from recorded parameters and were not independently logged during historical training.
 
 ### 5.2 Membership Inference Evaluation
 
 | Model configuration | Mean attack ROC-AUC |
 |---|---:|
-| Random Forest | 0.872826 |
-| Matched Neural Network | 0.519821 |
-| DP-SGD (epsilon = 1) | 0.505601 |
-| DP-SGD (epsilon = 3) | 0.505427 |
-| DP-SGD (epsilon = 5) | 0.505120 |
-| DP-SGD (epsilon = 10) | 0.505612 |
-| FedAvg | 0.506901 |
+| Random Forest | 0.872367 |
+| Matched Neural Network | 0.520349 |
+| DP-SGD (epsilon = 1) | 0.505634 |
+| DP-SGD (epsilon = 3) | 0.505368 |
+| DP-SGD (epsilon = 5) | 0.505320 |
+| DP-SGD (epsilon = 10) | 0.505687 |
+| FedAvg | 0.506931 |
 
-All 21 membership inference evaluations were completed. All three epsilon = 1 experiments satisfied the PR5 research-specific attack ROC-AUC threshold of 0.55 or below. Random Forest exhibited substantial empirical membership leakage, whereas DP-SGD and FedAvg showed near-chance discrimination under the selected loss-based attack. Near-chance performance does not establish immunity against alternative attacks.
+All 35 original training experiments and 35 membership inference evaluations were completed across seven configurations and five model seeds (42, 43, 44, 45 and 46). All five epsilon = 1 experiments (E07, E08, E09, E26 and E27) satisfied the PR5 research-specific attack ROC-AUC threshold of 0.55 or below. Random Forest exhibited substantial empirical membership leakage, whereas DP-SGD and FedAvg showed near-chance discrimination under the selected loss-based attack. Near-chance performance does not establish immunity against alternative attacks.
 
 ### 5.3 Database Access Control Verification (PR1)
 
@@ -121,7 +121,7 @@ Additional privacy, security and governance measures are required before product
 
 ## 8. Publication and Disclosure Review
 
-The preliminary privacy release review covered 21 membership inference JSON files, one aggregate statistical summary and six Python implementation scripts. Subsequent comparative analysis produced two comparative result files, eight PNG figures and seven research tables (15 table files including the combined Markdown document). These new outputs require final disclosure review before public release.
+The preliminary privacy release review covered 21 membership inference JSON files, one aggregate statistical summary and six Python implementation scripts. This historical review does not establish disclosure safety for the expanded study. The current candidate release scope includes 70 individual experimental result files, five expanded statistical summaries, two comparative result files, eight PNG figures and seven research tables (15 table files including the combined Markdown document), 35 experiment configurations, updated source scripts, PR4 accounting evidence and revised documentation. Final file-level disclosure review, figure and metadata inspection, and repository history review remain pending.
 
 Raw student records, individual predictions, membership scores, database credentials, local database files, trained model weights and individual client updates are excluded from the proposed public release. Source code and aggregate results may be considered for publication only following licensing, institutional and residual disclosure risk assessment. Preliminary keyword scans are not an exhaustive security audit. Detailed release decisions are documented in `privacy_release_review.md`.
 
@@ -138,8 +138,8 @@ Unresolved high risks must be escalated before deployment. Regulatory consultati
 | PR1 — Database access control | Passed within simulated role-testing scope |
 | PR2 — Data minimisation | Technical checks passed; predictor necessity and approval pending |
 | PR3 — Privacy budget | Passed within stated assumptions |
-| PR4 — Privacy accounting | Reconstruction verified; direct historical step logging absent |
-| PR5 — Membership inference | Passed within defined experimental scope |
+| PR4 — Privacy accounting | 40/40 reconstructions verified; 1,200 epoch values reproduced with zero numerical error; direct historical step logging absent |
+| PR5 — Membership inference | Passed within defined experimental scope; 35 evaluations completed and all five epsilon = 1 runs met the acceptance threshold |
 | PR6 — Restricted storage | Partially verified |
 | PR7 — Retention and disposal | Documented; operational verification and approval pending |
 | Preliminary publication review | Completed for original reviewed scope; final review pending |
@@ -159,13 +159,20 @@ This research-level DPIA records completed technical evidence and outstanding op
 
 ## 12. Supporting Experimental Evidence
 
-- `results/dp_sgd_summary.json`
-- `results/fedavg_summary.json`
-- `results/mia_summary.json`
-- `results/comparative_summary.json`
-- `results/comparative_results.csv`
-- `results/figures/`
-- `results/tables/final_research_tables.md`
+Paths are relative to the repository root.
+
+- `results/random_forest_summary_5_runs.json`
+- `results/neural_network_summary_5_runs.json`
+- `results/privacy_accounting_verification_40_runs.json`
+- `src/verify_privacy_accounting.py`
+
+- `results/dp_sgd_summary_20_runs.json`
+- `results/fedavg_summary_5_runs.json`
+- `results/mia_summary_35_runs.json`
+- `results/comparative_summary_35_runs.json`
+- `results/comparative_results_35_runs.csv`
+- `results/figures_35_runs/`
+- `results/tables_35_runs/final_research_tables.md`
 - `compliance/privacy_release_review.md`
 - `compliance/verification_checklist.md`
 - `compliance/ROPA.md`

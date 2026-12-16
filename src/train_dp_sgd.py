@@ -44,7 +44,12 @@ def main():
         "--run-id",
         required=True,
         choices=[
-            f"E{i:02d}" for i in range(7, 19)
+            "E07", "E08", "E09",
+            "E10", "E11", "E12",
+            "E13", "E14", "E15",
+            "E16", "E17", "E18",
+            "E26", "E27", "E28", "E29",
+            "E30", "E31", "E32", "E33"
         ]
     )
 

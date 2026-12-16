@@ -89,7 +89,7 @@ def main():
     parser.add_argument(
         "--run-id",
         required=True,
-        choices=["E04", "E05", "E06"]
+        choices=["E04", "E05", "E06", "E24", "E25"]
     )
 
     args = parser.parse_args()
@@ -111,6 +111,8 @@ def main():
         "E04": 42,
         "E05": 43,
         "E06": 44,
+        "E24": 45,
+        "E25": 46,
     }
 
     seed = config["seed"]

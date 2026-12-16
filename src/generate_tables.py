@@ -21,9 +21,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
-TABLES = RESULTS / "tables"
+TABLES = RESULTS / "tables_35_runs"
 
-INPUT = RESULTS / "comparative_summary.json"
+INPUT = RESULTS / "comparative_summary_35_runs.json"
 
 TABLES.mkdir(parents=True, exist_ok=True)
 
@@ -58,9 +58,9 @@ def load_results():
     )
 
     assert data["number_of_configurations"] == 7
-    assert data["original_training_runs"] == 21
-    assert data["controlled_retraining_runs"] == 21
-    assert data["model_seeds"] == [42, 43, 44]
+    assert data["original_training_runs"] == 35
+    assert data["controlled_retraining_runs"] == 35
+    assert data["model_seeds"] == [42, 43, 44, 45, 46]
     assert data["split_seed"] == 42
     assert data["attack_seed"] == 42
     assert data["mia_statistics_formal_dp"] is False
@@ -76,7 +76,7 @@ def load_results():
 
     for group in groups:
 
-        assert group["number_of_runs"] == 3
+        assert group["number_of_runs"] == 5
 
         for source in [
             "original_training",
@@ -245,7 +245,7 @@ def table_experimental_configuration(groups):
                 group["run_ids"]
             ),
             "Runs": group["number_of_runs"],
-            "Model seeds": "42, 43, 44",
+            "Model seeds": "42, 43, 44, 45, 46",
             "Split seed": 42,
             "Privacy mechanism": mechanism,
             "Privacy accounting": accounting,
@@ -259,7 +259,7 @@ def table_experimental_configuration(groups):
         "OULAD Day 0-60 dataset. "
         "23,977 student records, including 16,783 "
         "training, 3,597 validation and 3,597 test records. "
-        "All configurations use three model seeds.",
+        "All configurations use five model seeds.",
     )
 
 
@@ -295,7 +295,7 @@ def table_predictive_performance(groups):
         rows,
         "Original training test results. "
         "Values are mean ± sample standard deviation "
-        "across three model seeds.",
+        "across five model seeds.",
     )
 
 
@@ -442,7 +442,7 @@ def table_computational_performance(groups):
         "05_computational_performance",
         "Table 5. Computational Performance",
         rows,
-        "Mean ± sample standard deviation, n = 3. "
+        "Mean ± sample standard deviation, n = 5. "
         "Original training and retraining are "
         "reported separately. Runtime ratios use "
         "original training measurements. FedAvg "
@@ -540,7 +540,7 @@ def table_privacy_utility(groups):
         "Predictive utility and membership inference "
         "measurements are taken from the same "
         "Phase 7 controlled retraining experiments. "
-        "Mean ± sample standard deviation, n = 3. "
+        "Mean ± sample standard deviation, n = 5. "
         "Random Forest, Neural Network and FedAvg "
         "provide no formal DP guarantee. "
         "The aggregate evaluation statistics "
@@ -566,9 +566,9 @@ def generate_combined_document():
         "",
         "Observation window: Day 0-60",
         "",
-        "Original training experiments: 21",
+        "Original training experiments: 35",
         "",
-        "Controlled retraining experiments: 21",
+        "Controlled retraining experiments: 35",
         "",
         "Model configurations: 7",
         "",
@@ -589,7 +589,7 @@ def generate_combined_document():
     sections.extend([
         "## Interpretation limitations",
         "",
-        "- Three seeds provide descriptive evidence "
+        "- Five seeds provide descriptive evidence "
         "rather than statistical significance.",
         "- Original training and controlled retraining "
         "measurements must remain distinguishable.",

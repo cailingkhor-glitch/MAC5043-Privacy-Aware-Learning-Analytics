@@ -55,10 +55,10 @@ RESULTS = ROOT / "results"
 
 
 GROUPS = {
-    1: ["E07", "E08", "E09"],
-    3: ["E10", "E11", "E12"],
-    5: ["E13", "E14", "E15"],
-    10: ["E16", "E17", "E18"],
+    1: ["E07", "E08", "E09", "E26", "E27"],
+    3: ["E10", "E11", "E12", "E28", "E29"],
+    5: ["E13", "E14", "E15", "E30", "E31"],
+    10: ["E16", "E17", "E18", "E32", "E33"],
 }
 
 
@@ -66,7 +66,7 @@ EXPECTED_CONFIGS = {
     run_id: (epsilon, seed)
     for epsilon, run_ids in GROUPS.items()
     for run_id, seed in zip(
-        run_ids, [42, 43, 44]
+        run_ids, [42, 43, 44, 45, 46]
     )
 }
 
@@ -80,10 +80,7 @@ def main():
     parser.add_argument(
         "--run-id",
         required=True,
-        choices=[
-            f"E{i:02d}"
-            for i in range(7, 19)
-        ]
+        choices=sorted(EXPECTED_CONFIGS)
     )
 
     args = parser.parse_args()

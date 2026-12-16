@@ -1,0 +1,174 @@
+{
+  "run_id": "E34",
+  "model": "FedAvg",
+  "database": "mac5043_oulad_case_study",
+  "privacy": "No formal DP",
+  "formal_dp_guarantee": false,
+  "deployment": "Local simulation",
+  "aggregation": "Sample-weighted FedAvg",
+  "random_seed": 45,
+  "split_seed": 42,
+  "partition_seed": 42,
+  "partition_strategy": "Random balanced IID approximation",
+  "observation_window": "Day 0-60",
+  "records": 23977,
+  "training_records": 16783,
+  "validation_records": 3597,
+  "testing_records": 3597,
+  "input_dimensions": 136,
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "trainable_parameters": 10881,
+  "preprocessing": "Fixed hashing and scaling",
+  "clients": 5,
+  "rounds": 10,
+  "local_epochs": 3,
+  "client_participation": 1.0,
+  "client_distribution": [
+    {
+      "client_id": 1,
+      "records": 3357,
+      "at_risk": 1366,
+      "not_at_risk": 1991,
+      "at_risk_rate": 0.4069109323801013
+    },
+    {
+      "client_id": 2,
+      "records": 3357,
+      "at_risk": 1418,
+      "not_at_risk": 1939,
+      "at_risk_rate": 0.4224009532320524
+    },
+    {
+      "client_id": 3,
+      "records": 3357,
+      "at_risk": 1360,
+      "not_at_risk": 1997,
+      "at_risk_rate": 0.4051236222817992
+    },
+    {
+      "client_id": 4,
+      "records": 3356,
+      "at_risk": 1332,
+      "not_at_risk": 2024,
+      "at_risk_rate": 0.39690107270560193
+    },
+    {
+      "client_id": 5,
+      "records": 3356,
+      "at_risk": 1330,
+      "not_at_risk": 2026,
+      "at_risk_rate": 0.3963051251489869
+    }
+  ],
+  "optimizer": "Adam",
+  "optimizer_reset_each_round": true,
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "loss_function": "BCEWithLogitsLoss",
+  "classification_threshold": 0.5,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "flower_version": "1.46.0",
+  "training_seconds": 7.78041010000743,
+  "training_history": [
+    {
+      "round": 1,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.6697136629809003
+    },
+    {
+      "round": 2,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.6475951507604404
+    },
+    {
+      "round": 3,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.6236141591352036
+    },
+    {
+      "round": 4,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.601780590037892
+    },
+    {
+      "round": 5,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5859157405542843
+    },
+    {
+      "round": 6,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5776905368384417
+    },
+    {
+      "round": 7,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5735365196918362
+    },
+    {
+      "round": 8,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5715075788462363
+    },
+    {
+      "round": 9,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5695050633882476
+    },
+    {
+      "round": 10,
+      "participating_clients": 5,
+      "training_records": 16783,
+      "weighted_local_training_loss": 0.5682421350793315
+    }
+  ],
+  "validation": {
+    "accuracy": 0.709480122324159,
+    "roc_auc": 0.7661602991913037,
+    "precision": 0.6624803767660911,
+    "recall": 0.5784784098697738,
+    "f1": 0.6176362971094036,
+    "confusion_matrix": [
+      [
+        1708,
+        430
+      ],
+      [
+        615,
+        844
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.6961356686127328,
+    "roc_auc": 0.7419433329208532,
+    "precision": 0.648538961038961,
+    "recall": 0.5476353666895134,
+    "f1": 0.5938312894834634,
+    "confusion_matrix": [
+      [
+        1705,
+        433
+      ],
+      [
+        660,
+        799
+      ]
+    ]
+  }
+}

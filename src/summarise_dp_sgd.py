@@ -1,4 +1,4 @@
-﻿"""
+"""
 MAC5043 Final Case Study
 Phase 5: DP-SGD experiment verification and statistical summary.
 """
@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 
 GROUPS = {
-    1: ["E07", "E08", "E09"],
-    3: ["E10", "E11", "E12"],
-    5: ["E13", "E14", "E15"],
-    10: ["E16", "E17", "E18"],
+    1: ["E07", "E08", "E09", "E26", "E27"],
+    3: ["E10", "E11", "E12", "E28", "E29"],
+    5: ["E13", "E14", "E15", "E30", "E31"],
+    10: ["E16", "E17", "E18", "E32", "E33"],
 }
 
 METRICS = [
@@ -72,8 +72,8 @@ def verify_result(result, run_id, epsilon, seed):
 def main():
     summary = {
         "model": "DP-SGD",
-        "number_of_runs": 12,
-        "model_seeds": [42, 43, 44],
+        "number_of_runs": 20,
+        "model_seeds": [42, 43, 44, 45, 46],
         "split_seed": 42,
         "delta": 1e-6,
         "privacy_unit": "Student",
@@ -89,7 +89,7 @@ def main():
     for epsilon, run_ids in GROUPS.items():
         runs = []
 
-        for run_id, seed in zip(run_ids, [42, 43, 44]):
+        for run_id, seed in zip(run_ids, [42, 43, 44, 45, 46]):
             path = RESULTS / f"{run_id}_dp_sgd.json"
 
             result = json.loads(
@@ -127,9 +127,9 @@ def main():
     print("\n" + "=" * 65)
     print("MAC5043 DP-SGD STATISTICAL SUMMARY")
     print("=" * 65)
-    print("Experiments: E07-E18")
-    print("Total runs: 12")
-    print("Model seeds: 42, 43, 44")
+    print("Experiments: E07-E18, E26-E33")
+    print("Total runs: 20")
+    print("Model seeds: 42, 43, 44, 45, 46")
     print("Fixed split seed: 42")
     print("Privacy unit: Student")
     print("Delta: 1e-6")
@@ -171,7 +171,7 @@ def main():
             f"Std Dev: {group['training_seconds']['std_dev']:.6f} seconds"
         )
 
-    output = RESULTS / "dp_sgd_summary.json"
+    output = RESULTS / "dp_sgd_summary_20_runs.json"
 
     output.write_text(
         json.dumps(summary, indent=2) + "\n",
@@ -179,7 +179,7 @@ def main():
     )
 
     print("\n" + "=" * 65)
-    print("All 12 experiments verified successfully.")
+    print("All 20 experiments verified successfully.")
     print("DP-SGD statistical summary completed.")
     print("Results saved to:", output)
     print("=" * 65)

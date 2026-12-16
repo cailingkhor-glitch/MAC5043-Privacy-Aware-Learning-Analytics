@@ -4,7 +4,7 @@ MAC5043 Final Case Study
 Phase 7: Membership inference experiment verification
 and statistical summary.
 
-Verifies all 21 MIA experiments and generates
+Verifies all 35 MIA experiments and generates
 aggregate statistics for seven model configurations.
 
 Original training and MIA results are preserved.
@@ -28,49 +28,49 @@ GROUPS = [
         "name": "Random Forest",
         "model": "Random Forest (non-private)",
         "suffix": "random_forest",
-        "run_ids": ["E01", "E02", "E03"],
+        "run_ids": ["E01", "E02", "E03", "E22", "E23"],
         "target_epsilon": None,
     },
     {
         "name": "Matched Neural Network",
         "model": "Matched Neural Network",
         "suffix": "neural_network",
-        "run_ids": ["E04", "E05", "E06"],
+        "run_ids": ["E04", "E05", "E06", "E24", "E25"],
         "target_epsilon": None,
     },
     {
         "name": "DP-SGD (epsilon=1)",
         "model": "DP-SGD",
         "suffix": "dp_sgd",
-        "run_ids": ["E07", "E08", "E09"],
+        "run_ids": ["E07", "E08", "E09", "E26", "E27"],
         "target_epsilon": 1,
     },
     {
         "name": "DP-SGD (epsilon=3)",
         "model": "DP-SGD",
         "suffix": "dp_sgd",
-        "run_ids": ["E10", "E11", "E12"],
+        "run_ids": ["E10", "E11", "E12", "E28", "E29"],
         "target_epsilon": 3,
     },
     {
         "name": "DP-SGD (epsilon=5)",
         "model": "DP-SGD",
         "suffix": "dp_sgd",
-        "run_ids": ["E13", "E14", "E15"],
+        "run_ids": ["E13", "E14", "E15", "E30", "E31"],
         "target_epsilon": 5,
     },
     {
         "name": "DP-SGD (epsilon=10)",
         "model": "DP-SGD",
         "suffix": "dp_sgd",
-        "run_ids": ["E16", "E17", "E18"],
+        "run_ids": ["E16", "E17", "E18", "E32", "E33"],
         "target_epsilon": 10,
     },
     {
         "name": "FedAvg",
         "model": "FedAvg",
         "suffix": "fedavg",
-        "run_ids": ["E19", "E20", "E21"],
+        "run_ids": ["E19", "E20", "E21", "E34", "E35"],
         "target_epsilon": None,
     },
 ]
@@ -95,7 +95,7 @@ MIA_METRICS = [
 
 def statistics(values):
 
-    assert len(values) == 3
+    assert len(values) == 5
 
     assert all(
         math.isfinite(value)
@@ -500,7 +500,7 @@ def build_group_summary(group, runs):
         "model": group["model"],
         "run_ids": group["run_ids"],
         "number_of_runs": len(runs),
-        "model_seeds": [42, 43, 44],
+        "model_seeds": [42, 43, 44, 45, 46],
         "target_epsilon": group["target_epsilon"],
         "membership_inference": {},
         "validation": {},
@@ -679,7 +679,7 @@ def main():
         for path in RESULTS.glob("E*_mia_*.json")
     }
 
-    assert len(expected_files) == 21
+    assert len(expected_files) == 35
 
     assert actual_files == expected_files, (
         f"Missing files: {expected_files - actual_files}; "
@@ -690,10 +690,10 @@ def main():
         "evaluation_phase": "Phase 7",
         "evaluation_type": "Controlled retraining",
         "attack_method": "Loss-based MIA",
-        "number_of_runs": 21,
+        "number_of_runs": 35,
         "number_of_configurations": 7,
-        "runs_per_configuration": 3,
-        "model_seeds": [42, 43, 44],
+        "runs_per_configuration": 5,
+        "model_seeds": [42, 43, 44, 45, 46],
         "split_seed": 42,
         "attack_seed": 42,
         "member_records_per_run": 3597,
@@ -713,7 +713,7 @@ def main():
 
         for run_id, seed in zip(
             group["run_ids"],
-            [42, 43, 44]
+            [42, 43, 44, 45, 46]
         ):
 
             path = RESULTS / (
@@ -757,7 +757,7 @@ def main():
             group_summary
         )
 
-    assert verified_count == 21
+    assert verified_count == 35
 
     print("\n" + "=" * 65)
 
@@ -781,10 +781,10 @@ def main():
 
     print("=" * 65)
 
-    print("Experiments: E01-E21")
-    print("Total runs: 21")
+    print("Experiments: E01-E35")
+    print("Total runs: 35")
     print("Model configurations: 7")
-    print("Model seeds: 42, 43, 44")
+    print("Model seeds: 42, 43, 44, 45, 46")
     print("Fixed split seed: 42")
     print("Fixed attack seed: 42")
     print("Member records per run: 3,597")
@@ -833,7 +833,7 @@ def main():
             f"{attack['std_dev']:>12.6f}"
         )
 
-    output = RESULTS / "mia_summary.json"
+    output = RESULTS / "mia_summary_35_runs.json"
 
     output.write_text(
         json.dumps(
@@ -846,7 +846,7 @@ def main():
 
     print("\n" + "=" * 65)
 
-    print("All 21 MIA experiments verified successfully.")
+    print("All 35 MIA experiments verified successfully.")
 
     print("Seven model configurations summarised.")
 

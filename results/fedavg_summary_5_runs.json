@@ -1,0 +1,201 @@
+{
+  "model": "FedAvg",
+  "run_ids": [
+    "E19",
+    "E20",
+    "E21",
+    "E34",
+    "E35"
+  ],
+  "number_of_runs": 5,
+  "model_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "split_seed": 42,
+  "partition_seed": 42,
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "clients": 5,
+  "rounds": 10,
+  "local_epochs": 3,
+  "client_participation": 1.0,
+  "aggregation": "Sample-weighted FedAvg",
+  "deployment": "Local simulation",
+  "privacy": "No formal DP",
+  "formal_dp_guarantee": false,
+  "secure_aggregation": false,
+  "partition_strategy": "Random balanced IID approximation",
+  "client_distribution": [
+    {
+      "client_id": 1,
+      "records": 3357,
+      "at_risk": 1366,
+      "not_at_risk": 1991,
+      "at_risk_rate": 0.4069109323801013
+    },
+    {
+      "client_id": 2,
+      "records": 3357,
+      "at_risk": 1418,
+      "not_at_risk": 1939,
+      "at_risk_rate": 0.4224009532320524
+    },
+    {
+      "client_id": 3,
+      "records": 3357,
+      "at_risk": 1360,
+      "not_at_risk": 1997,
+      "at_risk_rate": 0.4051236222817992
+    },
+    {
+      "client_id": 4,
+      "records": 3356,
+      "at_risk": 1332,
+      "not_at_risk": 2024,
+      "at_risk_rate": 0.39690107270560193
+    },
+    {
+      "client_id": 5,
+      "records": 3356,
+      "at_risk": 1330,
+      "not_at_risk": 2026,
+      "at_risk_rate": 0.3963051251489869
+    }
+  ],
+  "training_seconds": {
+    "mean": 7.5781799800050065,
+    "std_dev": 0.2220352252055661
+  },
+  "initial_training_loss": {
+    "mean": 0.6772760362572465,
+    "std_dev": 0.00740702680631248
+  },
+  "final_training_loss": {
+    "mean": 0.5672419713910527,
+    "std_dev": 0.0007520402897889004
+  },
+  "validation": {
+    "accuracy": {
+      "mean": 0.711092577147623,
+      "std_dev": 0.0016841958555308281
+    },
+    "roc_auc": {
+      "mean": 0.7668870870843915,
+      "std_dev": 0.0009895275858152904
+    },
+    "precision": {
+      "mean": 0.6742890772866598,
+      "std_dev": 0.01330094171883082
+    },
+    "recall": {
+      "mean": 0.5583276216586703,
+      "std_dev": 0.02806212666671443
+    },
+    "f1": {
+      "mean": 0.6102646254927271,
+      "std_dev": 0.011653319744115775
+    }
+  },
+  "test": {
+    "accuracy": {
+      "mean": 0.6961356686127328,
+      "std_dev": 0.0027731355773227746
+    },
+    "roc_auc": {
+      "mean": 0.7419491995427241,
+      "std_dev": 0.0005419443650459894
+    },
+    "precision": {
+      "mean": 0.6568998970323553,
+      "std_dev": 0.014870439952174075
+    },
+    "recall": {
+      "mean": 0.5272104180945854,
+      "std_dev": 0.024552283127882768
+    },
+    "f1": {
+      "mean": 0.584403206343263,
+      "std_dev": 0.009483115952960752
+    }
+  },
+  "round_history": [
+    {
+      "round": 1,
+      "weighted_local_training_loss": {
+        "mean": 0.6772760362572465,
+        "std_dev": 0.00740702680631248
+      }
+    },
+    {
+      "round": 2,
+      "weighted_local_training_loss": {
+        "mean": 0.6506576666791909,
+        "std_dev": 0.005040600335155774
+      }
+    },
+    {
+      "round": 3,
+      "weighted_local_training_loss": {
+        "mean": 0.624332378792283,
+        "std_dev": 0.007373053742499365
+      }
+    },
+    {
+      "round": 4,
+      "weighted_local_training_loss": {
+        "mean": 0.601879158326442,
+        "std_dev": 0.007885515968599719
+      }
+    },
+    {
+      "round": 5,
+      "weighted_local_training_loss": {
+        "mean": 0.5857332309933556,
+        "std_dev": 0.0065860310650053665
+      }
+    },
+    {
+      "round": 6,
+      "weighted_local_training_loss": {
+        "mean": 0.5769508498639899,
+        "std_dev": 0.003867102315490733
+      }
+    },
+    {
+      "round": 7,
+      "weighted_local_training_loss": {
+        "mean": 0.5727210869527308,
+        "std_dev": 0.0014643300722145698
+      }
+    },
+    {
+      "round": 8,
+      "weighted_local_training_loss": {
+        "mean": 0.5711141579392514,
+        "std_dev": 0.0008238647028897
+      }
+    },
+    {
+      "round": 9,
+      "weighted_local_training_loss": {
+        "mean": 0.5690330032334029,
+        "std_dev": 0.0008012631424929523
+      }
+    },
+    {
+      "round": 10,
+      "weighted_local_training_loss": {
+        "mean": 0.5672419713910527,
+        "std_dev": 0.0007520402897889004
+      }
+    }
+  ]
+}

@@ -10,7 +10,7 @@ Original training and controlled retraining
 results are kept methodologically separate.
 
 Error bars represent sample standard deviation
-across three model seeds.
+across five model seeds.
 
 All figures are exported as 300 DPI PNG images.
 """
@@ -30,11 +30,11 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 
 RESULTS = ROOT / "results"
-FIGURES = RESULTS / "figures"
+FIGURES = RESULTS / "figures_35_runs"
 
 FIGURES.mkdir(parents=True, exist_ok=True)
 
-INPUT = RESULTS / "comparative_summary.json"
+INPUT = RESULTS / "comparative_summary_35_runs.json"
 
 
 LABELS = [
@@ -105,9 +105,9 @@ def load_results():
     )
 
     assert data["number_of_configurations"] == 7
-    assert data["original_training_runs"] == 21
-    assert data["controlled_retraining_runs"] == 21
-    assert data["model_seeds"] == [42, 43, 44]
+    assert data["original_training_runs"] == 35
+    assert data["controlled_retraining_runs"] == 35
+    assert data["model_seeds"] == [42, 43, 44, 45, 46]
     assert data["split_seed"] == 42
     assert data["chance_reference"] == 0.5
 
@@ -122,7 +122,7 @@ def load_results():
 
     for group in groups:
 
-        assert group["number_of_runs"] == 3
+        assert group["number_of_runs"] == 5
 
         for source in [
             "original_training",
@@ -301,7 +301,7 @@ def figure_predictive_performance(groups):
         fig,
         "01_predictive_performance.png",
         "Original training experiments. "
-        "Mean ± sample SD across three model seeds.",
+        "Mean ± sample SD across five model seeds.",
     )
 
 
@@ -366,7 +366,7 @@ def figure_membership_inference(groups):
         fig,
         "02_membership_inference.png",
         "Loss-based membership inference on controlled "
-        "retraining runs. Mean ± sample SD, n = 3. "
+        "retraining runs. Mean ± sample SD, n = 5. "
         "Near-chance AUC does not establish formal privacy.",
     )
 
@@ -443,7 +443,7 @@ def figure_epsilon_vs_utility(groups):
         fig,
         "03_epsilon_vs_utility.png",
         "Original DP-SGD training results. "
-        "Delta = 10^-6. Mean ± sample SD, n = 3. "
+        "Delta = 10^-6. Mean ± sample SD, n = 5. "
         "Lower epsilon indicates a tighter privacy budget.",
     )
 
@@ -495,7 +495,7 @@ def figure_privacy_utility(groups):
     save_figure(
         fig, "04_privacy_utility_tradeoff.png",
         "Both axes use Phase 7 controlled retraining results. "
-        "Error bars represent sample SD, n = 3. "
+        "Error bars represent sample SD, n = 5. "
         "Higher utility and attack AUC near chance are desirable.",
     )
 
@@ -557,7 +557,7 @@ def figure_training_time(groups):
         fig,
         "05_training_time.png",
         "Original local training experiments. "
-        "Mean ± sample SD, n = 3. "
+        "Mean ± sample SD, n = 5. "
         "FedAvg timings do not include real network costs.",
     )
 
@@ -678,7 +678,7 @@ def figure_fedavg_convergence(data):
         "06_fedavg_convergence.png",
         "Five simulated clients, ten communication rounds "
         "and three local epochs. "
-        "Original FedAvg experiments, n = 3.",
+        "Original FedAvg experiments, n = 5.",
     )
 
 

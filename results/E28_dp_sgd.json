@@ -1,0 +1,202 @@
+{
+  "run_id": "E28",
+  "model": "DP-SGD",
+  "database": "mac5043_oulad_case_study",
+  "privacy": "Differential Privacy",
+  "privacy_unit": "Student",
+  "privacy_scope": "Fixed training partition only",
+  "target_epsilon": 3.0,
+  "achieved_epsilon": 2.994533547725997,
+  "delta": 1e-06,
+  "noise_multiplier": 1.34765625,
+  "max_grad_norm": 1.0,
+  "privacy_accountant": "RDP",
+  "privacy_budget_passed": true,
+  "poisson_sampling": true,
+  "sample_rate": 0.015151515151515152,
+  "secure_mode": false,
+  "random_seed": 45,
+  "dp_randomness": "Independent unrecorded seeds",
+  "split_seed": 42,
+  "observation_window": "Day 0-60",
+  "records": 23977,
+  "training_records": 16783,
+  "validation_records": 3597,
+  "testing_records": 3597,
+  "input_dimensions": 136,
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "trainable_parameters": 10881,
+  "preprocessing": "Fixed hashing and scaling",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "epochs": 30,
+  "loss_function": "BCEWithLogitsLoss",
+  "classification_threshold": 0.5,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "opacus_version": "1.6.0",
+  "calibration_seconds": 0.23098519997438416,
+  "training_seconds": 16.949647700006608,
+  "training_history": [
+    {
+      "epoch": 1,
+      "epsilon": 0.8806850855864905
+    },
+    {
+      "epoch": 2,
+      "epsilon": 0.9822930590787045
+    },
+    {
+      "epoch": 3,
+      "epsilon": 1.0806299889891864
+    },
+    {
+      "epoch": 4,
+      "epsilon": 1.178966918899668
+    },
+    {
+      "epoch": 5,
+      "epsilon": 1.27730384881015
+    },
+    {
+      "epoch": 6,
+      "epsilon": 1.375640778720632
+    },
+    {
+      "epoch": 7,
+      "epsilon": 1.4675790449002357
+    },
+    {
+      "epoch": 8,
+      "epsilon": 1.5547326143095515
+    },
+    {
+      "epoch": 9,
+      "epsilon": 1.6418861837188672
+    },
+    {
+      "epoch": 10,
+      "epsilon": 1.7284255949817162
+    },
+    {
+      "epoch": 11,
+      "epsilon": 1.806963802104521
+    },
+    {
+      "epoch": 12,
+      "epsilon": 1.885502009227326
+    },
+    {
+      "epoch": 13,
+      "epsilon": 1.9640402163501307
+    },
+    {
+      "epoch": 14,
+      "epsilon": 2.0346236482500313
+    },
+    {
+      "epoch": 15,
+      "epsilon": 2.1043832721077678
+    },
+    {
+      "epoch": 16,
+      "epsilon": 2.1732747656583413
+    },
+    {
+      "epoch": 17,
+      "epsilon": 2.240308591191078
+    },
+    {
+      "epoch": 18,
+      "epsilon": 2.3056534809350078
+    },
+    {
+      "epoch": 19,
+      "epsilon": 2.369460098128409
+    },
+    {
+      "epoch": 20,
+      "epsilon": 2.4318454904453617
+    },
+    {
+      "epoch": 21,
+      "epsilon": 2.492897926624198
+    },
+    {
+      "epoch": 22,
+      "epsilon": 2.552655299454494
+    },
+    {
+      "epoch": 23,
+      "epsilon": 2.611324004938651
+    },
+    {
+      "epoch": 24,
+      "epsilon": 2.66883140481883
+    },
+    {
+      "epoch": 25,
+      "epsilon": 2.7254040033181193
+    },
+    {
+      "epoch": 26,
+      "epsilon": 2.7809192274541763
+    },
+    {
+      "epoch": 27,
+      "epsilon": 2.835547322362967
+    },
+    {
+      "epoch": 28,
+      "epsilon": 2.8893403450765707
+    },
+    {
+      "epoch": 29,
+      "epsilon": 2.942326134785153
+    },
+    {
+      "epoch": 30,
+      "epsilon": 2.994533547725997
+    }
+  ],
+  "validation": {
+    "accuracy": 0.7100361412288018,
+    "roc_auc": 0.7593141438162281,
+    "precision": 0.686046511627907,
+    "recall": 0.5257025359835503,
+    "f1": 0.5952658129608072,
+    "confusion_matrix": [
+      [
+        1787,
+        351
+      ],
+      [
+        692,
+        767
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.6877953850430915,
+    "roc_auc": 0.7331315386385975,
+    "precision": 0.6530054644808743,
+    "recall": 0.4914324880054832,
+    "f1": 0.5608134532655455,
+    "confusion_matrix": [
+      [
+        1757,
+        381
+      ],
+      [
+        742,
+        717
+      ]
+    ]
+  }
+}
