@@ -185,7 +185,7 @@ The federated learning experiments demonstrate the feasibility of simulated dist
 | Storage encryption | Windows Device Encryption enabled; encryption in progress at last inspection | Completion, protection status and full storage coverage unverified |
 | Backup and restoration | Custom-format backup restored into separate database; 23,977 records and 23,977 unique students recovered | Record-by-record integrity and operational recovery objectives not established |
 | Temporary data disposal | Recovery database absent, backup file absent and original modelling count preserved at 23,977 | Ordinary deletion, not forensic secure erasure or operational retention enforcement |
-| Clean environment | Seven checksums matched, 96 pinned packages installed, pip check passed, nine tests passed | Full database-to-results reproduction not run |
+| Clean environment | Seven checksums matched, 96 pinned packages installed, pip check passed, nine tests passed | Database-to-results reproduction completed with corrective intervention and manual resumption; uninterrupted one-command execution remains unverified |
 
 ### 8.2 Exploratory fairness and efficiency
 
@@ -202,6 +202,25 @@ Both supplementary runs used seed 42 and the fixed dataset split. Small age subg
 
 The threshold analysis reported ROC-AUC retention of 96.074344% (95% criterion met), attack ROC-AUC of 0.505634 (0.55 criterion met), and training overhead of 141.303282% (30% criterion not met). The three two-sided Wilcoxon tests had raw p = 0.0625 and Holm-adjusted p = 0.1875. Nine direct paired comparisons had raw p = 0.0625 and Holm-adjusted p = 0.5625. None was significant at alpha = 0.05. The five-pair design has limited statistical power and a minimum attainable two-sided exact p-value of 0.0625; non-significance does not establish equivalence. These are research-specific criteria, not legal requirements.
 
+### 8.4 Extended efficiency and scalability verification
+
+| Verification activity | Recorded outcome |
+|---|---|
+| Representative computational efficiency profiling | 7/7 completed |
+| FedAvg scalability configurations | 3/3 completed |
+| Simulated client counts | 2, 5 and 10 |
+| Peak process memory | Measured using psutil on Windows |
+| Communication overhead | Estimated parameter payload only |
+| Profiling script syntax | Passed |
+| Profiling dry-run | 10/10 passed |
+| Representative runtime tests | 2/2 passed |
+| Original experimental results | Preserved |
+| Full reusable profiling script execution | Unverified |
+
+The supplementary results are exploratory and do not establish statistical significance or real-world distributed scalability. Additional DP-SGD profiling consumes privacy budget outside the historical accounting scope. No cumulative privacy guarantee is claimed.
+
+Evidence: compliance/logs/efficiency_scalability_verification.md.
+
 ## 9. Preliminary Publication Verification
 
 | Verification activity | Result |
@@ -210,7 +229,7 @@ The threshold analysis reported ROC-AUC retention of 96.074344% (95% criterion m
 | Statistical summary JSON | Five expanded summaries available |
 | Comparative analysis | Seven configurations compared; original and retraining results separated |
 | Research figures | Eight PNG files generated at 300 DPI |
-| Research tables | Nine individual tables; 19 CSV/Markdown files including the earlier seven-table combined document |
+| Research tables | Nine original individual research tables and two supplementary CSV tables; 21 CSV/Markdown files including the earlier combined document |
 | Supplementary and statistical outputs | Two supplementary JSON files, two statistical analysis JSON files and tables 08–09; disclosure review pending |
 | Sensitive JSON field scan | No specified sensitive fields detected in the original Phase 7 review; expanded outputs pending disclosure inspection |
 | Source code keyword scan | Six matches reviewed in the original Phase 7 scope; expanded source review pending |

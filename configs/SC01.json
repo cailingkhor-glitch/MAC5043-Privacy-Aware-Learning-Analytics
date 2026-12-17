@@ -1,0 +1,30 @@
+{
+  "run_id": "SC01",
+  "model": "FedAvg",
+  "dataset": "OULAD",
+  "observation_day": 60,
+  "seed": 42,
+  "split_seed": 42,
+  "clients": 2,
+  "rounds": 10,
+  "local_epochs": 3,
+  "privacy": "No formal DP",
+  "deployment": "Local simulation",
+  "status": "Completed",
+  "partition_seed": 42,
+  "partition_strategy": "Random balanced IID approximation",
+  "client_participation": 1.0,
+  "aggregation": "Sample-weighted FedAvg",
+  "architecture": [
+    136,
+    64,
+    32,
+    1
+  ],
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "loss_function": "BCEWithLogitsLoss",
+  "classification_threshold": 0.5,
+  "device": "cpu"
+}

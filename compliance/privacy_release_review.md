@@ -214,3 +214,13 @@ The identified disclosure issue has been mitigated within the supplementary outp
 - National Institute of Standards and Technology (2025). Guidelines for Evaluating Differential Privacy Guarantees. NIST Special Publication 800-226. https://doi.org/10.6028/NIST.SP.800-226
 - Kuzilek, J., Hlosta, M., and Zdrahal, Z. (2017). Open University Learning Analytics dataset. Scientific Data, 4, 170171. https://doi.org/10.1038/sdata.2017.171
 - UCI Machine Learning Repository. Open University Learning Analytics Dataset (CC BY 4.0). https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset
+
+## Extended Efficiency and Scalability Candidate Release
+
+The supplementary candidate release scope includes two aggregate CSV tables, two verification documents, three scalability configurations, the reusable profiling script and the supplementary FedAvg training implementation.
+
+The supplementary experiments were completed in isolated private workspaces. Raw student data, individual predictions, trained weights, credentials and private workspace contents remain excluded from the proposed release.
+
+Candidate-file inspection and staged-file verification were performed on 17 December 2026. The reviewed supplementary source code contained no identified hardcoded credentials, individual student identifiers or model-weight serialization. Passwords are requested at runtime. Client model updates are used internally for aggregation. The proposed supplementary CSV outputs contain aggregate metrics only. Detailed runtime outputs remain excluded from the candidate release. These checks are limited to the reviewed scope and do not constitute institutional or legal approval for public release.
+
+Additional DP-SGD profiling consumes privacy budget outside the historical accounting scope. No cumulative differential privacy guarantee is claimed.

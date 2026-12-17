@@ -175,8 +175,8 @@ GDPR is used as a comparative compliance framework, subject to its territorial a
 | Privacy control tests | 9/9 passed |
 | Data-subject access | 5/5 synthetic scenarios passed; operational rights procedures pending |
 | TLS and backup recovery | Demonstrated within test scope; full security verification pending |
-| Fairness and efficiency | Two exploratory supplementary runs completed; broader assessment pending |
-| Reproducibility | VerifyOnly passed; full database-to-results workflow unverified |
+| Fairness and efficiency | Two exploratory fairness and efficiency runs, seven representative efficiency profiling runs and three FedAvg scalability runs completed; broader fairness assessment and operational scalability validation remain pending |
+| Reproducibility | VerifyOnly passed; database-to-results reproduction completed with corrective intervention and manual resumption; uninterrupted one-command execution remains unverified |
 | Full organisational compliance assessment | Pending |
 | Institutional approval | Not obtained |
 | Production deployment approval | Not obtained |

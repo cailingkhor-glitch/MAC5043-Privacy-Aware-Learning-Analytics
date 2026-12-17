@@ -251,6 +251,31 @@ The minimum subgroup size was 30. S02 exhibited larger observed F1 disparities; 
 
 Evidence: `results/S01_efficiency_fairness.json`, `results/S02_efficiency_fairness.json` and `src/evaluate_efficiency_fairness.py`.
 
+### 6.7 Extended computational efficiency and scalability evaluation
+
+On 17 December 2026, seven representative efficiency configurations and three FedAvg scalability configurations were completed in isolated private workspaces using the reproduction database.
+
+| Model | Training time (s) | Peak process memory (MiB) |
+|---|---:|---:|
+| Random Forest | 3.93 | 356.00 |
+| Matched neural network | 7.49 | 473.89 |
+| DP-SGD | 17.22-18.94 | 480.89-482.79 |
+| FedAvg (5 clients) | 7.69 | 479.71 |
+
+| Clients | Training time (s) | Peak memory (MiB) | Test accuracy | ROC-AUC | Estimated communication (MiB) |
+|---|---:|---:|---:|---:|---:|
+| 2 | 8.42 | 485.02 | 0.7084 | 0.7458 | 1.66 |
+| 5 | 9.12 | 480.28 | 0.6981 | 0.7420 | 4.15 |
+| 10 | 8.95 | 485.33 | 0.6783 | 0.7245 | 8.30 |
+
+DP-SGD introduced additional computational overhead. Increasing simulated FedAvg client counts increased estimated communication requirements and reduced observed predictive performance. These single-run findings are exploratory.
+
+The reusable profiling script passed syntax verification, ten dry-run checks and two representative runtime tests. Full execution through the reusable script remains unverified. Peak process memory excludes database server memory. Communication estimates exclude protocol overhead and are not measured network traffic. Local simulation does not establish real-world distributed scalability.
+
+The original 35 training experiments and 35 membership inference evaluations remain unchanged. Additional DP-SGD profiling consumes privacy budget outside the original historical accounting scope. No cumulative privacy guarantee is claimed.
+
+Evidence: results/tables_35_runs/10_peak_memory_comparison.csv, results/tables_35_runs/11_fedavg_scalability.csv, scripts/profile_case_study.py, src/train_fedavg_scalability.py, compliance/logs/efficiency_environment.md and compliance/logs/efficiency_scalability_verification.md.
+
 ## 7. Repository Structure
 
 | Path | Content |
@@ -264,7 +289,7 @@ Evidence: `results/S01_efficiency_fairness.json`, `results/S02_efficiency_fairne
 | `tests/` | Nine privacy control tests |
 | `dataset_sha256.txt` | Seven dataset file checksums |
 | `requirements-case-study-pinned.txt` | Verified Windows environment snapshot |
-| `configs/` | 35 experiment configurations |
+| `configs/` | 35 original experiment configurations and 3 supplementary scalability configurations |
 | `experiments/` | Original Windows reproduction entry point |
 | `results/` | Experiment results, summaries, figures and tables |
 | `compliance/` | DPIA, ROPA, verification checklist, release review, tests and logs |

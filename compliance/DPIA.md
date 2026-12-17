@@ -109,7 +109,7 @@ The ROPA documents processing purposes, proposed retention periods and controlle
 |---|---|
 | Privacy tests | 9/9 passed in original and isolated environments; seven warnings, including disabled secure randomness and RDP order range |
 | Data-subject access | 5/5 synthetic scenarios passed; row-level security and cross-student access rejection demonstrated; objects rolled back and original count preserved; independent authentication, correction and other rights remain unverified |
-| Clean environment | Seven SHA-256 checksums matched, 96 pinned packages installed, pip check passed and nine tests passed; full database-to-results reproduction not run |
+| Clean environment | Seven SHA-256 checksums matched, 96 pinned packages installed, pip check passed and nine tests passed; database-to-results reproduction completed with corrective intervention and manual resumption; uninterrupted one-command execution remains unverified |
 
 ### 5.6 Exploratory fairness and efficiency evidence
 
@@ -123,6 +123,14 @@ The ROPA documents processing purposes, proposed retention periods and controlle
 Both supplementary runs used model seed 42 and the fixed dataset split. S02 showed larger observed subgroup disparities. One run per model does not establish general fairness effects or discrimination. Small subgroups were suppressed using a minimum size of 30; suppression does not eliminate inferential disclosure risks. Peak memory includes imports and preprocessing and excludes database server memory. FedAvg parameter traffic was estimated at 4.150772 MiB, not measured.
 
 The original five-seed threshold analysis reported 96.074344% ROC-AUC retention and 0.505634 attack ROC-AUC, meeting the respective descriptive criteria of 95% and 0.55. Training overhead of 141.303282% did not meet the 30% criterion. Three threshold tests and nine direct paired comparisons were not statistically significant at alpha = 0.05 after Holm correction. Limited power and a fixed dataset split restrict inference; non-significance does not establish equivalence.
+
+### 5.7 Extended computational efficiency and scalability evidence
+
+Seven representative computational efficiency runs and three FedAvg scalability runs were completed on 17 December 2026. DP-SGD required 17.22-18.94 seconds of training and 480.89-482.79 MiB of peak process memory. FedAvg was evaluated with 2, 5 and 10 simulated clients, producing estimated communication volumes of 1.66, 4.15 and 8.30 MiB respectively.
+
+These findings are exploratory and do not establish statistical significance or real-world distributed scalability. Additional DP-SGD profiling consumes privacy budget outside the historical accounting scope. No cumulative privacy guarantee is claimed. Broader fairness assessment and mitigation remain pending.
+
+Evidence: compliance/logs/efficiency_scalability_verification.md and compliance/logs/efficiency_environment.md.
 
 ## 6. Privacy Risk Assessment
 

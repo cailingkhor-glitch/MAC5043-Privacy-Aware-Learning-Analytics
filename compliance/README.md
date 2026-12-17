@@ -143,3 +143,18 @@ Public release remains conditional. Successful experimental verification does no
 3. General Data Protection Regulation (EU) 2016/679.
 4. National Institute of Standards and Technology (2025). Guidelines for Evaluating Differential Privacy Guarantees. NIST SP 800-226. https://doi.org/10.6028/NIST.SP.800-226
 5. MAC5043 Assignment 2, Section 6.0 and Appendix 3.
+
+## Extended Computational Efficiency and Scalability Evidence
+
+On 17 December 2026, seven representative efficiency profiling configurations and three FedAvg scalability configurations were completed in isolated private workspaces. The reusable profiling script passed ten dry-run checks and two representative runtime tests. Original experimental results were preserved.
+
+Evidence:
+
+- logs/efficiency_environment.md
+- logs/efficiency_scalability_verification.md
+- ../results/tables_35_runs/10_peak_memory_comparison.csv
+- ../results/tables_35_runs/11_fedavg_scalability.csv
+- ../scripts/profile_case_study.py
+- ../src/train_fedavg_scalability.py
+
+Measurements are exploratory. Communication overhead is estimated rather than measured. Full reusable profiling script execution remains unverified. Additional DP-SGD profiling consumes privacy budget; no cumulative privacy guarantee is claimed.
