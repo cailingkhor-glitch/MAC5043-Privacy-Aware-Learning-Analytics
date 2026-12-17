@@ -4,6 +4,7 @@ Statistical summary of matched non-private
 neural network experiments E04-E06, E24-E25.
 """
 
+import os
 import json
 import math
 from pathlib import Path
@@ -39,7 +40,7 @@ for run_id, seed in zip(RUN_IDS, SEEDS):
 
     assert result["model"] == "Matched Neural Network"
     assert result["privacy"] == "Non-private"
-    assert result["database"] == "mac5043_oulad_case_study"
+    assert result["database"] == os.getenv("OULAD_DB", "mac5043_oulad_case_study")
     assert result["observation_window"] == "Day 0-60"
 
     assert result["records"] == 23977

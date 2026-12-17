@@ -109,7 +109,7 @@ print("=" * 60)
 
 
 # Secure database connection
-database_name = "mac5043_oulad_case_study"
+database_name = os.getenv("OULAD_DB", "mac5043_oulad_case_study")
 
 password = os.environ.get("PGPASSWORD") or getpass(
     "PostgreSQL password: "

@@ -47,7 +47,7 @@ The preliminary Phase 7 review covered 21 membership inference evaluation files,
 | Backup and recovery | Separate database restored with 23,977 records and 23,977 unique students; full record-level integrity not established |
 | Temporary disposal | Recovery database and backup file removed; original modelling count preserved; ordinary deletion only |
 | Dataset and environment | Seven checksums matched; 96 pinned packages installed; pip check and nine unit tests passed in isolated environment |
-| Full reproduction | Script created; VerifyOnly passed; complete database-to-results execution not verified |
+| Full reproduction | VerifyOnly passed; database-to-results reproduction completed with corrective intervention and manual resumption on 17 December 2026; uninterrupted one-command execution remains unverified |
 | Statistical analysis | Three threshold tests and nine direct paired comparisons completed; no significant results at alpha = 0.05 |
 | Supplementary evaluation | S01 and S02 completed; peak memory, training time and gender/age-band F1 gaps recorded; no individual predictions or weights saved by the script |
 
@@ -98,7 +98,7 @@ S01 and S02 are separate exploratory runs using seed 42. Gender F1 gaps were 0.0
 | S01 and S02 supplementary results | Detailed subgroup counts and subgroup-level F1 scores withheld; original F1 gaps preserved; conditional release subject to residual disclosure review |
 | Privacy unit test and synthetic access evidence | Conditional release after verifying sanitisation, synthetic content and absence of personal paths, hostnames or credentials |
 | Dataset checksum manifest and pinned requirements | Conditional release after content review; no raw CSV files included |
-| Reproduction script | Conditional release after source review; full execution unverified |
+| Reproduction script | Conditional release after source review; reproduction completed with corrective intervention; uninterrupted one-command execution remains unverified |
 | Reproduction workspace and local virtual environments | Excluded |
 | DPIA, ROPA and verification checklist | Conditional release after governance and disclosure review |
 | Raw OULAD records and derived student-level datasets | Excluded |

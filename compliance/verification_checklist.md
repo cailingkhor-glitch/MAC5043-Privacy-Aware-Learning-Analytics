@@ -289,7 +289,7 @@ Additional evidence (paths relative to repository root):
 | `results/S01_efficiency_fairness.json`, `results/S02_efficiency_fairness.json` | Supplementary exploratory results |
 | `results/hypothesis_analysis_35_runs.json`, `results/statistical_comparisons_35_runs.json` | Statistical evidence |
 | `dataset_sha256.txt`, `requirements-case-study-pinned.txt` | Dataset manifest and pinned environment |
-| `scripts/reproduce_case_study.ps1` | Reproduction workflow; VerifyOnly passed, full run unverified |
+| `scripts/reproduce_case_study.ps1` | Reproduction workflow; VerifyOnly passed; all stages completed with corrective intervention and manual resumption on 17 December 2026; uninterrupted one-command execution remains unverified |
 
 TLS, storage, recovery and clean-environment terminal evidence should be retained locally or in the report after redaction. All newly generated candidate release files remain subject to disclosure review.
 

@@ -2,6 +2,7 @@
 # Random Forest experimental summary
 # Experiments E01-E03, E22-E23
 
+import os
 import json
 from pathlib import Path
 from statistics import mean, stdev
@@ -30,7 +31,7 @@ for run_id, seed in zip(run_ids, expected_seeds):
     assert result["testing_records"] == 3597
     assert result["n_estimators"] == 200
     assert result["class_weight"] == "balanced"
-    assert result["database"] == "mac5043_oulad_case_study"
+    assert result["database"] == os.getenv("OULAD_DB", "mac5043_oulad_case_study")
     assert result["privacy"] == "Non-private"
 
     runs.append(result)
