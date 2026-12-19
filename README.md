@@ -192,6 +192,8 @@ Predictive and attack metrics in this table come from the same Phase 7 controlle
 
 The loss-based attack uses 3,597 member and 3,597 non-member records per evaluation. Random Forest has the highest predictive ROC-AUC but also the highest observed attack ROC-AUC. DP-SGD and FedAvg produce near-chance attack discrimination under this particular attack. This does not establish immunity against other attacks or a formal DP guarantee for FedAvg.
 
+Phase 3 implementation verification: all 20 DP-SGD configurations and individual privacy budgets passed verification, nine privacy control unit tests passed, and synthetic private training integration was verified. The implemented algorithms, parameter sweep, accounting evidence and limitations are documented in [Phase 3 verification](compliance/logs/phase3_verification.md).
+
 ### 6.3 Differential privacy accounting
 
 | Target epsilon | Achieved epsilon | Noise multiplier |
