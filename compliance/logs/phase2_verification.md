@@ -68,7 +68,7 @@ The configuration consistency test produced the following results:
 
 The Random Forest configuration follows the baseline documented in Assignment 2. Fixed model configurations were retained across the experimental seeds.
 
-Source-code inspection identified model fitting and optimiser updates before validation and test metric generation. A systematic hyperparameter search was not identified in the reviewed implementation. Consequently, validation-based hyperparameter optimisation is not claimed.
+Source-code inspection identified model fitting and optimiser updates before validation and test metric generation. The original experiments used fixed configurations. A supplementary systematic validation-only hyperparameter search was completed on 19 December 2026, covering 12 candidate configurations and 60 training runs.
 
 ## 4. Baseline Test Results
 
@@ -134,7 +134,7 @@ The current FedAvg model achieved approximately 99.51% of the matched centralise
 
 The literature baseline is a methodological adaptation rather than an exact reproduction of the published experimental pipeline.
 
-Systematic validation-based hyperparameter optimisation was not performed in the reviewed implementation. The fixed configurations were preserved to maintain comparability with the completed privacy experiments.
+Supplementary systematic hyperparameter optimisation was completed after the original experiments. Original configurations and results were retained to preserve the existing matched privacy comparisons. The newly selected configurations were not evaluated on the test set.
 
 The federated experiments use simulated clients on a local computer. FedAvg does not provide a formal differential privacy guarantee, and secure aggregation was not implemented.
 
@@ -165,3 +165,32 @@ The federated experiments use simulated clients on a local computer. FedAvg does
 ## 8. Reference
 
 D. K. Kovor, E. O. Osei, and E. N. Agyemang, "Federated learning for privacy-preserving at-risk student prediction in health professional education: A multi-scenario evaluation of FedAvg and FedProx," Computers and Education: Artificial Intelligence, vol. 11, Art. no. 100660, 2026, doi: 10.1016/j.caeai.2026.100660.
+
+## 9. Supplementary Hyperparameter Optimisation
+
+Date: 19 December 2026.
+
+- Candidate configurations: 12/12 completed.
+- Training runs: 60/60 completed.
+- Seeds: 42, 43, 44, 45 and 46.
+- Training records: 16783.
+- Validation records: 3597.
+- Reserved test records: 3597.
+- Selection criterion: mean validation ROC-AUC.
+- Test evaluation: not performed.
+
+| Model | Original validation AUC | Selected validation AUC | Improvement |
+|---|---:|---:|---:|
+| Random Forest | 0.775581 | 0.778939 | 0.003358 |
+| Neural Network | 0.763158 | 0.767316 | 0.004158 |
+| FedAvg | 0.766887 | 0.766887 | 0.000000 |
+
+Selected Random Forest: 300 trees, maximum depth 10.
+
+Selected Neural Network: learning rate 0.0005.
+
+Selected FedAvg: learning rate 0.001.
+
+The optimisation was supplementary and retrospective. Original experimental configurations and results were retained. Validation improvements do not establish held-out test performance.
+
+Evidence: src/tune_baselines.py and results/baseline_tuning_validation.json.

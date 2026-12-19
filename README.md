@@ -47,7 +47,7 @@ All seven local CSV files have SHA-256 digests recorded in `dataset_sha256.txt`.
 
 ## 4. Setup and Reproduction
 
-Phase 2 baseline verification: Random Forest, matched Neural Network and FedAvg were evaluated over five seeds per method using the fixed Day-60 dataset partition. Configuration consistency verification passed for all 15 configurations. The literature comparison with Kovor et al. (2026), methodological differences and limitations, including the absence of systematic validation-based hyperparameter optimisation, are documented in [Phase 2 verification](compliance/logs/phase2_verification.md).
+Phase 2 baseline verification: Random Forest, matched Neural Network and FedAvg were evaluated over five seeds per method using the fixed Day-60 dataset partition. Configuration consistency verification passed for all 15 configurations. The literature comparison with Kovor et al. (2026), methodological differences and limitations, including supplementary validation-only hyperparameter optimisation across 12 candidate configurations and 60 completed training runs, are documented in [Phase 2 verification](compliance/logs/phase2_verification.md).
 
 ### 4.1 Original baseline reproduction
 
