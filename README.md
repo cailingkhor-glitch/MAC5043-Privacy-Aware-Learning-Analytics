@@ -272,6 +272,12 @@ On 17 December 2026, seven representative efficiency configurations and three Fe
 | 5 | 9.12 | 480.28 | 0.6981 | 0.7420 | 4.15 |
 | 10 | 8.95 | 485.33 | 0.6783 | 0.7245 | 8.30 |
 
+### Supplementary model storage verification
+
+All seven representative model configurations completed isolated storage profiling. The Random Forest serialized fitted pipeline occupied 127,385,149 bytes (121.48 MiB), whereas each matched neural, DP-SGD and FedAvg model state dictionary occupied 46,293 bytes (45.21 KiB). Neural parameter storage was 43,524 bytes. Serialization was performed in memory without exporting trained weights. The serialization scopes differ and exclude optimizer state, database storage and total deployment storage. Original experiments were preserved. These additional DP-SGD runs fall outside the earlier historical accounting scope.
+
+Evidence: [Model storage comparison](results/tables_35_runs/13_model_storage_comparison.md), [Storage comparison figure](results/figures_35_runs/10_model_storage_comparison.png) and [Phase 5 verification](compliance/logs/phase5_verification.md).
+
 DP-SGD introduced additional computational overhead. Increasing simulated FedAvg client counts increased estimated communication requirements and reduced observed predictive performance. These single-run findings are exploratory.
 
 The reusable profiling script passed syntax verification, ten dry-run checks and two representative runtime tests. Full execution through the reusable script remains unverified. Peak process memory excludes database server memory. Communication estimates exclude protocol overhead and are not measured network traffic. Local simulation does not establish real-world distributed scalability.

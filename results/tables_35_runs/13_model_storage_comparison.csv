@@ -1,0 +1,8 @@
+run_id,configuration,model_family,model_seed,payload_type,payload_storage_bytes,serialized_model_bytes,serialized_model_kib,serialized_model_mib,additional_serialized_bytes,serialization_format,optimizer_state_included,model_weights_saved_to_disk
+E01,Random Forest,random_forest,42,Tree node and value arrays,127167840,127385149,124399.55957,121.483945,217309,Python pickle fitted pipeline,False,False
+E04,Matched Neural Network,neural_network,42,Model parameter tensors,43524,46293,45.208008,0.044148,2769,PyTorch model state_dict,False,False
+E07,DP-SGD (epsilon=1),dp_sgd,42,Model parameter tensors,43524,46293,45.208008,0.044148,2769,PyTorch model state_dict,False,False
+E10,DP-SGD (epsilon=3),dp_sgd,42,Model parameter tensors,43524,46293,45.208008,0.044148,2769,PyTorch model state_dict,False,False
+E13,DP-SGD (epsilon=5),dp_sgd,42,Model parameter tensors,43524,46293,45.208008,0.044148,2769,PyTorch model state_dict,False,False
+E16,DP-SGD (epsilon=10),dp_sgd,42,Model parameter tensors,43524,46293,45.208008,0.044148,2769,PyTorch model state_dict,False,False
+E19,FedAvg,fedavg,42,Model parameter tensors,43524,46293,45.208008,0.044148,2769,PyTorch model state_dict,False,False
