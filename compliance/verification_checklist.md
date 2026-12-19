@@ -27,7 +27,7 @@ The checklist distinguishes implemented technical controls, experimental verific
 | C01 | PDPA General Principle, Section 6 | Establish lawful processing purposes and assess sensitive personal data | Documented; institutional verification pending |
 | C02 | PDPA Notice and Choice, Section 7 | Establish an appropriate privacy notice and applicable notice procedures | Pending |
 | C03 | PDPA Disclosure, Section 8 | Restrict unauthorised disclosure and review proposed information releases | Partially verified |
-| C04 | PDPA Security, Section 9 | Implement database access restrictions and protected storage | Partially verified; 10/10 restricted-role tests passed; TLS 1.3 demonstrated; full storage protection and TLS enforcement remain unverified |
+| C04 | PDPA Security, Section 9 | Implement database access restrictions and protected storage | Partially verified; 10/10 restricted-role tests passed; TLS 1.3 demonstrated; mandatory local TCP TLS enforcement and trusted certificate verification passed; full storage protection and application-wide certificate validation remain outstanding |
 | C05 | PDPA Retention, Section 10 | Establish retention periods and verify controlled disposal | Partially verified; temporary recovery database and backup deletion confirmed; operational retention enforcement and secure erasure pending |
 | C06 | PDPA Data Integrity, Section 11 | Perform dataset validation and resolve key or relationship violations | Technical integrity checks passed within the experimental scope |
 | C07 | PDPA Access, Section 12 | Establish authorised access and correction procedures | Partially verified; five synthetic access scenarios passed; correction and operational identity verification pending |
@@ -49,7 +49,7 @@ The checklist distinguishes implemented technical controls, experimental verific
 | PR3 | Verify achieved epsilon does not exceed 1 at delta = 0.000001 for the designated DP-SGD experiment | Achieved epsilon = 0.992908 | Passed |
 | PR4 | Record epsilon, delta, clipping norm, noise multiplier, sampling settings, training steps and accounting method | 40/40 original and retraining files and 1,200 epoch accounting values reproduced; maximum absolute error 0.0; 1,980 reconstructed steps per run | Reconstruction verified; direct historical step logging absent |
 | PR5 | Record membership inference ROC-AUC for every applicable model and seed; assess the epsilon = 1 threshold of 0.55 or below | All 35 evaluations completed; all five epsilon = 1 experiments satisfied the threshold | Passed |
-| PR6 | Verify restricted access to student-level data and model artefacts | Restricted-role access tests passed; data directory ACL reviewed; only data/README.md tracked under data/; dataset and model exclusion rules configured; BitLocker 2.0 used-space encryption verified at 100% with XTS-AES 128 and protection on; PostgreSQL storage on the protected C: drive verified; individual file, model storage and database directory permissions require further verification | Partially verified |
+| PR6 | Verify restricted access to student-level data and model artefacts | Restricted-role testing completed; 14 dataset CSV files and 49 supplementary JSON file permissions inspected; supplementary ownership confirmed; PostgreSQL directory permissions and service identity inspected; current and targeted historical filename checks completed; BitLocker 100% used-space encryption with protection on | Partially verified; complete recursive coverage, backup protection, strict least privilege and broader disclosure review remain outstanding |
 | PR7 | Document processing purposes, retention periods and disposal procedures | ROPA records purposes, proposed retention periods and controlled disposal arrangements; temporary recovery database and backup file removed; original modelling count preserved | Documented; limited disposal demonstration passed; operational enforcement, secure erasure and approval pending |
 
 ## 5. Dataset and Feature Verification
@@ -181,8 +181,8 @@ The federated learning experiments demonstrate the feasibility of simulated dist
 |---|---|---|
 | Privacy unit tests | 9/9 passed in original and fresh environments; zero failures | Seven warnings, including disabled secure randomness and RDP order range; tests do not certify production privacy |
 | Data-subject access | 5/5 synthetic scenarios passed using simulated roles and row-level security; demonstration rolled back and original modelling count remained 23,977 | Independent authentication, real request handling, correction and other rights not verified |
-| Encryption in transit | PostgreSQL TLS 1.3 with TLS_AES_256_GCM_SHA384 using sslmode=require | Certificate identity and mandatory encrypted connection enforcement not verified |
-| Storage encryption | Windows Device Encryption enabled; encryption in progress at last inspection | Completion, protection status and full storage coverage unverified |
+| Encryption in transit | PostgreSQL TLS 1.3 with TLS_AES_256_GCM_SHA384 using sslmode=require | Mandatory TLS enforced for local TCP connections; trusted certificate and hostname verification passed using sslmode=verify-full |
+| Storage encryption | BitLocker 2.0, XTS-AES 128, 100% used-space encryption with protection on | Selected storage locations verified; complete unused-space and backup coverage unverified |
 | Backup and restoration | Custom-format backup restored into separate database; 23,977 records and 23,977 unique students recovered | Record-by-record integrity and operational recovery objectives not established |
 | Temporary data disposal | Recovery database absent, backup file absent and original modelling count preserved at 23,977 | Ordinary deletion, not forensic secure erasure or operational retention enforcement |
 | Clean environment | Seven checksums matched, 96 pinned packages installed, pip check passed, nine tests passed | Database-to-results reproduction completed with corrective intervention and manual resumption; uninterrupted one-command execution remains unverified |
@@ -252,7 +252,7 @@ The following activities require further implementation or supporting evidence b
 
 - Independent login testing and integration of least-privilege access into existing training scripts, which still use the administrator account.
 - Recursive file permissions, model artefact and database storage verification, and repository history disclosure review.
-- Verify completion of storage encryption, certificate identity and mandatory TLS enforcement; extend basic recovery testing to full integrity and operational recovery requirements.
+- Extend verified local TLS controls and trusted certificate validation to every application connection; verify complete storage and backup protection; extend basic recovery testing to full integrity and operational recovery requirements.
 - Operational retention enforcement and secure erasure; ordinary temporary artefact deletion has been demonstrated.
 - Operational identity verification, correction and remaining data-subject rights; synthetic access testing is complete within its limited scope.
 - Broader fairness and subgroup assessment beyond the two exploratory supplementary runs.
@@ -340,3 +340,17 @@ TLS, storage, recovery and clean-environment terminal evidence should be retaine
 Evidence: compliance/logs/phase4_verification.md and results/mia_low_fpr_summary.json.
 
 Limitations: empirical low-FPR operating points, no independent threshold calibration, limited resolution at 0.1% FPR, stochastic DP-SGD retraining, no cumulative privacy guarantee and no formal DP guarantee for released attack statistics. The original PR5 acceptance criterion remains unchanged.
+
+## Supplementary Phase 6 Storage and TLS Evidence
+
+Verification date: 20 December 2026.
+
+Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding.
+
+On 20 December 2026, mandatory TLS enforcement and trusted server certificate verification passed for the local PostgreSQL TCP environment. TLS 1.3 with TLS_AES_256_GCM_SHA384 was verified using sslmode=verify-full and an explicitly trusted local self-signed certificate. Unencrypted IPv4 and IPv6 connections were rejected. Python connectivity and both research databases were verified. Existing experimental scripts retain sslmode=require; application-wide hostname verification and production certificate management remain outside the verified scope.
+
+Updated storage and TLS verification evidence: compliance/logs/storage_tls_verification.md.
+
+The targeted repository filename checks do not constitute an exhaustive historical content or credential disclosure audit.
+
+No full operational legal compliance, cumulative privacy guarantee or production readiness is claimed.

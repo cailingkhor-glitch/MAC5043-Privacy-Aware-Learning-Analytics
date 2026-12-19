@@ -24,7 +24,7 @@ The preliminary Phase 7 review covered 21 membership inference evaluation files,
 | Database access control (PR1) | Authorised read of 23,977 records; 10/10 predefined unauthorised operations rejected under simulated roles |
 | Data minimisation (PR2) | 23,977 unique students; technical checks passed; predictor necessity and approval pending |
 | Privacy accounting (PR4) | 40/40 files (20 original and 20 controlled retraining) and 1,200 epoch values reconstructed; maximum absolute error 0.0 at tolerance 1e-8; 1,980 reconstructed steps per run |
-| Local storage (PR6) | Data directory ACL reviewed; BitLocker used-space encryption verified at 100% with protection on; PostgreSQL storage location verified; individual file, model storage and database directory permission checks remain incomplete |
+| Local storage (PR6) | Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding. |
 | Git exclusions | Dataset, credential and model exclusion rules configured; only data/README.md tracked under data/ at inspection |
 | Retention and disposal (PR7) | Documented; temporary recovery database and backup deletion verified; operational enforcement, secure erasure and approval pending |
 | Expanded results keyword scan | 12 matches, all in oulad_profile.json; confirmed as schema names, data types and missing-value counts; no actual student identifiers in the inspected profile |
@@ -43,7 +43,7 @@ The preliminary Phase 7 review covered 21 membership inference evaluation files,
 | --- | --- |
 | Privacy unit tests | 9/9 passed in original and isolated environments; seven warnings; XML hostname removed and test counts rechecked |
 | Data-subject access | 5/5 synthetic scenarios passed using simulated roles and row-level security; rollback and original record count verified |
-| TLS | TLS 1.3 with TLS_AES_256_GCM_SHA384 using sslmode=require; certificate identity and mandatory TLS enforcement unverified |
+| TLS | On 20 December 2026, mandatory TLS enforcement and trusted server certificate verification passed for the local PostgreSQL TCP environment. TLS 1.3 with TLS_AES_256_GCM_SHA384 was verified using sslmode=verify-full and an explicitly trusted local self-signed certificate. Unencrypted IPv4 and IPv6 connections were rejected. Python connectivity and both research databases were verified. Existing experimental scripts retain sslmode=require; application-wide hostname verification and production certificate management remain outside the verified scope. |
 | Backup and recovery | Separate database restored with 23,977 records and 23,977 unique students; full record-level integrity not established |
 | Temporary disposal | Recovery database and backup file removed; original modelling count preserved; ordinary deletion only |
 | Dataset and environment | Seven checksums matched; 96 pinned packages installed; pip check and nine unit tests passed in isolated environment |
@@ -137,7 +137,7 @@ Secure randomness remains disabled in the experimental DP-SGD implementation. Pr
 | Federated model-update leakage | Exclude individual client updates; secure aggregation not implemented |
 | Accidental dataset publication | Git ignore rules and explicit staging; selected historical filename checks completed; exhaustive history review not performed |
 | Unauthorised database access | Restricted roles and analyst view; ten negative tests passed within simulated scope |
-| Storage or backup exposure | Directory ACL reviewed; TLS and basic backup recovery demonstrated; device encryption completion, TLS enforcement, certificate identity and file-level permissions unverified |
+| Storage or backup exposure | Selected directory and individual file permissions inspected; BitLocker used-space encryption and basic backup recovery demonstrated; mandatory TLS and local trusted certificate verification passed; complete backup protection, application-wide certificate validation and strict least privilege remain outstanding |
 | Excessive retention | Proposed ROPA procedures; temporary recovery artefacts deleted; isolated workspace disposal, operational retention and secure erasure remain unverified |
 | Subgroup disclosure and differencing | Detailed subgroup counts and subgroup-level F1 scores removed from S01 and S02; synthetic functional verification and original result comparison passed; residual cross-output disclosure risks remain subject to review |
 | Evidence metadata | Unit-test XML hostname removed; inspect all new logs, screenshots and source files before release |
@@ -234,3 +234,17 @@ The 35 detailed supplementary retraining result files remain in the isolated pri
 The supplementary outputs are not formally differentially private releases. Additional DP-SGD training is outside the historical 40-run accounting reconstruction. Cumulative privacy and residual disclosure risks remain subject to review.
 
 Candidate-file content inspection and staged-file verification are required before public release. Successful generation and execution alone do not constitute institutional or legal disclosure approval.
+
+## Supplementary Phase 6 Storage and TLS Evidence
+
+Verification date: 20 December 2026.
+
+Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding.
+
+On 20 December 2026, mandatory TLS enforcement and trusted server certificate verification passed for the local PostgreSQL TCP environment. TLS 1.3 with TLS_AES_256_GCM_SHA384 was verified using sslmode=verify-full and an explicitly trusted local self-signed certificate. Unencrypted IPv4 and IPv6 connections were rejected. Python connectivity and both research databases were verified. Existing experimental scripts retain sslmode=require; application-wide hostname verification and production certificate management remain outside the verified scope.
+
+Updated storage and TLS verification evidence: compliance/logs/storage_tls_verification.md.
+
+The targeted repository filename checks do not constitute an exhaustive historical content or credential disclosure audit.
+
+No full operational legal compliance, cumulative privacy guarantee or production readiness is claimed.

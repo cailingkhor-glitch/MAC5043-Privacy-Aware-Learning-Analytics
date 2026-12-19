@@ -49,8 +49,8 @@ The final case study extends the original plan through completed experimental im
 |---|---|---|
 | Privacy control tests | 9/9 passed in original and fresh environments | Seven warnings; not production certification |
 | Data-subject access | 5/5 synthetic scenarios passed; row-level security demonstrated; objects rolled back | Simulated roles only; correction, other rights and operational identity verification pending |
-| Encryption in transit | PostgreSQL TLS 1.3 with TLS_AES_256_GCM_SHA384, using sslmode=require | Certificate identity and mandatory TLS enforcement unverified |
-| Storage encryption | Windows Device Encryption enabled | Encryption in progress at last inspection; completion unverified |
+| Encryption in transit | PostgreSQL TLS 1.3 with TLS_AES_256_GCM_SHA384 | Mandatory TLS enforced for local TCP connections; trusted certificate identity verified using sslmode=verify-full; application-wide verification remains outstanding |
+| Storage encryption | BitLocker 2.0, XTS-AES 128, 100% used-space encryption with protection on | Complete storage coverage and backup protection remain unverified |
 | Backup and recovery | Separate database restored with 23,977 records and 23,977 unique students | Basic recovery only; full content integrity and operational recovery objectives unverified |
 | Temporary disposal | Recovery database and backup file removed; original modelling count preserved at 23,977 | Ordinary deletion, not secure erasure |
 | Dataset integrity | All seven SHA-256 checksums matched the local manifest | Not independent authentication of dataset origin |
@@ -65,7 +65,7 @@ The final case study extends the original plan through completed experimental im
 | PR3 | Privacy budget | Passed; designated achieved epsilon = 0.992908 at delta = 0.000001 |
 | PR4 | Privacy accounting | 40/40 retrospective reconstructions passed; direct historical step logging absent |
 | PR5 | Membership inference | All 35 evaluations completed; all five epsilon = 1 experiments satisfied the research-specific attack ROC-AUC threshold of 0.55 or below |
-| PR6 | Restricted storage | Partially verified; directory ACL and Git exclusions reviewed; BitLocker used-space encryption completed with protection on; PostgreSQL storage location verified; file-level permissions require further verification |
+| PR6 | Restricted storage | Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding. |
 | PR7 | Retention and disposal | Documented; temporary recovery artefact disposal demonstrated; operational enforcement, secure erasure and approval pending |
 
 ## Supporting Experimental Evidence
@@ -105,7 +105,7 @@ Historical setup verification evidence is retained in `logs/setup_verification.t
 The following requirements remain outstanding or partially verified:
 
 - Independent authentication and least-privilege integration into training scripts.
-- Certificate identity, mandatory TLS enforcement and completion of storage encryption.
+- Extend locally verified mandatory TLS and trusted certificate identity controls to all application connections; establish production certificate management and complete storage and backup protection before institutional deployment.
 - File-level permissions and database storage security; full recovery integrity and operational recovery objectives.
 - Operational retention enforcement, secure erasure and disposal of the isolated reproduction workspace containing duplicate dataset files.
 - Operational data-subject identity verification, correction and other applicable rights.
@@ -171,3 +171,17 @@ Measurements are exploratory. Communication overhead is estimated rather than me
 - Evidence: logs/phase4_verification.md and ../results/mia_low_fpr_summary.json.
 
 The supplementary evaluation strengthens empirical PR5 evidence without changing the original acceptance criterion. The additional results do not establish formal privacy or cumulative privacy accounting.
+
+## Supplementary Phase 6 Storage and TLS Evidence
+
+Verification date: 20 December 2026.
+
+Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding.
+
+On 20 December 2026, mandatory TLS enforcement and trusted server certificate verification passed for the local PostgreSQL TCP environment. TLS 1.3 with TLS_AES_256_GCM_SHA384 was verified using sslmode=verify-full and an explicitly trusted local self-signed certificate. Unencrypted IPv4 and IPv6 connections were rejected. Python connectivity and both research databases were verified. Existing experimental scripts retain sslmode=require; application-wide hostname verification and production certificate management remain outside the verified scope.
+
+Updated storage and TLS verification evidence: compliance/logs/storage_tls_verification.md.
+
+The targeted repository filename checks do not constitute an exhaustive historical content or credential disclosure audit.
+
+No full operational legal compliance, cumulative privacy guarantee or production readiness is claimed.

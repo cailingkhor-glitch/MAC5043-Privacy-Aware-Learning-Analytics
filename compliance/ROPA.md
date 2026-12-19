@@ -20,7 +20,7 @@ This document distinguishes completed experimental activities from proposed inst
 | Data Protection Officer | To be established according to applicable institutional and legal requirements |
 | International transfers | No transfer of identifiable student records is planned; external hosting and disclosure require review |
 | Implemented security measures | Restricted database roles and analyst view, identifier exclusion, runtime credential handling and Git exclusion rules |
-| Additional security measures | TLS 1.3 and basic backup recovery demonstrated; certificate identity, mandatory TLS, storage encryption completion and file-level protections remain unverified |
+| Additional security measures | TLS 1.3, host used-space encryption, selected storage permission checks and basic backup recovery demonstrated; mandatory TLS enforcement and local trusted certificate verification passed; application-wide certificate validation, complete storage coverage and strict least privilege outstanding |
 | Data disposal | Proposed controlled deletion of expired records, derived datasets and backups; temporary recovery artefact deletion demonstrated |
 
 Controller contact details, processor arrangements, recipient authorisation and applicable Data Protection Officer responsibilities must be established before real-world deployment. The restricted roles were tested within an administrative session; independent user authentication and migration of the existing training scripts to least-privilege access have not been demonstrated.
@@ -129,11 +129,11 @@ Expired records, derived datasets, model artefacts and associated backups must b
 | Membership inference evaluation | All 35 evaluations completed; all five designated epsilon = 1 runs met the research-specific attack ROC-AUC threshold of 0.55 or below |
 | Federated learning | Local simulation; no formal DP or secure aggregation |
 | Database access restrictions (PR1) | Restricted roles and analyst view implemented; authorised read of 23,977 records; 10/10 unauthorised operations rejected (100%) using simulated roles |
-| Local data directory permissions (PR6) | Windows directory ACL reviewed; full control displayed for SYSTEM, Administrators and local user; PostgreSQL storage on the BitLocker-protected C: drive verified; individual file, model and database directory permissions require further verification |
+| Local data directory permissions (PR6) | Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding. |
 | Git ignore rules | Dataset, credential and model exclusions configured; only data/README.md tracked under data/ at inspection; current tracked-file ignore-rule check returned no matches; historical commits not exhaustively audited |
 | Preliminary disclosure review | Completed for original Phase 7 scope; expanded outputs, source code and documentation require final disclosure review |
-| Encryption in transit | PostgreSQL TLS 1.3 with TLS_AES_256_GCM_SHA384 using sslmode=require; certificate identity and mandatory TLS enforcement unverified |
-| Storage encryption | Windows Device Encryption enabled; encryption in progress at last inspection; completion and protection status unverified |
+| Encryption in transit | On 20 December 2026, mandatory TLS enforcement and trusted server certificate verification passed for the local PostgreSQL TCP environment. TLS 1.3 with TLS_AES_256_GCM_SHA384 was verified using sslmode=verify-full and an explicitly trusted local self-signed certificate. Unencrypted IPv4 and IPv6 connections were rejected. Python connectivity and both research databases were verified. Existing experimental scripts retain sslmode=require; application-wide hostname verification and production certificate management remain outside the verified scope. |
+| Storage encryption | BitLocker 2.0, XTS-AES 128, 100% used-space encryption with protection on; PostgreSQL storage on the protected C drive; complete backup and unused-space coverage not established |
 | Backup recovery | Separate database restored; 23,977 records and 23,977 unique students recovered; full content integrity and operational recovery objectives unverified |
 | Privacy control tests | 9/9 passed; seven warnings, including disabled secure randomness and RDP order range |
 | Data-subject access | 5/5 synthetic scenarios passed; independent authentication, correction and other rights unverified |
@@ -247,3 +247,17 @@ Individual probabilities, losses and membership scores are processed locally by 
 Additional DP-SGD runs are outside the original 40-run accounting reconstruction. No cumulative privacy guarantee is established.
 
 Evidence: compliance/logs/phase4_verification.md.
+
+## Supplementary Phase 6 Storage and TLS Evidence
+
+Verification date: 20 December 2026.
+
+Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding.
+
+On 20 December 2026, mandatory TLS enforcement and trusted server certificate verification passed for the local PostgreSQL TCP environment. TLS 1.3 with TLS_AES_256_GCM_SHA384 was verified using sslmode=verify-full and an explicitly trusted local self-signed certificate. Unencrypted IPv4 and IPv6 connections were rejected. Python connectivity and both research databases were verified. Existing experimental scripts retain sslmode=require; application-wide hostname verification and production certificate management remain outside the verified scope.
+
+Updated storage and TLS verification evidence: compliance/logs/storage_tls_verification.md.
+
+The targeted repository filename checks do not constitute an exhaustive historical content or credential disclosure audit.
+
+No full operational legal compliance, cumulative privacy guarantee or production readiness is claimed.

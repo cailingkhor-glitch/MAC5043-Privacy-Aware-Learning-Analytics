@@ -99,7 +99,7 @@ Tests used SET ROLE within an administrative session, not independent authentica
 
 ### 5.4 Storage and Retention Evidence (PR6–PR7)
 
-The data directory ACL listed SYSTEM, Administrators and the local account with full control. Only data/README.md was tracked under data/. Git exclusion rules cover dataset files in designated directories, credential files and common trained model artefacts. On 19 December 2026, BitLocker 2.0 reported 100% used-space encryption using XTS-AES 128 with protection on. PostgreSQL storage on the protected C: drive was verified. Individual file permissions, model storage coverage, backup protection and historical repository disclosure remain incompletely verified. PR6 remains partially verified. TLS 1.3 was demonstrated with TLS_AES_256_GCM_SHA384 using sslmode=require; certificate identity and mandatory TLS enforcement have not been verified.
+The data directory and individual dataset files listed restricted access for SYSTEM, Administrators and the local account. All 14 dataset CSV files and 49 supplementary JSON files were inspected without reported file-processing failures. Supplementary file ownership was verified. PostgreSQL root and selected storage subdirectories were inspected, and the NetworkService service identity was confirmed. The local account retains full control on the inspected database storage subdirectories. BitLocker 2.0, XTS-AES 128, 100% used-space encryption with protection on. PostgreSQL storage is located on the protected C drive. Current and targeted historical repository filename checks found no selected raw dataset, trained model or backup artifacts. On 20 December 2026, mandatory TLS enforcement and trusted server certificate verification passed for the local PostgreSQL TCP environment. TLS 1.3 with TLS_AES_256_GCM_SHA384 was verified using sslmode=verify-full and an explicitly trusted local self-signed certificate. Unencrypted IPv4 and IPv6 connections were rejected. Python connectivity and both research databases were verified. Existing experimental scripts retain sslmode=require; application-wide hostname verification and production certificate management remain outside the verified scope. PR6 remains partially verified. Complete recursive permissions, backup protection, least privilege and broader disclosure coverage remain outstanding. Updated storage and TLS verification evidence: compliance/logs/storage_tls_verification.md.
 
 The ROPA documents processing purposes, proposed retention periods and controlled disposal arrangements. A custom-format backup was successfully restored into a separate database with 23,977 records and 23,977 unique students. The recovery database and temporary backup were then deleted; the original modelling count remained 23,977. This verifies basic recovery and ordinary disposal, not full record-level recovery integrity or secure erasure. PR7 is documented with a limited disposal demonstration; operational retention enforcement and institutional approval remain pending. The isolated reproduction workspace contains duplicate student-level data and its disposal has not been verified.
 
@@ -136,7 +136,7 @@ Evidence: compliance/logs/efficiency_scalability_verification.md and compliance/
 
 | Privacy risk | Initial risk | Mitigation and available evidence | Estimated residual risk |
 |---|---|---|---|
-| Unauthorised access | High | Restricted analyst view, role permissions, successful authorised read and 10/10 negative tests | Medium; TLS demonstrated but independent authentication, mandatory TLS, certificate identity and storage controls remain pending |
+| Unauthorised access | High | Restricted analyst view, role permissions, successful authorised read, 10/10 negative tests, inspected storage permissions and TLS encryption | Medium; independent authentication and strict least privilege remain outstanding; mandatory TLS and local trusted certificate verification passed; application-wide certificate validation remains outstanding |
 | Re-identification | High | De-identified source data, identifier exclusion and minimised view | Medium; demographic linkage risk remains |
 | Membership inference | High | DP-SGD accounting and completed empirical evaluation; Random Forest leakage observed | Medium for evaluated DP mechanisms; high for unrestricted Random Forest release |
 | Federated model-update leakage | High | Local simulation and exclusion of individual client updates from proposed publication | High for deployment without additional safeguards |
@@ -179,7 +179,7 @@ Unresolved high risks must be escalated before deployment. Regulatory consultati
 | PR3 — Privacy budget | Passed within stated assumptions |
 | PR4 — Privacy accounting | 40/40 reconstructions verified; 1,200 epoch values reproduced with zero numerical error; direct historical step logging absent |
 | PR5 — Membership inference | Passed within defined experimental scope; 35 evaluations completed and all five epsilon = 1 runs met the acceptance threshold |
-| PR6 — Restricted storage | Partially verified; host used-space encryption and database storage location verified; file-level and model storage controls require further verification |
+| PR6 — Restricted storage | Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding. |
 | PR7 — Retention and disposal | Documented; temporary recovery artefact deletion verified; operational enforcement, secure erasure and approval pending |
 | Privacy control tests | 9/9 passed |
 | Data-subject access | 5/5 synthetic scenarios passed; operational rights procedures pending |
@@ -249,3 +249,17 @@ On 19 December 2026, 35 supplementary membership inference evaluations were comp
 The 0.1% FPR evaluation has limited statistical resolution and the supplementary thresholds were not independently calibrated. FedAvg remains a local simulation without formal DP or secure aggregation. The supplementary DP-SGD retraining introduces additional privacy expenditure outside the earlier 40-run reconstruction. Per-run budget verification does not establish cumulative privacy or formal privacy of released attack statistics.
 
 Evidence: compliance/logs/phase4_verification.md and results/mia_low_fpr_summary.json. Existing residual-risk assessments and institutional approval requirements remain applicable.
+
+## Supplementary Phase 6 Storage and TLS Evidence
+
+Verification date: 20 December 2026.
+
+Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding.
+
+On 20 December 2026, mandatory TLS enforcement and trusted server certificate verification passed for the local PostgreSQL TCP environment. TLS 1.3 with TLS_AES_256_GCM_SHA384 was verified using sslmode=verify-full and an explicitly trusted local self-signed certificate. Unencrypted IPv4 and IPv6 connections were rejected. Python connectivity and both research databases were verified. Existing experimental scripts retain sslmode=require; application-wide hostname verification and production certificate management remain outside the verified scope.
+
+Updated storage and TLS verification evidence: compliance/logs/storage_tls_verification.md.
+
+The targeted repository filename checks do not constitute an exhaustive historical content or credential disclosure audit.
+
+No full operational legal compliance, cumulative privacy guarantee or production readiness is claimed.

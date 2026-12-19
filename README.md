@@ -314,7 +314,7 @@ Evidence: results/tables_35_runs/10_peak_memory_comparison.csv, results/tables_3
 | PR3 — Privacy budget | Epsilon = 0.992908 at delta = 0.000001; designated criterion passed |
 | PR4 — Privacy accounting | 40/40 reconstructions verified; 1,200 epoch values reproduced with zero numerical error; direct historical step logging absent |
 | PR5 — Membership inference | 35 evaluations completed; all five epsilon = 1 runs met attack AUC <= 0.55 |
-| PR6 — Restricted storage | Partially verified; directory ACL and Git exclusions reviewed; BitLocker used-space encryption completed with protection on; database storage location verified; individual file and model storage permissions require further verification |
+| PR6 — Restricted storage | Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding. |
 | PR7 — Retention and disposal | Documented; temporary recovery database and backup deletion demonstrated; secure erasure and institutional approval pending |
 
 PostgreSQL restricted roles `mac5043_analyst` and `mac5043_unauthorised` were created in the local case study environment. The analyst was granted SELECT access to `public.day60_analyst_view`, which excludes student identifiers and original outcome categories. Permission tests used SET ROLE within an administrative session. These controls were demonstrated locally; this README does not establish that the role setup is automated or that training scripts authenticate with least privilege.
@@ -325,8 +325,8 @@ Additional technical demonstrations completed on 16 December 2026:
 |---|---|
 | Privacy unit tests | 9/9 passed, including clipping, noise calibration, accounting progression and private training integration; also passed in a fresh environment |
 | Data-subject access | 5/5 synthetic-record scenarios passed using simulated roles and row-level security; demonstration rolled back and original count preserved |
-| Encryption in transit | PostgreSQL TLS 1.3, TLS_AES_256_GCM_SHA384, verified with sslmode=require; certificate identity and mandatory TLS enforcement not verified |
-| Storage encryption | Windows Device Encryption enabled; encryption was in progress at last inspection; completion unverified |
+| Encryption in transit | On 20 December 2026, mandatory TLS enforcement and trusted server certificate verification passed for the local PostgreSQL TCP environment. TLS 1.3 with TLS_AES_256_GCM_SHA384 was verified using sslmode=verify-full and an explicitly trusted local self-signed certificate. Unencrypted IPv4 and IPv6 connections were rejected. Python connectivity and both research databases were verified. Existing experimental scripts retain sslmode=require; application-wide hostname verification and production certificate management remain outside the verified scope. |
+| Storage encryption | BitLocker 2.0, XTS-AES 128, 100% used-space encryption with protection on; full unused-space and backup coverage not established |
 | Backup and recovery | Custom-format backup restored into a separate database; 23,977 records and 23,977 unique students recovered |
 | Temporary data disposal | Recovery database removed and backup file deleted; original modelling count remained 23,977; ordinary deletion, not secure erasure |
 
@@ -347,7 +347,7 @@ See [DPIA](compliance/DPIA.md), [ROPA](compliance/ROPA.md), [verification checkl
 - DP accounting is per training mechanism under the fixed-partition and student-level assumptions. Cumulative release accounting and preprocessing assumptions require separate assessment. Secure randomness was disabled for experimentation.
 - Empirical membership inference covers one loss-based attack and five model seeds. Aggregate attack metrics are not themselves formally DP releases.
 - FedAvg is a local simulation without formal DP or secure aggregation; timings exclude real network costs.
-- Restricted-role tests do not establish independent authentication or least-privilege training. TLS encryption and basic backup recovery were demonstrated; certificate identity, mandatory TLS, full storage encryption, file-level permissions and production recovery integrity remain unverified.
+- Restricted-role tests do not establish independent authentication or least-privilege training. TLS encryption and basic backup recovery were demonstrated. Mandatory TLS enforcement and local trusted certificate verification passed. Application-wide certificate validation, complete storage protection and production recovery coverage remain outstanding.
 - Retention procedures are documented and temporary recovery artefacts were deleted. Secure erasure, operational retention enforcement and institutional approval remain pending.
 - Predictor necessity, lawful processing and human oversight require assessment before deployment. Synthetic access tests do not cover all data-subject rights. Exploratory subgroup evaluation revealed larger F1 gaps for S02; broader fairness assessment remains pending.
 - Clean-environment installation and nine unit tests passed; database-to-results reproduction was completed with corrective intervention and manual resumption on 17 December 2026. Uninterrupted one-command execution remains unverified. Exact DP-SGD results may vary because independent sampling and noise seeds were not recorded. The supplementary DP run adds privacy expenditure; no cumulative release guarantee is claimed.
@@ -376,3 +376,19 @@ Summary generation: python src/summarise_mia_low_fpr.py --results-dir followed b
 Evidence: compliance/logs/phase4_verification.md, results/mia_low_fpr_summary.json, results/tables_35_runs/12_membership_inference_low_fpr.md and results/figures_35_runs/09_membership_inference_low_fpr.png.
 
 Low-FPR results are empirical and do not establish formal privacy. The additional DP-SGD retraining is outside the earlier 40-run accounting reconstruction. No cumulative privacy guarantee is claimed.
+
+## Supplementary Phase 6 Storage and TLS Evidence
+
+Verification date: 20 December 2026.
+
+Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding.
+
+On 20 December 2026, mandatory TLS enforcement and trusted server certificate verification passed for the local PostgreSQL TCP environment. TLS 1.3 with TLS_AES_256_GCM_SHA384 was verified using sslmode=verify-full and an explicitly trusted local self-signed certificate. Unencrypted IPv4 and IPv6 connections were rejected. Python connectivity and both research databases were verified. Existing experimental scripts retain sslmode=require; application-wide hostname verification and production certificate management remain outside the verified scope.
+
+Updated storage and TLS verification evidence: compliance/logs/storage_tls_verification.md.
+
+The targeted repository filename checks do not constitute an exhaustive historical content or credential disclosure audit.
+
+No full operational legal compliance, cumulative privacy guarantee or production readiness is claimed.
+
+Phase 6 privacy compliance and security verification evidence, including mandatory local TCP TLS enforcement, trusted certificate verification and remaining limitations, is documented in [Phase 6 verification](compliance/logs/phase6_verification.md).
