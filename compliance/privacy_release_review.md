@@ -224,3 +224,13 @@ The supplementary experiments were completed in isolated private workspaces. Raw
 Candidate-file inspection and staged-file verification were performed on 17 December 2026. The reviewed supplementary source code contained no identified hardcoded credentials, individual student identifiers or model-weight serialization. Passwords are requested at runtime. Client model updates are used internally for aggregation. The proposed supplementary CSV outputs contain aggregate metrics only. Detailed runtime outputs remain excluded from the candidate release. These checks are limited to the reviewed scope and do not constitute institutional or legal approval for public release.
 
 Additional DP-SGD profiling consumes privacy budget outside the historical accounting scope. No cumulative differential privacy guarantee is claimed.
+
+## Supplementary Low-FPR Candidate Release
+
+The supplementary candidate release includes the aggregate low-FPR JSON summary, one CSV table, one Markdown table, one PNG comparison figure, three supplementary implementation and analysis scripts, and the Phase 4 verification document.
+
+The 35 detailed supplementary retraining result files remain in the isolated private workspace and are excluded from the candidate release. Individual membership scores, probabilities, losses, student identifiers and model weights are not intended for publication.
+
+The supplementary outputs are not formally differentially private releases. Additional DP-SGD training is outside the historical 40-run accounting reconstruction. Cumulative privacy and residual disclosure risks remain subject to review.
+
+Candidate-file content inspection and staged-file verification are required before public release. Successful generation and execution alone do not constitute institutional or legal disclosure approval.

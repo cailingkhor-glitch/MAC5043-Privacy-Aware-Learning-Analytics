@@ -354,3 +354,19 @@ See [DPIA](compliance/DPIA.md), [ROPA](compliance/ROPA.md), [verification checkl
 1. Kuzilek, J., Hlosta, M., and Zdrahal, Z. (2017). Open University Learning Analytics dataset. *Scientific Data*, 4, 170171. https://doi.org/10.1038/sdata.2017.171
 2. UCI Machine Learning Repository. Open University Learning Analytics dataset. https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset
 3. National Institute of Standards and Technology (2025). *Guidelines for Evaluating Differential Privacy Guarantees*. NIST SP 800-226. https://doi.org/10.6028/NIST.SP.800-226
+
+## Supplementary Low-FPR Membership Inference Evaluation
+
+On 19 December 2026, 35 supplementary controlled-retraining evaluations were completed across seven configurations and five model seeds. The evaluation recorded attack ROC-AUC, TPR at 1% FPR and TPR at 0.1% FPR. Random Forest recorded the highest mean TPR at 1% FPR (4.303586%), compared with 1.095357% for the matched Neural Network, 0.922991-1.073116% for DP-SGD and 1.023075% for FedAvg.
+
+The supplementary implementation preserves the original shared membership inference module and executes experiments in an isolated private workspace using the reproduction database. The original 35 training and 35 membership inference results remain unchanged.
+
+Execution: python scripts/evaluate_low_fpr.py
+
+Verification: python src/membership_inference_low_fpr.py
+
+Summary generation: python src/summarise_mia_low_fpr.py --results-dir followed by the private supplementary results directory.
+
+Evidence: compliance/logs/phase4_verification.md, results/mia_low_fpr_summary.json, results/tables_35_runs/12_membership_inference_low_fpr.md and results/figures_35_runs/09_membership_inference_low_fpr.png.
+
+Low-FPR results are empirical and do not establish formal privacy. The additional DP-SGD retraining is outside the earlier 40-run accounting reconstruction. No cumulative privacy guarantee is claimed.

@@ -319,3 +319,24 @@ TLS, storage, recovery and clean-environment terminal evidence should be retaine
 3. General Data Protection Regulation (EU) 2016/679. https://eur-lex.europa.eu/eli/reg/2016/679/oj
 4. National Institute of Standards and Technology (2025). Guidelines for Evaluating Differential Privacy Guarantees. NIST SP 800-226. https://doi.org/10.6028/NIST.SP.800-226
 5. MAC5043 Assignment 2, Section 6.0 and Appendix 3.
+
+## Supplementary Low-FPR Verification
+
+| Verification item | Result |
+|---|---|
+| Supplementary MIA implementation | Completed |
+| Synthetic low-FPR verification | Passed |
+| Dry-run configuration verification | 35/35 passed |
+| Representative functional test | Passed |
+| Supplementary empirical evaluations | 35/35 passed |
+| Configuration group verification | 7/7 passed |
+| Five-seed consistency | Passed |
+| Individual DP-SGD budget checks | 20/20 passed |
+| Original repository file preservation | Passed |
+| Aggregate summary generation | Passed |
+| Comparative table generation | Passed |
+| Comparative figure generation | Passed |
+
+Evidence: compliance/logs/phase4_verification.md and results/mia_low_fpr_summary.json.
+
+Limitations: empirical low-FPR operating points, no independent threshold calibration, limited resolution at 0.1% FPR, stochastic DP-SGD retraining, no cumulative privacy guarantee and no formal DP guarantee for released attack statistics. The original PR5 acceptance criterion remains unchanged.

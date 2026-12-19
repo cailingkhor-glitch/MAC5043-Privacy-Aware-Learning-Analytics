@@ -241,3 +241,11 @@ Additional evidence (repository-relative paths):
 TLS, storage, recovery and clean-environment evidence should be retained locally or in the report after redaction; saved screenshot locations have not been independently confirmed.
 
 Supporting local evidence screenshots: Phase9_02a_Data_Minimisation_Verification.png; Phase9_02b_SQL_Data_Minimisation_and_Integrity.png; Phase9_03f_Authorised_Analyst_Access.png; Phase9_03g_Unauthorised_Access_Verification.png; Phase9_04a_Restricted_Data_Storage.png (proposed evidence filenames; actual saved locations to be confirmed by researcher).
+
+## Supplementary Low-FPR Privacy Risk Assessment
+
+On 19 December 2026, 35 supplementary membership inference evaluations were completed across seven configurations and five model seeds. Random Forest showed higher mean attack effectiveness at the 1% FPR limit than the other evaluated configurations. DP-SGD and FedAvg remained close to the nominal random ROC diagonal at that limit. These findings support the existing empirical privacy-risk assessment but do not establish immunity against alternative attacks.
+
+The 0.1% FPR evaluation has limited statistical resolution and the supplementary thresholds were not independently calibrated. FedAvg remains a local simulation without formal DP or secure aggregation. The supplementary DP-SGD retraining introduces additional privacy expenditure outside the earlier 40-run reconstruction. Per-run budget verification does not establish cumulative privacy or formal privacy of released attack statistics.
+
+Evidence: compliance/logs/phase4_verification.md and results/mia_low_fpr_summary.json. Existing residual-risk assessments and institutional approval requirements remain applicable.

@@ -1,0 +1,559 @@
+{
+  "evaluation_type": "Supplementary controlled retraining",
+  "completed_runs": 35,
+  "configurations": 7,
+  "seeds_per_configuration": 5,
+  "member_records_per_run": 3597,
+  "non_member_records_per_run": 3597,
+  "attack_method": "Loss-based MIA",
+  "low_fpr_limits": [
+    0.01,
+    0.001
+  ],
+  "summary_statistics": "Mean and sample standard deviation",
+  "original_experiments_replaced": false,
+  "mia_statistics_formal_dp": false,
+  "groups": {
+    "Random Forest": {
+      "runs": 5,
+      "run_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E22",
+        "E23"
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "attack_roc_auc": {
+        "mean": 0.872367205272302,
+        "std": 0.0010192958707239503,
+        "min": 0.8711639120389532,
+        "max": 0.8739286260003065
+      },
+      "tpr_at_fpr_1pct": {
+        "mean": 0.043035863219349456,
+        "std": 0.005067098844870404,
+        "min": 0.03919933277731443,
+        "max": 0.050319710870169586
+      },
+      "tpr_at_fpr_0_1pct": {
+        "mean": 0.0017236586043925493,
+        "std": 0.003854217809424158,
+        "min": 0.0,
+        "max": 0.008618293021962747
+      }
+    },
+    "Matched Neural Network": {
+      "runs": 5,
+      "run_ids": [
+        "E04",
+        "E05",
+        "E06",
+        "E24",
+        "E25"
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "attack_roc_auc": {
+        "mean": 0.5203487074801855,
+        "std": 0.002632990505316078,
+        "min": 0.5161353300857934,
+        "max": 0.5231837237484145
+      },
+      "tpr_at_fpr_1pct": {
+        "mean": 0.01095357242146233,
+        "std": 0.0010695237176353266,
+        "min": 0.009730330831248262,
+        "max": 0.012232415902140673
+      },
+      "tpr_at_fpr_0_1pct": {
+        "mean": 0.0014456491520711703,
+        "std": 0.0008432444196888019,
+        "min": 0.00027800945232137893,
+        "max": 0.0022240756185710315
+      }
+    },
+    "DP-SGD (epsilon=1)": {
+      "runs": 5,
+      "run_ids": [
+        "E07",
+        "E08",
+        "E09",
+        "E26",
+        "E27"
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "attack_roc_auc": {
+        "mean": 0.5050589759529166,
+        "std": 0.0004338661253283285,
+        "min": 0.5046160621448896,
+        "max": 0.5055291187656844
+      },
+      "tpr_at_fpr_1pct": {
+        "mean": 0.009841534612176813,
+        "std": 0.0008247093118816418,
+        "min": 0.008896302474284126,
+        "max": 0.011120378092855158
+      },
+      "tpr_at_fpr_0_1pct": {
+        "mean": 0.0005560189046427579,
+        "std": 0.0001965823689704052,
+        "min": 0.00027800945232137893,
+        "max": 0.0008340283569641367
+      }
+    },
+    "DP-SGD (epsilon=3)": {
+      "runs": 5,
+      "run_ids": [
+        "E10",
+        "E11",
+        "E12",
+        "E28",
+        "E29"
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "attack_roc_auc": {
+        "mean": 0.5053314746813151,
+        "std": 0.00031708694176543333,
+        "min": 0.5048323561266304,
+        "max": 0.5056844315247725
+      },
+      "tpr_at_fpr_1pct": {
+        "mean": 0.010731164859605227,
+        "std": 0.00037298882026685437,
+        "min": 0.01028634973589102,
+        "max": 0.011120378092855158
+      },
+      "tpr_at_fpr_0_1pct": {
+        "mean": 0.000778426466499861,
+        "std": 0.0002325993957559287,
+        "min": 0.0005560189046427579,
+        "max": 0.0011120378092855157
+      }
+    },
+    "DP-SGD (epsilon=5)": {
+      "runs": 5,
+      "run_ids": [
+        "E13",
+        "E14",
+        "E15",
+        "E30",
+        "E31"
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "attack_roc_auc": {
+        "mean": 0.5054354210011447,
+        "std": 0.0005620494730712963,
+        "min": 0.5046869363922566,
+        "max": 0.5061203429262439
+      },
+      "tpr_at_fpr_1pct": {
+        "mean": 0.009730330831248262,
+        "std": 0.000340490650928993,
+        "min": 0.009174311926605505,
+        "max": 0.010008340283569641
+      },
+      "tpr_at_fpr_0_1pct": {
+        "mean": 0.0006672226855713094,
+        "std": 0.0001522720482360762,
+        "min": 0.0005560189046427579,
+        "max": 0.0008340283569641367
+      }
+    },
+    "DP-SGD (epsilon=10)": {
+      "runs": 5,
+      "run_ids": [
+        "E16",
+        "E17",
+        "E18",
+        "E32",
+        "E33"
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "attack_roc_auc": {
+        "mean": 0.5058993497577638,
+        "std": 0.00030278507632363613,
+        "min": 0.5055163273938859,
+        "max": 0.5063656203788272
+      },
+      "tpr_at_fpr_1pct": {
+        "mean": 0.009229913817069781,
+        "std": 0.0010838803830757813,
+        "min": 0.007506255212677231,
+        "max": 0.01028634973589102
+      },
+      "tpr_at_fpr_0_1pct": {
+        "mean": 0.0006672226855713094,
+        "std": 0.0001522720482360762,
+        "min": 0.0005560189046427579,
+        "max": 0.0008340283569641367
+      }
+    },
+    "FedAvg": {
+      "runs": 5,
+      "run_ids": [
+        "E19",
+        "E20",
+        "E21",
+        "E34",
+        "E35"
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "attack_roc_auc": {
+        "mean": 0.5069306357528194,
+        "std": 0.0007219790250116373,
+        "min": 0.5059266560517603,
+        "max": 0.5076823587815164
+      },
+      "tpr_at_fpr_1pct": {
+        "mean": 0.010230747845426744,
+        "std": 0.0006637384701870069,
+        "min": 0.009730330831248262,
+        "max": 0.011398387545176535
+      },
+      "tpr_at_fpr_0_1pct": {
+        "mean": 0.0009452321378926883,
+        "std": 0.00046519879151185736,
+        "min": 0.0005560189046427579,
+        "max": 0.0016680567139282735
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "E01",
+      "seed": 42,
+      "attack_roc_auc": 0.8739286260003065,
+      "tpr_at_fpr_1pct": 0.04642757853767028,
+      "tpr_at_fpr_0_1pct": 0.008618293021962747
+    },
+    {
+      "run_id": "E02",
+      "seed": 43,
+      "attack_roc_auc": 0.8726083322918607,
+      "tpr_at_fpr_1pct": 0.039755351681957186,
+      "tpr_at_fpr_0_1pct": 0.0
+    },
+    {
+      "run_id": "E03",
+      "seed": 44,
+      "attack_roc_auc": 0.8719406690575324,
+      "tpr_at_fpr_1pct": 0.050319710870169586,
+      "tpr_at_fpr_0_1pct": 0.0
+    },
+    {
+      "run_id": "E04",
+      "seed": 42,
+      "attack_roc_auc": 0.5161353300857934,
+      "tpr_at_fpr_1pct": 0.011120378092855158,
+      "tpr_at_fpr_0_1pct": 0.0019460661662496525
+    },
+    {
+      "run_id": "E05",
+      "seed": 43,
+      "attack_roc_auc": 0.5231837237484145,
+      "tpr_at_fpr_1pct": 0.009730330831248262,
+      "tpr_at_fpr_0_1pct": 0.0022240756185710315
+    },
+    {
+      "run_id": "E06",
+      "seed": 44,
+      "attack_roc_auc": 0.5201450580206577,
+      "tpr_at_fpr_1pct": 0.010008340283569641,
+      "tpr_at_fpr_0_1pct": 0.00027800945232137893
+    },
+    {
+      "run_id": "E07",
+      "seed": 42,
+      "attack_roc_auc": 0.5050068366211024,
+      "tpr_at_fpr_1pct": 0.010008340283569641,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579,
+      "target_epsilon": 1.0,
+      "achieved_epsilon": 0.9929081691799877
+    },
+    {
+      "run_id": "E08",
+      "seed": 43,
+      "attack_roc_auc": 0.5046160621448896,
+      "tpr_at_fpr_1pct": 0.008896302474284126,
+      "tpr_at_fpr_0_1pct": 0.00027800945232137893,
+      "target_epsilon": 1.0,
+      "achieved_epsilon": 0.9929081691799877
+    },
+    {
+      "run_id": "E09",
+      "seed": 44,
+      "attack_roc_auc": 0.5054793058404631,
+      "tpr_at_fpr_1pct": 0.009730330831248262,
+      "tpr_at_fpr_0_1pct": 0.0008340283569641367,
+      "target_epsilon": 1.0,
+      "achieved_epsilon": 0.9929081691799877
+    },
+    {
+      "run_id": "E10",
+      "seed": 42,
+      "attack_roc_auc": 0.5048323561266304,
+      "tpr_at_fpr_1pct": 0.011120378092855158,
+      "tpr_at_fpr_0_1pct": 0.0008340283569641367,
+      "target_epsilon": 3.0,
+      "achieved_epsilon": 2.994533547725997
+    },
+    {
+      "run_id": "E11",
+      "seed": 43,
+      "attack_roc_auc": 0.5054839431957978,
+      "tpr_at_fpr_1pct": 0.01028634973589102,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579,
+      "target_epsilon": 3.0,
+      "achieved_epsilon": 2.994533547725997
+    },
+    {
+      "run_id": "E12",
+      "seed": 44,
+      "attack_roc_auc": 0.505379370832998,
+      "tpr_at_fpr_1pct": 0.011120378092855158,
+      "tpr_at_fpr_0_1pct": 0.0008340283569641367,
+      "target_epsilon": 3.0,
+      "achieved_epsilon": 2.994533547725997
+    },
+    {
+      "run_id": "E13",
+      "seed": 42,
+      "attack_roc_auc": 0.5058501783333639,
+      "tpr_at_fpr_1pct": 0.009174311926605505,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579,
+      "target_epsilon": 5.0,
+      "achieved_epsilon": 4.996317631422312
+    },
+    {
+      "run_id": "E14",
+      "seed": 43,
+      "attack_roc_auc": 0.5046869363922566,
+      "tpr_at_fpr_1pct": 0.010008340283569641,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579,
+      "target_epsilon": 5.0,
+      "achieved_epsilon": 4.996317631422312
+    },
+    {
+      "run_id": "E15",
+      "seed": 44,
+      "attack_roc_auc": 0.5052431098754105,
+      "tpr_at_fpr_1pct": 0.009730330831248262,
+      "tpr_at_fpr_0_1pct": 0.0008340283569641367,
+      "target_epsilon": 5.0,
+      "achieved_epsilon": 4.996317631422312
+    },
+    {
+      "run_id": "E16",
+      "seed": 42,
+      "attack_roc_auc": 0.5058854995231639,
+      "tpr_at_fpr_1pct": 0.007506255212677231,
+      "tpr_at_fpr_0_1pct": 0.0008340283569641367,
+      "target_epsilon": 10.0,
+      "achieved_epsilon": 9.998778866367536
+    },
+    {
+      "run_id": "E17",
+      "seed": 43,
+      "attack_roc_auc": 0.5055163273938859,
+      "tpr_at_fpr_1pct": 0.01028634973589102,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579,
+      "target_epsilon": 10.0,
+      "achieved_epsilon": 9.998778866367536
+    },
+    {
+      "run_id": "E18",
+      "seed": 44,
+      "attack_roc_auc": 0.5063656203788272,
+      "tpr_at_fpr_1pct": 0.010008340283569641,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579,
+      "target_epsilon": 10.0,
+      "achieved_epsilon": 9.998778866367536
+    },
+    {
+      "run_id": "E19",
+      "seed": 42,
+      "attack_roc_auc": 0.5059266560517603,
+      "tpr_at_fpr_1pct": 0.010008340283569641,
+      "tpr_at_fpr_0_1pct": 0.0011120378092855157
+    },
+    {
+      "run_id": "E20",
+      "seed": 43,
+      "attack_roc_auc": 0.5070931441416019,
+      "tpr_at_fpr_1pct": 0.010008340283569641,
+      "tpr_at_fpr_0_1pct": 0.0008340283569641367
+    },
+    {
+      "run_id": "E21",
+      "seed": 44,
+      "attack_roc_auc": 0.5076823587815164,
+      "tpr_at_fpr_1pct": 0.010008340283569641,
+      "tpr_at_fpr_0_1pct": 0.0016680567139282735
+    },
+    {
+      "run_id": "E22",
+      "seed": 45,
+      "attack_roc_auc": 0.8721944869728573,
+      "tpr_at_fpr_1pct": 0.03919933277731443,
+      "tpr_at_fpr_0_1pct": 0.0
+    },
+    {
+      "run_id": "E23",
+      "seed": 46,
+      "attack_roc_auc": 0.8711639120389532,
+      "tpr_at_fpr_1pct": 0.03947734222963581,
+      "tpr_at_fpr_0_1pct": 0.0
+    },
+    {
+      "run_id": "E24",
+      "seed": 45,
+      "attack_roc_auc": 0.5217088515288084,
+      "tpr_at_fpr_1pct": 0.012232415902140673,
+      "tpr_at_fpr_0_1pct": 0.0019460661662496525
+    },
+    {
+      "run_id": "E25",
+      "seed": 46,
+      "attack_roc_auc": 0.5205705740172536,
+      "tpr_at_fpr_1pct": 0.011676396997497914,
+      "tpr_at_fpr_0_1pct": 0.0008340283569641367
+    },
+    {
+      "run_id": "E26",
+      "seed": 45,
+      "attack_roc_auc": 0.5055291187656844,
+      "tpr_at_fpr_1pct": 0.009452321378926884,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579,
+      "target_epsilon": 1.0,
+      "achieved_epsilon": 0.9929081691799877
+    },
+    {
+      "run_id": "E27",
+      "seed": 46,
+      "attack_roc_auc": 0.5046635563924436,
+      "tpr_at_fpr_1pct": 0.011120378092855158,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579,
+      "target_epsilon": 1.0,
+      "achieved_epsilon": 0.9929081691799877
+    },
+    {
+      "run_id": "E28",
+      "seed": 45,
+      "attack_roc_auc": 0.5052772717263769,
+      "tpr_at_fpr_1pct": 0.0105643591882124,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579,
+      "target_epsilon": 3.0,
+      "achieved_epsilon": 2.994533547725997
+    },
+    {
+      "run_id": "E29",
+      "seed": 46,
+      "attack_roc_auc": 0.5056844315247725,
+      "tpr_at_fpr_1pct": 0.0105643591882124,
+      "tpr_at_fpr_0_1pct": 0.0011120378092855157,
+      "target_epsilon": 3.0,
+      "achieved_epsilon": 2.994533547725997
+    },
+    {
+      "run_id": "E30",
+      "seed": 45,
+      "attack_roc_auc": 0.5052765374784488,
+      "tpr_at_fpr_1pct": 0.009730330831248262,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579,
+      "target_epsilon": 5.0,
+      "achieved_epsilon": 4.996317631422312
+    },
+    {
+      "run_id": "E31",
+      "seed": 46,
+      "attack_roc_auc": 0.5061203429262439,
+      "tpr_at_fpr_1pct": 0.010008340283569641,
+      "tpr_at_fpr_0_1pct": 0.0008340283569641367,
+      "target_epsilon": 5.0,
+      "achieved_epsilon": 4.996317631422312
+    },
+    {
+      "run_id": "E32",
+      "seed": 45,
+      "attack_roc_auc": 0.5058639744654848,
+      "tpr_at_fpr_1pct": 0.009174311926605505,
+      "tpr_at_fpr_0_1pct": 0.0008340283569641367,
+      "target_epsilon": 10.0,
+      "achieved_epsilon": 9.998778866367536
+    },
+    {
+      "run_id": "E33",
+      "seed": 46,
+      "attack_roc_auc": 0.5058653270274576,
+      "tpr_at_fpr_1pct": 0.009174311926605505,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579,
+      "target_epsilon": 10.0,
+      "achieved_epsilon": 9.998778866367536
+    },
+    {
+      "run_id": "E34",
+      "seed": 45,
+      "attack_roc_auc": 0.5074661807336589,
+      "tpr_at_fpr_1pct": 0.009730330831248262,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579
+    },
+    {
+      "run_id": "E35",
+      "seed": 46,
+      "attack_roc_auc": 0.5064848390555593,
+      "tpr_at_fpr_1pct": 0.011398387545176535,
+      "tpr_at_fpr_0_1pct": 0.0005560189046427579
+    }
+  ],
+  "limitations": [
+    "Supplementary controlled retraining.",
+    "DP-SGD results may vary because of privacy noise.",
+    "Low-FPR values are empirical operating points.",
+    "No independently calibrated attack threshold.",
+    "The 0.1% FPR limit permits only three false positives.",
+    "Near-chance attacks do not establish formal privacy.",
+    "Per-run DP accounting is not cumulative privacy accounting."
+  ]
+}

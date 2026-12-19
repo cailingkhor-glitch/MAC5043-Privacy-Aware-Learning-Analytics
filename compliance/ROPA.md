@@ -229,3 +229,21 @@ Additional evidence (repository-relative paths):
 - `scripts/reproduce_case_study.ps1`
 
 TLS, storage, recovery and clean-environment evidence should be retained locally or in the report after redaction; saved screenshot locations remain unverified.
+
+## Supplementary Low-FPR Processing Activity
+
+Date: 19 December 2026.
+
+Purpose: supplementary empirical assessment of membership inference risks at restrictive false-positive rates.
+
+Processing: 35 controlled-retraining evaluations across seven configurations and five model seeds, using 3597 sampled members and 3597 non-members per evaluation.
+
+Environment: isolated private workspace and the PostgreSQL reproduction database.
+
+Outputs: aggregate attack ROC-AUC, TPR at 1% FPR and TPR at 0.1% FPR, grouped statistical summaries, tables and comparison figure.
+
+Individual probabilities, losses and membership scores are processed locally by the attack module and are not exported by that module. Detailed supplementary experimental results remain in private storage. Existing retention, access-control and conditional disclosure requirements apply.
+
+Additional DP-SGD runs are outside the original 40-run accounting reconstruction. No cumulative privacy guarantee is established.
+
+Evidence: compliance/logs/phase4_verification.md.

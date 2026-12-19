@@ -158,3 +158,16 @@ Evidence:
 - ../src/train_fedavg_scalability.py
 
 Measurements are exploratory. Communication overhead is estimated rather than measured. Full reusable profiling script execution remains unverified. Additional DP-SGD profiling consumes privacy budget; no cumulative privacy guarantee is claimed.
+
+## Supplementary Low-FPR Verification Evidence
+
+- Supplementary membership inference evaluations: 35/35 completed.
+- Configuration groups: 7/7 verified.
+- Seed consistency: passed.
+- Synthetic low-FPR tests: passed.
+- Supplementary execution and result verification: passed.
+- Original source and experimental results: preserved.
+- Attack metrics: ROC-AUC, TPR at 1% FPR and TPR at 0.1% FPR.
+- Evidence: logs/phase4_verification.md and ../results/mia_low_fpr_summary.json.
+
+The supplementary evaluation strengthens empirical PR5 evidence without changing the original acceptance criterion. The additional results do not establish formal privacy or cumulative privacy accounting.
