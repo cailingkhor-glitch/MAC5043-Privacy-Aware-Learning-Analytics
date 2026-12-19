@@ -1,0 +1,53 @@
+     rolname     | rolcanlogin | rolsuper | rolcreaterole | rolcreatedb
+-----------------+-------------+----------+---------------+-------------
+ mac5043_analyst | f           | f        | f             | f
+(1 row)
+
+     table_name      | can_read | can_insert | can_update | can_delete
+---------------------+----------+------------+------------+------------
+ assessments         | f        | f          | f          | f
+ courses             | f        | f          | f          | f
+ day60_analyst_view  | t        | f          | f          | f
+ day60_cohort        | f        | f          | f          | f
+ day60_model_dataset | f        | f          | f          | f
+ day60_vle_features  | f        | f          | f          | f
+ studentAssessment   | f        | f          | f          | f
+ studentInfo         | f        | f          | f          | f
+ studentRegistration | f        | f          | f          | f
+ studentVle          | f        | f          | f          | f
+ vle                 | f        | f          | f          | f
+(11 rows)
+
+     column_name
+----------------------
+ code_module
+ code_presentation
+ gender
+ region
+ highest_education
+ imd_band
+ age_band
+ disability
+ num_of_prev_attempts
+ studied_credits
+ date_registration
+ total_clicks
+ active_days
+ resources_accessed
+ clicks_day0_30
+ clicks_day31_60
+ at_risk
+(17 rows)
+
+SET
+ effective_role
+-----------------
+ mac5043_analyst
+(1 row)
+
+ authorised_records
+--------------------
+              23977
+(1 row)
+
+RESET

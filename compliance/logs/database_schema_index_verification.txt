@@ -1,0 +1,74 @@
+     current_database     | current_setting
+--------------------------+-----------------
+ mac5043_oulad_case_study | 17.12
+(1 row)
+
+     table_name      | table_type
+---------------------+------------
+ assessments         | BASE TABLE
+ courses             | BASE TABLE
+ day60_analyst_view  | VIEW
+ day60_cohort        | VIEW
+ day60_model_dataset | VIEW
+ day60_vle_features  | VIEW
+ studentAssessment   | BASE TABLE
+ studentInfo         | BASE TABLE
+ studentRegistration | BASE TABLE
+ studentVle          | BASE TABLE
+ vle                 | BASE TABLE
+(11 rows)
+
+     table_name      |                         constraint_name                         | constraint_type
+---------------------+-----------------------------------------------------------------+-----------------
+ assessments         | 2200_16599_1_not_null                                           | CHECK
+ assessments         | 2200_16599_3_not_null                                           | CHECK
+ assessments         | 2200_16599_2_not_null                                           | CHECK
+ assessments         | assessments_code_module_code_presentation_fkey                  | FOREIGN KEY
+ assessments         | assessments_pkey                                                | PRIMARY KEY
+ courses             | 2200_16574_1_not_null                                           | CHECK
+ courses             | 2200_16574_2_not_null                                           | CHECK
+ courses             | courses_pkey                                                    | PRIMARY KEY
+ studentAssessment   | 2200_16621_2_not_null                                           | CHECK
+ studentAssessment   | 2200_16621_1_not_null                                           | CHECK
+ studentAssessment   | studentAssessment_id_assessment_fkey                            | FOREIGN KEY
+ studentInfo         | 2200_16579_2_not_null                                           | CHECK
+ studentInfo         | 2200_16579_1_not_null                                           | CHECK
+ studentInfo         | 2200_16579_3_not_null                                           | CHECK
+ studentInfo         | studentInfo_code_module_code_presentation_fkey                  | FOREIGN KEY
+ studentInfo         | studentInfo_pkey                                                | PRIMARY KEY
+ studentRegistration | 2200_16589_3_not_null                                           | CHECK
+ studentRegistration | 2200_16589_1_not_null                                           | CHECK
+ studentRegistration | 2200_16589_2_not_null                                           | CHECK
+ studentRegistration | studentRegistration_code_module_code_presentation_id_stude_fkey | FOREIGN KEY
+ studentRegistration | studentRegistration_pkey                                        | PRIMARY KEY
+ studentVle          | 2200_16630_3_not_null                                           | CHECK
+ studentVle          | 2200_16630_2_not_null                                           | CHECK
+ studentVle          | 2200_16630_5_not_null                                           | CHECK
+ studentVle          | 2200_16630_1_not_null                                           | CHECK
+ studentVle          | 2200_16630_4_not_null                                           | CHECK
+ studentVle          | studentVle_id_site_code_module_code_presentation_fkey           | FOREIGN KEY
+ studentVle          | studentVle_code_module_code_presentation_id_student_fkey        | FOREIGN KEY
+ studentVle          | studentVle_pkey                                                 | PRIMARY KEY
+ vle                 | 2200_16609_3_not_null                                           | CHECK
+ vle                 | 2200_16609_1_not_null                                           | CHECK
+ vle                 | 2200_16609_2_not_null                                           | CHECK
+ vle                 | vle_code_module_code_presentation_fkey                          | FOREIGN KEY
+ vle                 | vle_pkey                                                        | PRIMARY KEY
+ vle                 | vle_id_site_code_module_code_presentation_key                   | UNIQUE
+(35 rows)
+
+      tablename      |                   indexname                   |                                                                indexdef
+---------------------+-----------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------
+ assessments         | assessments_pkey                              | CREATE UNIQUE INDEX assessments_pkey ON public.assessments USING btree (id_assessment)
+ courses             | courses_pkey                                  | CREATE UNIQUE INDEX courses_pkey ON public.courses USING btree (code_module, code_presentation)
+ studentInfo         | studentInfo_pkey                              | CREATE UNIQUE INDEX "studentInfo_pkey" ON public."studentInfo" USING btree (code_module, code_presentation, id_student)
+ studentRegistration | studentRegistration_pkey                      | CREATE UNIQUE INDEX "studentRegistration_pkey" ON public."studentRegistration" USING btree (code_module, code_presentation, id_student)
+ studentVle          | studentVle_pkey                               | CREATE UNIQUE INDEX "studentVle_pkey" ON public."studentVle" USING btree (record_id)
+ vle                 | vle_id_site_code_module_code_presentation_key | CREATE UNIQUE INDEX vle_id_site_code_module_code_presentation_key ON public.vle USING btree (id_site, code_module, code_presentation)
+ vle                 | vle_pkey                                      | CREATE UNIQUE INDEX vle_pkey ON public.vle USING btree (id_site)
+(7 rows)
+
+ total_public_indexes
+----------------------
+                    7
+(1 row)

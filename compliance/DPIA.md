@@ -99,7 +99,7 @@ Tests used SET ROLE within an administrative session, not independent authentica
 
 ### 5.4 Storage and Retention Evidence (PR6–PR7)
 
-The data directory ACL listed SYSTEM, Administrators and the local account with full control. Only data/README.md was tracked under data/. Git exclusion rules cover dataset files in designated directories, credential files and common trained model artefacts. Windows Device Encryption was enabled and encryption was in progress at the last inspection; completion and protection status remain unverified. Individual file permissions, database and model storage coverage and historical repository disclosure remain incompletely verified. PR6 remains partially verified. TLS 1.3 was demonstrated with TLS_AES_256_GCM_SHA384 using sslmode=require; certificate identity and mandatory TLS enforcement have not been verified.
+The data directory ACL listed SYSTEM, Administrators and the local account with full control. Only data/README.md was tracked under data/. Git exclusion rules cover dataset files in designated directories, credential files and common trained model artefacts. On 19 December 2026, BitLocker 2.0 reported 100% used-space encryption using XTS-AES 128 with protection on. PostgreSQL storage on the protected C: drive was verified. Individual file permissions, model storage coverage, backup protection and historical repository disclosure remain incompletely verified. PR6 remains partially verified. TLS 1.3 was demonstrated with TLS_AES_256_GCM_SHA384 using sslmode=require; certificate identity and mandatory TLS enforcement have not been verified.
 
 The ROPA documents processing purposes, proposed retention periods and controlled disposal arrangements. A custom-format backup was successfully restored into a separate database with 23,977 records and 23,977 unique students. The recovery database and temporary backup were then deleted; the original modelling count remained 23,977. This verifies basic recovery and ordinary disposal, not full record-level recovery integrity or secure erasure. PR7 is documented with a limited disposal demonstration; operational retention enforcement and institutional approval remain pending. The isolated reproduction workspace contains duplicate student-level data and its disposal has not been verified.
 
@@ -179,7 +179,7 @@ Unresolved high risks must be escalated before deployment. Regulatory consultati
 | PR3 — Privacy budget | Passed within stated assumptions |
 | PR4 — Privacy accounting | 40/40 reconstructions verified; 1,200 epoch values reproduced with zero numerical error; direct historical step logging absent |
 | PR5 — Membership inference | Passed within defined experimental scope; 35 evaluations completed and all five epsilon = 1 runs met the acceptance threshold |
-| PR6 — Restricted storage | Partially verified; storage encryption completion and file-level controls unverified |
+| PR6 — Restricted storage | Partially verified; host used-space encryption and database storage location verified; file-level and model storage controls require further verification |
 | PR7 — Retention and disposal | Documented; temporary recovery artefact deletion verified; operational enforcement, secure erasure and approval pending |
 | Privacy control tests | 9/9 passed |
 | Data-subject access | 5/5 synthetic scenarios passed; operational rights procedures pending |

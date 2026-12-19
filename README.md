@@ -304,7 +304,7 @@ Evidence: results/tables_35_runs/10_peak_memory_comparison.csv, results/tables_3
 | PR3 — Privacy budget | Epsilon = 0.992908 at delta = 0.000001; designated criterion passed |
 | PR4 — Privacy accounting | 40/40 reconstructions verified; 1,200 epoch values reproduced with zero numerical error; direct historical step logging absent |
 | PR5 — Membership inference | 35 evaluations completed; all five epsilon = 1 runs met attack AUC <= 0.55 |
-| PR6 — Restricted storage | Partially verified; directory ACL and Git exclusions reviewed; device encryption enabled but completion unverified |
+| PR6 — Restricted storage | Partially verified; directory ACL and Git exclusions reviewed; BitLocker used-space encryption completed with protection on; database storage location verified; individual file and model storage permissions require further verification |
 | PR7 — Retention and disposal | Documented; temporary recovery database and backup deletion demonstrated; secure erasure and institutional approval pending |
 
 PostgreSQL restricted roles `mac5043_analyst` and `mac5043_unauthorised` were created in the local case study environment. The analyst was granted SELECT access to `public.day60_analyst_view`, which excludes student identifiers and original outcome categories. Permission tests used SET ROLE within an administrative session. These controls were demonstrated locally; this README does not establish that the role setup is automated or that training scripts authenticate with least privilege.

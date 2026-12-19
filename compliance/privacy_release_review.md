@@ -24,7 +24,7 @@ The preliminary Phase 7 review covered 21 membership inference evaluation files,
 | Database access control (PR1) | Authorised read of 23,977 records; 10/10 predefined unauthorised operations rejected under simulated roles |
 | Data minimisation (PR2) | 23,977 unique students; technical checks passed; predictor necessity and approval pending |
 | Privacy accounting (PR4) | 40/40 files (20 original and 20 controlled retraining) and 1,200 epoch values reconstructed; maximum absolute error 0.0 at tolerance 1e-8; 1,980 reconstructed steps per run |
-| Local storage (PR6) | Data directory ACL reviewed; Windows Device Encryption enabled but completion unverified; file-level, model and database storage checks incomplete |
+| Local storage (PR6) | Data directory ACL reviewed; BitLocker used-space encryption verified at 100% with protection on; PostgreSQL storage location verified; individual file, model storage and database directory permission checks remain incomplete |
 | Git exclusions | Dataset, credential and model exclusion rules configured; only data/README.md tracked under data/ at inspection |
 | Retention and disposal (PR7) | Documented; temporary recovery database and backup deletion verified; operational enforcement, secure erasure and approval pending |
 | Expanded results keyword scan | 12 matches, all in oulad_profile.json; confirmed as schema names, data types and missing-value counts; no actual student identifiers in the inspected profile |

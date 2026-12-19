@@ -1,0 +1,8 @@
+Predictor allowlist verification: PASSED
+Student identifier exclusion: PASSED
+Final outcome exclusion: PASSED
+Target label exclusion: PASSED
+Fixed numeric bounds verification: PASSED
+Batch-independent preprocessing: PASSED
+Encoded feature dimension: 136
+FINAL SYNTHETIC VERIFICATION: PASSED

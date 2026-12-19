@@ -65,7 +65,7 @@ The final case study extends the original plan through completed experimental im
 | PR3 | Privacy budget | Passed; designated achieved epsilon = 0.992908 at delta = 0.000001 |
 | PR4 | Privacy accounting | 40/40 retrospective reconstructions passed; direct historical step logging absent |
 | PR5 | Membership inference | All 35 evaluations completed; all five epsilon = 1 experiments satisfied the research-specific attack ROC-AUC threshold of 0.55 or below |
-| PR6 | Restricted storage | Partially verified; directory ACL and Git exclusions reviewed; device encryption completion and file-level permissions unverified |
+| PR6 | Restricted storage | Partially verified; directory ACL and Git exclusions reviewed; BitLocker used-space encryption completed with protection on; PostgreSQL storage location verified; file-level permissions require further verification |
 | PR7 | Retention and disposal | Documented; temporary recovery artefact disposal demonstrated; operational enforcement, secure erasure and approval pending |
 
 ## Supporting Experimental Evidence

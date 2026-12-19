@@ -129,7 +129,7 @@ Expired records, derived datasets, model artefacts and associated backups must b
 | Membership inference evaluation | All 35 evaluations completed; all five designated epsilon = 1 runs met the research-specific attack ROC-AUC threshold of 0.55 or below |
 | Federated learning | Local simulation; no formal DP or secure aggregation |
 | Database access restrictions (PR1) | Restricted roles and analyst view implemented; authorised read of 23,977 records; 10/10 unauthorised operations rejected (100%) using simulated roles |
-| Local data directory permissions (PR6) | Windows directory ACL reviewed; full control displayed for SYSTEM, Administrators and local user; individual files, model and database storage not fully verified |
+| Local data directory permissions (PR6) | Windows directory ACL reviewed; full control displayed for SYSTEM, Administrators and local user; PostgreSQL storage on the BitLocker-protected C: drive verified; individual file, model and database directory permissions require further verification |
 | Git ignore rules | Dataset, credential and model exclusions configured; only data/README.md tracked under data/ at inspection; current tracked-file ignore-rule check returned no matches; historical commits not exhaustively audited |
 | Preliminary disclosure review | Completed for original Phase 7 scope; expanded outputs, source code and documentation require final disclosure review |
 | Encryption in transit | PostgreSQL TLS 1.3 with TLS_AES_256_GCM_SHA384 using sslmode=require; certificate identity and mandatory TLS enforcement unverified |

@@ -1,0 +1,30 @@
+     table_name      | row_count
+---------------------+-----------
+ courses             |        22
+ studentInfo         |     32593
+ studentRegistration |     32593
+ assessments         |       206
+ studentAssessment   |    173912
+ vle                 |      6364
+ studentVle          |  10655280
+(7 rows)
+
+            integrity_check            | invalid_records
+---------------------------------------+-----------------
+ Unmatched student registrations       |               0
+ Invalid assessment references         |               0
+ Invalid assessment student references |               0
+ Invalid VLE site references           |               0
+ Invalid VLE student references        |               0
+(5 rows)
+
+ modelling_records | unique_students | duplicate_students
+-------------------+-----------------+--------------------
+             23977 |           23977 |                  0
+(1 row)
+
+ at_risk | records
+---------+---------
+       0 |   14253
+       1 |    9724
+(2 rows)

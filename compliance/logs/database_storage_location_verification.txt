@@ -1,0 +1,10 @@
+           data_directory
+-------------------------------------
+ C:/Program Files/PostgreSQL/17/data
+(1 row)
+
+  spcname   | location
+------------+----------
+ pg_default |
+ pg_global  |
+(2 rows)
