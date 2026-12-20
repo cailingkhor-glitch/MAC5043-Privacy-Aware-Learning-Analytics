@@ -1,4 +1,3 @@
-
 """
 MAC5043 Phase 5 supplementary model storage comparison.
 
@@ -46,7 +45,22 @@ def main():
         required=True
     )
 
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=ROOT / "results"
+    )
+
+    parser.add_argument("--dry-run", action="store_true")
+
     args = parser.parse_args()
+    output_root = args.output_dir.resolve()
+    print("Results directory:", args.results_dir.resolve())
+    print("Output directory:", output_root)
+
+    if args.dry_run:
+        print("DRY RUN PASSED: configuration only")
+        return
 
     source = args.results_dir.resolve()
 
@@ -146,9 +160,9 @@ def main():
         if row["model_family"] != "random_forest"
     }) == 1
 
-    tables = ROOT / "results" / "tables_35_runs"
+    tables = output_root / "tables_35_runs"
 
-    figures = ROOT / "results" / "figures_35_runs"
+    figures = output_root / "figures_35_runs"
 
     tables.mkdir(parents=True, exist_ok=True)
 
@@ -344,13 +358,16 @@ def main():
         rect=(0, 0.07, 1, 1)
     )
 
-    fig.savefig(
-        fig_path,
-        dpi=300,
-        bbox_inches="tight"
-    )
-
-    plt.close(fig)
+    try:
+        with fig_path.open("xb") as file:
+            fig.savefig(
+                file,
+                format="png",
+                dpi=300,
+                bbox_inches="tight"
+            )
+    finally:
+        plt.close(fig)
 
     ratio = (
         rows[0]["serialized_model_bytes"]
@@ -369,17 +386,17 @@ def main():
 
     print(
         "Created:",
-        csv_path.relative_to(ROOT)
+        csv_path
     )
 
     print(
         "Created:",
-        md_path.relative_to(ROOT)
+        md_path
     )
 
     print(
         "Created:",
-        fig_path.relative_to(ROOT)
+        fig_path
     )
 
     print("FINAL MODEL STORAGE COMPARISON: PASSED")

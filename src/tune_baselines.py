@@ -1,4 +1,3 @@
-
 """
 MAC5043 Phase 2 supplementary hyperparameter optimisation.
 
@@ -460,6 +459,7 @@ def main():
         )
 
     os.environ["PGSSLMODE"] = "require"
+    os.environ["PGGSSENCMODE"] = "disable"
 
     train_df, val_df = prepare_validation_data()
 
@@ -555,6 +555,9 @@ def main():
     report = {
         "experiment": "Supplementary baseline tuning",
         "dataset": "OULAD",
+        "database": os.environ.get(
+            "OULAD_DB", "mac5043_oulad_case_study"
+        ),
         "observation_day": 60,
         "split_seed": SPLIT_SEED,
         "model_seeds": SEEDS,

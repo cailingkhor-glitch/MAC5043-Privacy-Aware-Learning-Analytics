@@ -1,4 +1,3 @@
-
 """
 MAC5043 supplementary model storage measurement.
 
@@ -18,6 +17,7 @@ import io
 import json
 import os
 import pickle
+import re
 import shutil
 import subprocess
 import sys
@@ -28,7 +28,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-DATABASE = "mac5043_final_reproduction"
+DATABASE = os.getenv(
+    "OULAD_DB",
+    "mac5043_final_reproduction"
+)
+
+
+def validate_database():
+
+    if not re.fullmatch(
+        r"mac5043_final_reproduction(?:_[a-z0-9_]+)?",
+        DATABASE
+    ):
+        raise ValueError(
+            "Unsafe database name. "
+            "An isolated reproduction database is required."
+        )
+
+    if len(DATABASE) > 63:
+        raise ValueError(
+            "Database name exceeds PostgreSQL identifier limit."
+        )
 
 JOBS = {
     "E01": "random_forest",
@@ -338,6 +358,8 @@ def main():
 
     args = parser.parse_args()
 
+    validate_database()
+
     run_ids = args.run_id
 
     assert len(run_ids) == len(set(run_ids))
@@ -347,6 +369,7 @@ def main():
     print("=" * 60)
 
     print("Database:", DATABASE)
+    print("Database name validation: PASSED")
     print("Planned runs:", len(run_ids))
 
     prepared = {}
@@ -450,8 +473,10 @@ def main():
     env.update({
         "OULAD_DB": DATABASE,
         "PGSSLMODE": "require",
-        "PGPASSWORD": getpass.getpass(
-            "PostgreSQL password: "
+        "PGGSSENCMODE": "disable",
+        "PGPASSWORD": (
+            os.environ.get("PGPASSWORD")
+            or getpass.getpass("PostgreSQL password: ")
         )
     })
 

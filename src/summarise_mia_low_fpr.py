@@ -1,4 +1,3 @@
-
 """
 MAC5043 supplementary low-FPR analysis.
 
@@ -12,6 +11,8 @@ Only aggregate metrics are exported.
 import argparse
 import csv
 import json
+import os
+import re
 from pathlib import Path
 from statistics import mean, stdev
 
@@ -22,6 +23,16 @@ import matplotlib.pyplot as plt
 
 
 ROOT = Path(__file__).resolve().parent.parent
+
+DATABASE = os.getenv("OULAD_DB", "mac5043_final_reproduction")
+
+
+def validate_database():
+    if not re.fullmatch(r"mac5043_final_reproduction(?:_[a-z0-9_]+)?", DATABASE):
+        raise ValueError("Unsafe database name. An isolated reproduction database is required.")
+    if len(DATABASE) > 63:
+        raise ValueError("Database name exceeds PostgreSQL identifier limit.")
+
 
 GROUPS = {
     "Random Forest": [
@@ -75,10 +86,24 @@ def main():
     parser.add_argument(
         "--results-dir",
         type=Path,
-        required=True
+        required=False
     )
 
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "results")
+    parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    validate_database()
+    output_dir = args.output_dir.resolve()
+    print("Database:", DATABASE)
+    print("Database name validation: PASSED")
+    print("Output directory:", output_dir)
+    if args.dry_run:
+        print("DRY RUN PASSED: configuration only")
+        return
+    if args.results_dir is None:
+        parser.error("--results-dir is required unless --dry-run is used")
+    if DATABASE != "mac5043_final_reproduction" and output_dir.is_relative_to(ROOT):
+        raise ValueError("Use an output directory outside the repository for a new reproduction database.")
 
     source = args.results_dir.resolve()
 
@@ -106,9 +131,7 @@ def main():
 
         assert run_id not in records
 
-        assert result["database"] == (
-            "mac5043_final_reproduction"
-        )
+        assert result["database"] == DATABASE
 
         assert result["split_seed"] == 42
 
@@ -225,24 +248,24 @@ def main():
             )
 
     json_path = (
-        ROOT / "results"
+        output_dir
         / "mia_low_fpr_summary.json"
     )
 
     csv_path = (
-        ROOT / "results"
+        output_dir
         / "tables_35_runs"
         / "12_membership_inference_low_fpr.csv"
     )
 
     md_path = (
-        ROOT / "results"
+        output_dir
         / "tables_35_runs"
         / "12_membership_inference_low_fpr.md"
     )
 
     figure_path = (
-        ROOT / "results"
+        output_dir
         / "figures_35_runs"
         / "09_membership_inference_low_fpr.png"
     )
@@ -479,11 +502,8 @@ def main():
 
     fig.tight_layout()
 
-    fig.savefig(
-        figure_path,
-        dpi=300,
-        bbox_inches="tight"
-    )
+    with figure_path.open("xb") as figure_file:
+        fig.savefig(figure_file, format="png", dpi=300, bbox_inches="tight")
 
     plt.close(fig)
 
@@ -501,7 +521,7 @@ def main():
 
         print(
             "Created:",
-            path.relative_to(ROOT)
+            path.relative_to(output_dir)
         )
 
     print("FINAL SUPPLEMENTARY ANALYSIS: PASSED")

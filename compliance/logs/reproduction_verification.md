@@ -33,3 +33,42 @@ Four scripts were corrected to respect OULAD_DB while retaining the original dat
 ## Limitations
 
 Stochastic DP-SGD results are not numerically identical. Secure RNG remains disabled for research experimentation. The corrected workflow has not been independently rerun as one uninterrupted command. Host-level encryption protection and full operational legal compliance are not established by this verification.
+
+## Subsequent Reproduction and Integration Verification
+
+Date: 20 December 2026.
+
+The expanded 15-stage reproduction workflow completed successfully
+in an isolated reproduction environment.
+
+Independent integrity verification confirmed:
+
+- Evidence files: 140/140 passed.
+- Recorded file sizes: 140/140 passed.
+- SHA-256 hashes: 140/140 passed.
+
+Computational profiling table generation was subsequently
+integrated into Stage 13, with artifact verification and final
+manifest inclusion added to Stage 15.
+
+Targeted runtime verification confirmed:
+
+- Peak memory configurations: 7/7 passed.
+- FedAvg scalability configurations: 3/3 passed.
+- Computational profiling tables: 2/2 generated and verified.
+- Database provenance: passed.
+- Historical evidence integrity: 140/140 passed.
+- Updated configuration-only dry run: passed.
+- Targeted integration verification: passed.
+
+The original 140-file evidence manifest remains unchanged.
+The additional two table artifacts were verified separately.
+
+No additional model retraining was performed during the targeted
+integration verification.
+
+The latest revised workflow has not been independently rerun
+end-to-end.
+
+See [Phase 7 verification](phase7_verification.md)
+for further details.
