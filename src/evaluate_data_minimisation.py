@@ -135,7 +135,7 @@ def load_data(database, cert):
 
     url = URL.create(
         "postgresql+psycopg",
-        username="postgres",
+        username=os.environ.get("OULAD_DB_USER", "postgres"),
         password=password,
         host="localhost",
         port=5432,
@@ -156,6 +156,30 @@ def load_data(database, cert):
     try:
 
         with engine.connect() as conn:
+            if os.environ.get("OULAD_DB_USER", "postgres") != "postgres":
+
+                login = conn.execute(
+                    text(
+                        "SELECT current_user, session_user, ssl "
+                        "FROM pg_stat_ssl "
+                        "WHERE pid = pg_backend_pid()"
+                    )
+                ).one()
+
+                expected_user = os.environ["OULAD_DB_USER"]
+
+                if (
+                    login[0] != expected_user
+                    or login[1] != expected_user
+                    or login[2] is not True
+                ):
+                    raise RuntimeError(
+                        "Restricted database login verification failed."
+                    )
+
+                print("Database login role:", login[0])
+                print("Restricted TLS connection: PASSED")
+
 
             tls = conn.execute(
                 text("""

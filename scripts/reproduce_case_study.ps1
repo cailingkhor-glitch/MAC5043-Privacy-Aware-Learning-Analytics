@@ -47,7 +47,7 @@ if ($DryRun) {
     Write-Host "Private evidence root: $privateRoot"
     Write-Host "Workspace: $workspace"
 
-    Write-Host "Mandatory TLS mode: require (configured)"
+    Write-Host "Trusted TLS mode: verify-full (configured)"
     Write-Host "GSS encryption mode: disable (configured)"
 
     Write-Host "Database creation: NOT RUN"
@@ -144,7 +144,7 @@ function Assert-DatabaseEnvironment {
         throw "Unexpected reproduction database."
     }
 
-    if ($env:PGSSLMODE -ne "require") {
+    if ($env:PGSSLMODE -ne "verify-full") {
         throw "Mandatory PostgreSQL TLS is not configured."
     }
 
@@ -246,6 +246,9 @@ $oldPassword = $env:PGPASSWORD
 $oldDatabase = $env:OULAD_DB
 $oldSSLMode = $env:PGSSLMODE
 $oldGSSMode = $env:PGGSSENCMODE
+$oldTrainingUser = $env:OULAD_DB_USER
+$oldPGUser = $env:PGUSER
+$oldRootCert = $env:PGSSLROOTCERT
 
 Push-Location $root
 
@@ -508,7 +511,24 @@ try {
         $secure.Dispose()
     }
 
-    $env:PGSSLMODE = "require"
+
+    # Require trusted server certificate verification.
+
+    if ([string]::IsNullOrWhiteSpace($env:PGSSLROOTCERT)) {
+
+        $env:PGSSLROOTCERT = "C:/Program Files/PostgreSQL/17/data/server.crt"
+    }
+
+    if (-not (
+        Test-Path -LiteralPath $env:PGSSLROOTCERT -PathType Leaf
+    )) {
+        throw "Trusted PostgreSQL root certificate not found."
+    }
+
+    $env:OULAD_DB_USER = "postgres"
+    $env:PGUSER = "postgres"
+
+    $env:PGSSLMODE = "verify-full"
     $env:PGGSSENCMODE = "disable"
 
     # Verify actual TLS connection.
@@ -623,6 +643,128 @@ try {
     }
 
     Write-Host "Dataset records: 23977 - PASSED"
+
+
+    # ==========================================================
+    # PR6: Restricted model training access.
+    # ==========================================================
+
+    Write-Host "`nPR6: Configuring restricted training access"
+
+    $trainingGrantFile = "sql/grant_training_access.sql"
+
+    if (-not (
+        Test-Path -LiteralPath $trainingGrantFile -PathType Leaf
+    )) {
+        throw "Restricted training SQL grant file is missing."
+    }
+
+    # Apply restricted grants while authenticated
+    # as the database administrator.
+    # The SQL file manages its own transaction.
+
+    Invoke-Checked `
+        -Executable $psql `
+        -Arguments @(
+            "-X",
+            "-w",
+            "-h", "localhost",
+            "-p", "5432",
+            "-U", "postgres",
+            "-d", $db,
+            "-v", "ON_ERROR_STOP=1",
+            "-f", $trainingGrantFile
+        )
+
+    Write-Host "Restricted training grants: PASSED"
+
+    # Switch to the independently authenticated
+    # restricted model training account.
+
+    $trainingSecure = Read-Host `
+        "mac5043_trainer password" `
+        -AsSecureString
+
+    $trainingPtr = `
+        [Runtime.InteropServices.Marshal]::SecureStringToBSTR(
+            $trainingSecure
+        )
+
+    try {
+
+        $env:PGPASSWORD = `
+            [Runtime.InteropServices.Marshal]::PtrToStringBSTR(
+                $trainingPtr
+            )
+    }
+    finally {
+
+        [Runtime.InteropServices.Marshal]::ZeroFreeBSTR(
+            $trainingPtr
+        )
+
+        $trainingSecure.Dispose()
+    }
+
+    $env:OULAD_DB_USER = "mac5043_trainer"
+    $env:PGUSER = "mac5043_trainer"
+
+    $env:PGSSLMODE = "verify-full"
+    $env:PGGSSENCMODE = "disable"
+
+    # Verify independent restricted login, trusted TLS
+    # and the modelling dataset integrity.
+
+    $restrictedQuery = @"
+SELECT
+    current_user,
+    session_user,
+    ssl,
+    (
+        SELECT COUNT(id_student)
+        FROM public.day60_model_dataset
+    ),
+    (
+        SELECT COUNT(DISTINCT id_student)
+        FROM public.day60_model_dataset
+    )
+FROM pg_stat_ssl
+WHERE pid = pg_backend_pid();
+"@
+
+    $restrictedCheck = & $psql `
+        -X `
+        -w `
+        -h localhost `
+        -p 5432 `
+        -U mac5043_trainer `
+        -d $db `
+        -v ON_ERROR_STOP=1 `
+        -tA `
+        -c $restrictedQuery
+
+    if ($LASTEXITCODE -ne 0) {
+
+        throw "Restricted training login failed."
+    }
+
+    $expectedRestrictedCheck = `
+        "mac5043_trainer|mac5043_trainer|t|23977|23977"
+
+    if (
+        ($restrictedCheck | Out-String).Trim() `
+        -ne $expectedRestrictedCheck
+    ) {
+
+        throw "Restricted training identity, TLS or dataset verification failed."
+    }
+
+    Write-Host "Restricted database login: PASSED"
+    Write-Host "Restricted trusted TLS: PASSED"
+    Write-Host "Restricted dataset records: 23977 - PASSED"
+    Write-Host "Model training account: mac5043_trainer"
+    Write-Host "PR6 restricted reproduction configuration: PASSED"
+
 
 
     # ==========================================================
@@ -2340,6 +2482,8 @@ try {
         verification = [ordered]@{
             dataset_integrity = "PASSED"
             postgresql_tls = "PASSED"
+            restricted_training_login = "PASSED"
+            model_training_role = "mac5043_trainer"
             privacy_control_tests = "PASSED"
 
             original_training_runs = 35
@@ -2461,6 +2605,8 @@ try {
 
     Write-Host "Dataset integrity verification: PASSED"
     Write-Host "PostgreSQL TLS verification: PASSED"
+    Write-Host "Restricted training login: PASSED"
+    Write-Host "Model training role: mac5043_trainer"
     Write-Host "Privacy control tests: PASSED"
 
     Write-Host "Baseline tuning execution: PASSED"
@@ -2505,6 +2651,9 @@ finally {
     $env:OULAD_DB = $oldDatabase
     $env:PGSSLMODE = $oldSSLMode
     $env:PGGSSENCMODE = $oldGSSMode
+    $env:OULAD_DB_USER = $oldTrainingUser
+    $env:PGUSER = $oldPGUser
+    $env:PGSSLROOTCERT = $oldRootCert
 
     Pop-Location
 

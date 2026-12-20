@@ -473,3 +473,9 @@ local storage. Public disclosure remains subject to review.
 
 Evidence:
 [Direct privacy accounting verification](compliance/logs/direct_privacy_accounting_verification.md).
+
+## PR6 Supplementary Verification Update - 21 December 2026
+
+Restricted training authentication, 11 negative read tests, 10 modification privilege checks, three representative runs, trusted TLS, targeted reproduction integration and 336 selected storage ACL inspections passed with zero unresolved ACL exceptions. PR6 passed within the defined local technical verification scope. Comprehensive production security and institutional compliance remain outside the verified scope. The latest full reproduction remains pending.
+
+Evidence: compliance/logs/restricted_training_verification.md

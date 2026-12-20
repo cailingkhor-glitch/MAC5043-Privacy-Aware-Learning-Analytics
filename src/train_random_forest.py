@@ -77,7 +77,16 @@ password = os.environ.get("PGPASSWORD") or getpass(
 
 url = URL.create(
     "postgresql+psycopg",
-    username="postgres",
+    username=os.environ.get("OULAD_DB_USER", "postgres"),
+    query=(
+        {
+            "sslmode": "verify-full",
+            "sslrootcert": os.environ["PGSSLROOTCERT"],
+            "gssencmode": "disable",
+        }
+        if os.environ.get("OULAD_DB_USER", "postgres") != "postgres"
+        else {}
+    ),
     password=password,
     host="localhost",
     port=5432,
@@ -91,10 +100,52 @@ print("Loading day-60 modelling dataset...")
 
 try:
     with engine.connect() as connection:
+        if os.environ.get("OULAD_DB_USER", "postgres") != "postgres":
+
+            login = connection.execute(
+                text(
+                    "SELECT current_user, session_user, ssl "
+                    "FROM pg_stat_ssl "
+                    "WHERE pid = pg_backend_pid()"
+                )
+            ).one()
+
+            expected_user = os.environ["OULAD_DB_USER"]
+
+            if (
+                login[0] != expected_user
+                or login[1] != expected_user
+                or login[2] is not True
+            ):
+                raise RuntimeError(
+                    "Restricted database login verification failed."
+                )
+
+            print("Database login role:", login[0])
+            print("Restricted TLS connection: PASSED")
+
         df = pd.read_sql_query(
             text("""
-                SELECT *
-                FROM day60_model_dataset
+                SELECT
+                    id_student,
+                    code_module,
+                    code_presentation,
+                    gender,
+                    region,
+                    highest_education,
+                    imd_band,
+                    age_band,
+                    disability,
+                    num_of_prev_attempts,
+                    studied_credits,
+                    date_registration,
+                    total_clicks,
+                    active_days,
+                    resources_accessed,
+                    clicks_day0_30,
+                    clicks_day31_60,
+                    at_risk
+                FROM public.day60_model_dataset
                 ORDER BY id_student
             """),
             connection
