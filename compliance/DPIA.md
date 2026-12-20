@@ -175,9 +175,9 @@ Unresolved high risks must be escalated before deployment. Regulatory consultati
 | Requirement | Status |
 |---|---|
 | PR1 — Database access control | Passed within simulated role-testing scope |
-| PR2 — Data minimisation | Technical checks passed; predictor necessity and approval pending |
+| PR2 — Data minimisation | Technical checks and supplementary predictor ablation passed; institutional necessity and approval remain outstanding |
 | PR3 — Privacy budget | Passed within stated assumptions |
-| PR4 — Privacy accounting | 40/40 reconstructions verified; 1,200 epoch values reproduced with zero numerical error; direct historical step logging absent |
+| PR4 — Privacy accounting | 40/40 historical reconstructions verified; 1,200 epoch values reproduced with zero numerical error; supplementary direct step logging verified for 2/2 representative runs; historical direct step records remain unavailable |
 | PR5 — Membership inference | Passed within defined experimental scope; 35 evaluations completed and all five epsilon = 1 runs met the acceptance threshold |
 | PR6 — Restricted storage | Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding. |
 | PR7 — Retention and disposal | Documented; temporary recovery artefact deletion verified; operational enforcement, secure erasure and approval pending |
@@ -263,3 +263,82 @@ Updated storage and TLS verification evidence: compliance/logs/storage_tls_verif
 The targeted repository filename checks do not constitute an exhaustive historical content or credential disclosure audit.
 
 No full operational legal compliance, cumulative privacy guarantee or production readiness is claimed.
+
+## Supplementary PR2 and PR4 Technical Verification
+
+### PR2: Supplementary Data Minimisation Evaluation
+
+A validation-only Random Forest ablation study was completed
+using three predictor configurations and five model seeds
+per configuration (15 supplementary training runs).
+
+| Predictor configuration | Predictors | Mean validation ROC-AUC | Sample SD | Utility retention |
+|---|---:|---:|---:|---:|
+| Original features | 16 | 0.775581 | 0.000844 | 100.00% |
+| Without disability | 15 | 0.775299 | 0.001618 | 99.96% |
+| Without demographic features | 10 | 0.745916 | 0.000958 | 96.18% |
+
+Removing disability produced only a small descriptive
+difference in validation ROC-AUC under the tested
+Random Forest configuration.
+
+These findings support further consideration of a reduced
+predictor set, particularly exclusion of disability-related
+information. They do not establish statistical equivalence,
+necessity of retained predictors, fairness, lawful processing
+or institutional approval.
+
+The study used a fixed dataset partition and did not evaluate
+the reserved test set. Its predictive findings are exploratory
+and have not been established across all model families.
+
+Original experimental configurations and results were preserved.
+
+Evidence:
+[Data minimisation verification](logs/data_minimisation_verification.md).
+
+### PR4: Supplementary Direct Privacy Accounting Verification
+
+Direct optimizer-step logging was implemented in
+`src/train_dp_sgd.py` and `src/evaluate_mia_dp_sgd.py`
+without replacing the original Opacus privacy accountant.
+
+Two representative E07 executions at target epsilon = 1
+were completed in an isolated private workspace.
+
+| Verification | Result |
+|---|---|
+| Representative experiments | 2/2 passed |
+| Directly recorded epoch entries | 60/60 passed |
+| Observed steps per epoch | 66 |
+| Observed steps per run | 1980 |
+| Total observed optimizer steps | 3960 |
+| Total observed RDP accountant steps | 3960 |
+| Step-count discrepancies | 0 |
+| Achieved epsilon per run | 0.9929081691799877 |
+| Delta | 0.000001 |
+| Target privacy budget checks | 2/2 passed |
+| Independent result hash verification | 2/2 passed |
+
+The previous 40 historical accounting reconstructions and
+1,200 epoch-level numerical verifications remain valid within
+their original documented scope.
+
+The historical step counts remain reconstructed rather than
+directly recorded. The new evaluations provide additional
+direct step evidence for the two tested configurations.
+
+The supplementary DP-SGD executions introduce additional
+privacy expenditure. No cumulative differential privacy
+guarantee across all experiments or releases is claimed.
+
+The original experimental results were preserved.
+
+The added logging may introduce measurement overhead in
+future training-time measurements.
+
+Detailed aggregate runtime evidence remains in restricted
+local storage. Public disclosure remains subject to review.
+
+Evidence:
+[Direct privacy accounting verification](logs/direct_privacy_accounting_verification.md).

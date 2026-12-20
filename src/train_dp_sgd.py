@@ -230,7 +230,16 @@ def main():
 
     start = time.perf_counter()
 
+    # Direct PR4 optimizer-step logging.
+    optimizer_steps_observed = 0
+    accountant_steps_observed = 0
+    optimizer_step_history = []
+    planned_optimizer_steps = (
+        epochs * len(train_loader)
+    )
+
     for epoch in range(1, epochs + 1):
+        epoch_optimizer_steps = 0
 
         model.train()
 
@@ -254,6 +263,45 @@ def main():
 
             loss.backward()
             optimizer.step()
+            optimizer_steps_observed += 1
+            epoch_optimizer_steps += 1
+
+        # Read actual accumulated steps from the
+        # existing Opacus RDP accountant.
+        accountant_steps_observed = sum(
+            int(steps)
+            for _, _, steps in
+            privacy_engine.accountant.history
+        )
+
+        if accountant_steps_observed != optimizer_steps_observed:
+            raise RuntimeError(
+                "Optimizer and RDP accountant step counts differ."
+            )
+
+        if epoch_optimizer_steps != len(train_loader):
+            raise RuntimeError(
+                "Observed epoch steps differ from planned steps."
+            )
+
+        optimizer_step_history.append({
+            "epoch": int(epoch),
+            "optimizer_steps": int(epoch_optimizer_steps),
+            "cumulative_optimizer_steps": int(
+                optimizer_steps_observed
+            ),
+            "cumulative_accountant_steps": int(
+                accountant_steps_observed
+            ),
+        })
+
+        print(
+            f"PR4 step verification | "
+            f"Epoch {epoch:02d} | "
+            f"Observed: {epoch_optimizer_steps} | "
+            f"Cumulative: {optimizer_steps_observed} | "
+            f"Accountant: {accountant_steps_observed} | PASSED"
+        )
 
         current_epsilon = float(
             privacy_engine.get_epsilon(delta)
@@ -273,6 +321,30 @@ def main():
     training_seconds = (
         time.perf_counter() - start
     )
+
+    # Verify complete direct optimizer-step evidence.
+    if len(optimizer_step_history) != epochs:
+        raise RuntimeError(
+            "Incomplete optimizer-step history."
+        )
+
+    if optimizer_steps_observed != planned_optimizer_steps:
+        raise RuntimeError(
+            "Observed total optimizer steps differ from plan."
+        )
+
+    if optimizer_steps_observed != accountant_steps_observed:
+        raise RuntimeError(
+            "Final optimizer and accountant step mismatch."
+        )
+
+    print("\nPR4 DIRECT STEP VERIFICATION")
+    print("-" * 60)
+    print("Planned steps:", planned_optimizer_steps)
+    print("Observed optimizer steps:", optimizer_steps_observed)
+    print("Observed accountant steps:", accountant_steps_observed)
+    print("Recorded epochs:", len(optimizer_step_history))
+    print("Direct optimizer-step verification: PASSED")
 
     achieved_epsilon = float(
         privacy_engine.get_epsilon(delta)
@@ -365,6 +437,21 @@ def main():
         "calibration_seconds": calibration_seconds,
         "training_seconds": training_seconds,
         "training_history": history,
+        "planned_optimizer_steps": int(
+            planned_optimizer_steps
+        ),
+        "optimizer_steps_observed": int(
+            optimizer_steps_observed
+        ),
+        "accountant_steps_observed": int(
+            accountant_steps_observed
+        ),
+        "optimizer_step_history": optimizer_step_history,
+        "optimizer_step_logging_method": (
+            "Direct successful optimizer.step call counting "
+            "cross-checked against live Opacus RDP accountant history"
+        ),
+        "optimizer_step_verification_passed": True,
         "validation": validation_metrics,
         "test": test_metrics
     }

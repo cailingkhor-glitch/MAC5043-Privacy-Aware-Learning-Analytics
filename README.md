@@ -41,7 +41,7 @@ The local database used for the final case study is `mac5043_oulad_case_study`. 
 | Encoded neural network input dimensions | 136 |
 | Fixed split seed | 42 |
 
-Student identifiers and original final outcomes are excluded from predictors. SQL runtime checks reported zero duplicate students, missing or invalid labels, selected observation-window inconsistencies and relational integrity violations. Preprocessing reported no overlapping split records or missing/infinite features. Predictor necessity, including disability-related attributes, remains subject to separate assessment.
+Student identifiers and original final outcomes are excluded from predictors. SQL runtime checks reported zero duplicate students, missing or invalid labels, selected observation-window inconsistencies and relational integrity violations. Preprocessing reported no overlapping split records or missing/infinite features. Supplementary validation-only predictor ablation has assessed the removal of disability and demographic attributes. Institutional predictor necessity, lawful processing and approval remain subject to separate assessment.
 
 All seven local CSV files have SHA-256 digests recorded in `dataset_sha256.txt`. All seven matched during isolated environment verification. This establishes consistency with the recorded local files, not independent authentication of the original download. Raw data, credentials and local trained model artefacts are excluded from the proposed release.
 
@@ -310,9 +310,9 @@ Evidence: results/tables_35_runs/10_peak_memory_comparison.csv, results/tables_3
 | Requirement | Recorded outcome |
 |---|---|
 | PR1 — Access control | Analyst read of 23,977 records; 10/10 predefined unauthorised operations rejected using simulated restricted roles |
-| PR2 — Data minimisation | Technical checks passed; predictor necessity and approval pending |
+| PR2 — Data minimisation | Technical checks and supplementary predictor ablation passed; institutional necessity and approval remain outstanding |
 | PR3 — Privacy budget | Epsilon = 0.992908 at delta = 0.000001; designated criterion passed |
-| PR4 — Privacy accounting | 40/40 reconstructions verified; 1,200 epoch values reproduced with zero numerical error; direct historical step logging absent |
+| PR4 — Privacy accounting | 40/40 historical reconstructions verified; 1,200 epoch values reproduced with zero numerical error; supplementary direct step logging verified for 2/2 representative runs; historical direct step records remain unavailable |
 | PR5 — Membership inference | 35 evaluations completed; all five epsilon = 1 runs met attack AUC <= 0.55 |
 | PR6 — Restricted storage | Partially verified; BitLocker 100% used-space encryption with protection on; 14 dataset CSV and 49 supplementary JSON file permissions inspected; supplementary ownership verified; PostgreSQL directory permissions and service identity inspected. Complete recursive storage coverage, backup protection, strict least privilege and broader disclosure review remain outstanding. |
 | PR7 — Retention and disposal | Documented; temporary recovery database and backup deletion demonstrated; secure erasure and institutional approval pending |
@@ -394,3 +394,82 @@ No full operational legal compliance, cumulative privacy guarantee or production
 Phase 6 privacy compliance and security verification evidence, including mandatory local TCP TLS enforcement, trusted certificate verification and remaining limitations, is documented in [Phase 6 verification](compliance/logs/phase6_verification.md).
 
 Phase 7 reproduction and final supplementary verification evidence, including the 140-file historical integrity manifest and targeted verification of computational profiling Tables 10 and 11, is documented in [Phase 7 verification](compliance/logs/phase7_verification.md).
+
+## Supplementary PR2 and PR4 Technical Verification
+
+### PR2: Supplementary Data Minimisation Evaluation
+
+A validation-only Random Forest ablation study was completed
+using three predictor configurations and five model seeds
+per configuration (15 supplementary training runs).
+
+| Predictor configuration | Predictors | Mean validation ROC-AUC | Sample SD | Utility retention |
+|---|---:|---:|---:|---:|
+| Original features | 16 | 0.775581 | 0.000844 | 100.00% |
+| Without disability | 15 | 0.775299 | 0.001618 | 99.96% |
+| Without demographic features | 10 | 0.745916 | 0.000958 | 96.18% |
+
+Removing disability produced only a small descriptive
+difference in validation ROC-AUC under the tested
+Random Forest configuration.
+
+These findings support further consideration of a reduced
+predictor set, particularly exclusion of disability-related
+information. They do not establish statistical equivalence,
+necessity of retained predictors, fairness, lawful processing
+or institutional approval.
+
+The study used a fixed dataset partition and did not evaluate
+the reserved test set. Its predictive findings are exploratory
+and have not been established across all model families.
+
+Original experimental configurations and results were preserved.
+
+Evidence:
+[Data minimisation verification](compliance/logs/data_minimisation_verification.md).
+
+### PR4: Supplementary Direct Privacy Accounting Verification
+
+Direct optimizer-step logging was implemented in
+`src/train_dp_sgd.py` and `src/evaluate_mia_dp_sgd.py`
+without replacing the original Opacus privacy accountant.
+
+Two representative E07 executions at target epsilon = 1
+were completed in an isolated private workspace.
+
+| Verification | Result |
+|---|---|
+| Representative experiments | 2/2 passed |
+| Directly recorded epoch entries | 60/60 passed |
+| Observed steps per epoch | 66 |
+| Observed steps per run | 1980 |
+| Total observed optimizer steps | 3960 |
+| Total observed RDP accountant steps | 3960 |
+| Step-count discrepancies | 0 |
+| Achieved epsilon per run | 0.9929081691799877 |
+| Delta | 0.000001 |
+| Target privacy budget checks | 2/2 passed |
+| Independent result hash verification | 2/2 passed |
+
+The previous 40 historical accounting reconstructions and
+1,200 epoch-level numerical verifications remain valid within
+their original documented scope.
+
+The historical step counts remain reconstructed rather than
+directly recorded. The new evaluations provide additional
+direct step evidence for the two tested configurations.
+
+The supplementary DP-SGD executions introduce additional
+privacy expenditure. No cumulative differential privacy
+guarantee across all experiments or releases is claimed.
+
+The original experimental results were preserved.
+
+The added logging may introduce measurement overhead in
+future training-time measurements.
+
+Detailed aggregate runtime evidence remains in restricted
+local storage. Public disclosure remains subject to review.
+
+Evidence:
+[Direct privacy accounting verification](compliance/logs/direct_privacy_accounting_verification.md).

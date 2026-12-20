@@ -125,7 +125,7 @@ Expired records, derived datasets, model artefacts and associated backups must b
 | Student identifier exclusion | Implemented in model preparation and restricted analyst view |
 | Dataset integrity checks | SQL runtime and Python preprocessing checks passed within scope |
 | Runtime credential handling | Environment variables and hidden runtime password entry; no hardcoded credentials detected in reviewed keyword matches |
-| Differential privacy accounting | Per-run target budgets met; 40 accounting reconstructions and 1,200 epoch values verified with maximum absolute error 0.0; historical step logs absent |
+| Differential privacy accounting | Per-run target budgets met; 40 historical accounting reconstructions and 1,200 epoch values verified with maximum absolute error 0.0; supplementary direct step logging verified for two representative runs; historical direct step records unavailable |
 | Membership inference evaluation | All 35 evaluations completed; all five designated epsilon = 1 runs met the research-specific attack ROC-AUC threshold of 0.55 or below |
 | Federated learning | Local simulation; no formal DP or secure aggregation |
 | Database access restrictions (PR1) | Restricted roles and analyst view implemented; authorised read of 23,977 records; 10/10 unauthorised operations rejected (100%) using simulated roles |
@@ -164,9 +164,9 @@ GDPR is used as a comparative compliance framework, subject to its territorial a
 |---|---|
 | Dataset preparation and model training | Completed |
 | PR1 — Database access control | Passed within simulated role-testing scope; 10/10 rejected |
-| PR2 — Data minimisation | Technical checks passed; predictor necessity and approval pending |
+| PR2 — Data minimisation | Technical checks and supplementary predictor ablation passed; institutional necessity and approval remain outstanding |
 | PR3 — Differential privacy budget | Passed within experimental scope; designated achieved epsilon = 0.992908 |
-| PR4 — Privacy accounting | 40/40 reconstructions verified; 1,200 epoch values reproduced with zero numerical error; direct historical step logging absent |
+| PR4 — Privacy accounting | 40/40 historical reconstructions verified; 1,200 epoch values reproduced with zero numerical error; supplementary direct step logging verified for 2/2 representative runs; historical direct step records remain unavailable |
 | PR5 — Membership inference | Passed within defined attack and threshold scope; 35 evaluations completed and all five epsilon = 1 runs met the acceptance threshold |
 | PR6 — Restricted storage | Partially verified |
 | PR7 — Retention and disposal | Documented; limited temporary disposal demonstration passed; operational enforcement, secure erasure and approval pending |
@@ -261,3 +261,82 @@ Updated storage and TLS verification evidence: compliance/logs/storage_tls_verif
 The targeted repository filename checks do not constitute an exhaustive historical content or credential disclosure audit.
 
 No full operational legal compliance, cumulative privacy guarantee or production readiness is claimed.
+
+## Supplementary PR2 and PR4 Technical Verification
+
+### PR2: Supplementary Data Minimisation Evaluation
+
+A validation-only Random Forest ablation study was completed
+using three predictor configurations and five model seeds
+per configuration (15 supplementary training runs).
+
+| Predictor configuration | Predictors | Mean validation ROC-AUC | Sample SD | Utility retention |
+|---|---:|---:|---:|---:|
+| Original features | 16 | 0.775581 | 0.000844 | 100.00% |
+| Without disability | 15 | 0.775299 | 0.001618 | 99.96% |
+| Without demographic features | 10 | 0.745916 | 0.000958 | 96.18% |
+
+Removing disability produced only a small descriptive
+difference in validation ROC-AUC under the tested
+Random Forest configuration.
+
+These findings support further consideration of a reduced
+predictor set, particularly exclusion of disability-related
+information. They do not establish statistical equivalence,
+necessity of retained predictors, fairness, lawful processing
+or institutional approval.
+
+The study used a fixed dataset partition and did not evaluate
+the reserved test set. Its predictive findings are exploratory
+and have not been established across all model families.
+
+Original experimental configurations and results were preserved.
+
+Evidence:
+[Data minimisation verification](logs/data_minimisation_verification.md).
+
+### PR4: Supplementary Direct Privacy Accounting Verification
+
+Direct optimizer-step logging was implemented in
+`src/train_dp_sgd.py` and `src/evaluate_mia_dp_sgd.py`
+without replacing the original Opacus privacy accountant.
+
+Two representative E07 executions at target epsilon = 1
+were completed in an isolated private workspace.
+
+| Verification | Result |
+|---|---|
+| Representative experiments | 2/2 passed |
+| Directly recorded epoch entries | 60/60 passed |
+| Observed steps per epoch | 66 |
+| Observed steps per run | 1980 |
+| Total observed optimizer steps | 3960 |
+| Total observed RDP accountant steps | 3960 |
+| Step-count discrepancies | 0 |
+| Achieved epsilon per run | 0.9929081691799877 |
+| Delta | 0.000001 |
+| Target privacy budget checks | 2/2 passed |
+| Independent result hash verification | 2/2 passed |
+
+The previous 40 historical accounting reconstructions and
+1,200 epoch-level numerical verifications remain valid within
+their original documented scope.
+
+The historical step counts remain reconstructed rather than
+directly recorded. The new evaluations provide additional
+direct step evidence for the two tested configurations.
+
+The supplementary DP-SGD executions introduce additional
+privacy expenditure. No cumulative differential privacy
+guarantee across all experiments or releases is claimed.
+
+The original experimental results were preserved.
+
+The added logging may introduce measurement overhead in
+future training-time measurements.
+
+Detailed aggregate runtime evidence remains in restricted
+local storage. Public disclosure remains subject to review.
+
+Evidence:
+[Direct privacy accounting verification](logs/direct_privacy_accounting_verification.md).

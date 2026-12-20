@@ -45,9 +45,9 @@ The checklist distinguishes implemented technical controls, experimental verific
 | ID | Original acceptance criterion | Available evidence | Status |
 |---|---|---|---|
 | PR1 | Reject 100% of predefined unauthorised database operations | Authorised analyst read of 23,977 records; 10/10 predefined unauthorised operations rejected (100%) | Passed within simulated role-testing scope |
-| PR2 | Exclude student identifiers and unapproved attributes from predictors, with at most one selected record per student | 23,977 unique students; zero duplicate students, missing or invalid labels, overlapping split records and observed SQL consistency violations; 16 predictors; identifiers and original outcomes excluded | Technical checks passed; predictor necessity and approval pending |
+| PR2 | Exclude student identifiers and unapproved attributes from predictors, with at most one selected record per student | 23,977 unique students; zero duplicate students, missing or invalid labels, overlapping split records and observed SQL consistency violations; 16 predictors; identifiers and original outcomes excluded | Technical checks and supplementary predictor ablation passed; institutional necessity and approval remain outstanding |
 | PR3 | Verify achieved epsilon does not exceed 1 at delta = 0.000001 for the designated DP-SGD experiment | Achieved epsilon = 0.992908 | Passed |
-| PR4 | Record epsilon, delta, clipping norm, noise multiplier, sampling settings, training steps and accounting method | 40/40 original and retraining files and 1,200 epoch accounting values reproduced; maximum absolute error 0.0; 1,980 reconstructed steps per run | Reconstruction verified; direct historical step logging absent |
+| PR4 | Record epsilon, delta, clipping norm, noise multiplier, sampling settings, training steps and accounting method | 40/40 original and retraining files and 1,200 epoch accounting values reproduced; maximum absolute error 0.0; 1,980 reconstructed steps per run | Historical reconstruction verified; supplementary direct step logging passed for 2/2 representative runs |
 | PR5 | Record membership inference ROC-AUC for every applicable model and seed; assess the epsilon = 1 threshold of 0.55 or below | All 35 evaluations completed; all five epsilon = 1 experiments satisfied the threshold | Passed |
 | PR6 | Verify restricted access to student-level data and model artefacts | Restricted-role testing completed; 14 dataset CSV files and 49 supplementary JSON file permissions inspected; supplementary ownership confirmed; PostgreSQL directory permissions and service identity inspected; current and targeted historical filename checks completed; BitLocker 100% used-space encryption with protection on | Partially verified; complete recursive coverage, backup protection, strict least privilege and broader disclosure review remain outstanding |
 | PR7 | Document processing purposes, retention periods and disposal procedures | ROPA records purposes, proposed retention periods and controlled disposal arrangements; temporary recovery database and backup file removed; original modelling count preserved | Documented; limited disposal demonstration passed; operational enforcement, secure erasure and approval pending |
@@ -268,7 +268,7 @@ The Case Study completed all 35 original model training experiments and all 35 m
 
 The experimental evidence satisfies PR1, PR3 and PR5 within their defined research scopes. PR1 rejected ten of ten predefined operations using SET ROLE in an administrator session; the analyst was able to read the approved 17-column view containing 23,977 records.
 
-PR2 technical checks passed, but predictor necessity and approval remain outstanding, especially disability-related information. PR4 accounting reconstruction passed for 40 runs and 1,200 epoch values with maximum absolute error 0.0, but direct historical step logging was absent. PR6 remains partially verified. PR7 is documented and temporary recovery artefact disposal was verified; operational retention enforcement, secure erasure and institutional approval remain outstanding. The analyst view retains student-level demographic and behavioural data and is not anonymous.
+PR2 technical checks and supplementary validation-only predictor ablation passed. Institutional predictor necessity and approval remain outstanding, especially for disability-related information. PR4 accounting reconstruction passed for 40 historical runs and 1,200 epoch values with maximum absolute error 0.0. Supplementary direct optimizer-step logging passed for two representative E07 runs, covering 60 epoch records and 3,960 directly observed steps. Historical direct step records remain unavailable. PR6 remains partially verified. PR7 is documented and temporary recovery artefact disposal was verified; operational retention enforcement, secure erasure and institutional approval remain outstanding. The analyst view retains student-level demographic and behavioural data and is not anonymous.
 
 These findings demonstrate progress towards the proposed privacy engineering objectives. They do not establish full legal compliance, institutional approval or production readiness.
 
@@ -354,3 +354,82 @@ Updated storage and TLS verification evidence: compliance/logs/storage_tls_verif
 The targeted repository filename checks do not constitute an exhaustive historical content or credential disclosure audit.
 
 No full operational legal compliance, cumulative privacy guarantee or production readiness is claimed.
+
+## Supplementary PR2 and PR4 Technical Verification
+
+### PR2: Supplementary Data Minimisation Evaluation
+
+A validation-only Random Forest ablation study was completed
+using three predictor configurations and five model seeds
+per configuration (15 supplementary training runs).
+
+| Predictor configuration | Predictors | Mean validation ROC-AUC | Sample SD | Utility retention |
+|---|---:|---:|---:|---:|
+| Original features | 16 | 0.775581 | 0.000844 | 100.00% |
+| Without disability | 15 | 0.775299 | 0.001618 | 99.96% |
+| Without demographic features | 10 | 0.745916 | 0.000958 | 96.18% |
+
+Removing disability produced only a small descriptive
+difference in validation ROC-AUC under the tested
+Random Forest configuration.
+
+These findings support further consideration of a reduced
+predictor set, particularly exclusion of disability-related
+information. They do not establish statistical equivalence,
+necessity of retained predictors, fairness, lawful processing
+or institutional approval.
+
+The study used a fixed dataset partition and did not evaluate
+the reserved test set. Its predictive findings are exploratory
+and have not been established across all model families.
+
+Original experimental configurations and results were preserved.
+
+Evidence:
+[Data minimisation verification](logs/data_minimisation_verification.md).
+
+### PR4: Supplementary Direct Privacy Accounting Verification
+
+Direct optimizer-step logging was implemented in
+`src/train_dp_sgd.py` and `src/evaluate_mia_dp_sgd.py`
+without replacing the original Opacus privacy accountant.
+
+Two representative E07 executions at target epsilon = 1
+were completed in an isolated private workspace.
+
+| Verification | Result |
+|---|---|
+| Representative experiments | 2/2 passed |
+| Directly recorded epoch entries | 60/60 passed |
+| Observed steps per epoch | 66 |
+| Observed steps per run | 1980 |
+| Total observed optimizer steps | 3960 |
+| Total observed RDP accountant steps | 3960 |
+| Step-count discrepancies | 0 |
+| Achieved epsilon per run | 0.9929081691799877 |
+| Delta | 0.000001 |
+| Target privacy budget checks | 2/2 passed |
+| Independent result hash verification | 2/2 passed |
+
+The previous 40 historical accounting reconstructions and
+1,200 epoch-level numerical verifications remain valid within
+their original documented scope.
+
+The historical step counts remain reconstructed rather than
+directly recorded. The new evaluations provide additional
+direct step evidence for the two tested configurations.
+
+The supplementary DP-SGD executions introduce additional
+privacy expenditure. No cumulative differential privacy
+guarantee across all experiments or releases is claimed.
+
+The original experimental results were preserved.
+
+The added logging may introduce measurement overhead in
+future training-time measurements.
+
+Detailed aggregate runtime evidence remains in restricted
+local storage. Public disclosure remains subject to review.
+
+Evidence:
+[Direct privacy accounting verification](logs/direct_privacy_accounting_verification.md).
