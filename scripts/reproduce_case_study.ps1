@@ -58,6 +58,7 @@ if ($DryRun) {
     Write-Host "Efficiency and scalability profiling: NOT RUN"
     Write-Host "Model storage profiling: NOT RUN"
     Write-Host "Final supplementary verification: NOT RUN"
+    Write-Host "PR7 synthetic verification: NOT RUN"
 
     Write-Host "DRY RUN PASSED: configuration only"
 
@@ -2358,7 +2359,35 @@ WHERE pid = pg_backend_pid();
     # 15.7 Generate final evidence integrity manifest.
     # ----------------------------------------------------------
 
+    # PR7 integrated synthetic verification.
+    Write-Host "`nPR7: Synthetic retention and disposal verification"
+
+    $pr7Script = Join-Path $root "compliance\tests\verify_retention_disposal.py"
+
+    $pr7Log = Join-Path $workspace "results\pr7_retention_disposal_verification.txt"
+
+    if (-not (Test-Path -LiteralPath $pr7Script -PathType Leaf)) {
+        throw "PR7 verification script missing."
+    }
+
+    if (Test-Path -LiteralPath $pr7Log) {
+        throw "PR7 verification evidence already exists."
+    }
+
+    $pr7Output = @(
+        Invoke-Python -Arguments @("-u", $pr7Script)
+    )
+
+    $pr7Output | Set-Content -LiteralPath $pr7Log -Encoding UTF8
+
+    if ($pr7Output -notcontains "FINAL PR7 SYNTHETIC VERIFICATION: PASSED") {
+        throw "PR7 synthetic verification failed."
+    }
+
+    Write-Host "PR7 synthetic verification: PASSED"
+
     $finalEvidence = @()
+    $finalEvidence += $pr7Log
 
     $finalEvidence += @($experimentHashes.Keys)
 
@@ -2485,6 +2514,16 @@ WHERE pid = pg_backend_pid();
             restricted_training_login = "PASSED"
             model_training_role = "mac5043_trainer"
             privacy_control_tests = "PASSED"
+            pr7_synthetic_verification = "PASSED"
+            pr7_retention_eligibility = "7/7"
+            pr7_dry_run_preservation = "7/7"
+            pr7_controlled_synthetic_disposal = "2/2"
+            pr7_protected_file_integrity = "5/5"
+            pr7_temporary_workspace_cleanup = "PASSED"
+            pr7_institutional_approval_established = $false
+            pr7_operational_enforcement_established = $false
+            pr7_actual_dataset_disposal_established = $false
+            pr7_secure_erasure_established = $false
 
             original_training_runs = 35
             original_mia_runs = 35
@@ -2624,6 +2663,8 @@ WHERE pid = pg_backend_pid();
     Write-Host "Stage 14 - Model storage profiling: PASSED"
     Write-Host "Model storage results: 7/7"
     Write-Host "Model storage output artifacts: 3/3"
+    Write-Host "PR7 synthetic retention and disposal: PASSED"
+    Write-Host "PR7 institutional approval and secure erasure: NOT ESTABLISHED"
     Write-Host "Stage 15 - Final supplementary verification: PASSED"
     Write-Host "Final verification report: $finalVerificationPath"
 
