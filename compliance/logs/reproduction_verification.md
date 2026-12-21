@@ -160,7 +160,7 @@ The original reproduction script was not modified during the targeted runtime te
 
 ### 3.5 Scope and Limitations
 
-An uninterrupted end-to-end execution of the latest complete integrated reproduction workflow has not been performed following the PR7 integration.
+At the time of the targeted PR7 verification, full integration testing remained outstanding. The integrated 15-stage reproduction completed on 22 December 2026 with exit code 0 and independent verification of all 143 evidence files.
 
 The successful PR7 synthetic verification does not establish full operational or institutional retention compliance.
 
@@ -186,7 +186,7 @@ The targeted verification does not replace full end-to-end reproduction verifica
 | PR7 targeted runtime verification | PASSED |
 | Latest configuration-only dry run | PASSED |
 | Latest PowerShell syntax verification | PASSED |
-| Latest complete uninterrupted reproduction | NOT YET VERIFIED |
+| Latest complete integrated reproduction | PASSED - 143/143 evidence files independently verified |
 | Full operational legal compliance | NOT ESTABLISHED |
 
 The recorded verification results demonstrate successful isolated reproduction, historical evidence integrity and targeted verification of subsequent workflow improvements, subject to the documented limitations.
@@ -197,3 +197,39 @@ The recorded verification results demonstrate successful isolated reproduction, 
 - `compliance/tests/verify_retention_disposal.py`
 - `compliance/logs/phase7_verification.md`
 - `compliance/logs/retention_disposal_verification.md`
+
+## Final Integrated Reproduction Verification
+
+Date: 22 December 2026.
+
+The integrated 15-stage reproduction completed successfully
+in an isolated reproduction environment.
+
+| Verification | Result |
+|---|---|
+| Reproduction exit code | 0 |
+| Primary training experiments | 35/35 PASSED |
+| Membership inference evaluations | 35/35 PASSED |
+| Privacy control tests | 9 PASSED |
+| Baseline tuning | 60/60 PASSED |
+| Low-FPR evaluations | 35/35 PASSED |
+| Efficiency and scalability profiling | 10/10 PASSED |
+| Model storage profiling | 7/7 PASSED |
+| PR7 synthetic verification | PASSED |
+| Final supplementary verification | PASSED |
+| Evidence file count | 143 |
+| Independent file-size verification | 143/143 PASSED |
+| Independent SHA-256 verification | 143/143 PASSED |
+
+Original experimental results were preserved. Reproduced
+stochastic results and computational measurements may differ
+from the original measurements.
+
+The supplementary FR3 and NFR5-NFR7 verification activities
+were executed separately.
+
+This verification does not establish full operational legal
+compliance, institutional approval, production readiness,
+secure erasure or independent clean-checkout provenance.
+
+Detailed runtime evidence remains in restricted local storage.

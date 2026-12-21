@@ -267,7 +267,7 @@ Evidence:
 
 ## PR6 Supplementary Verification Update - 21 December 2026
 
-Restricted training authentication, 11 negative read tests, 10 modification privilege checks, three representative runs, trusted TLS, targeted reproduction integration and 336 selected storage ACL inspections passed with zero unresolved ACL exceptions. PR6 passed within the defined local technical verification scope. Comprehensive production security and institutional compliance remain outside the verified scope. The latest full reproduction remains pending.
+Restricted training authentication, 11 negative read tests, 10 modification privilege checks, three representative runs, trusted TLS, targeted reproduction integration and 336 selected storage ACL inspections passed with zero unresolved ACL exceptions. PR6 passed within the defined local technical verification scope. Comprehensive production security and institutional compliance remain outside the verified scope. The integrated 15-stage reproduction completed on 22 December 2026 with exit code 0 and independent verification of all 143 evidence files.
 
 Evidence: compliance/logs/restricted_training_verification.md
 
@@ -276,3 +276,17 @@ Evidence: compliance/logs/restricted_training_verification.md
 Synthetic retention eligibility passed 7/7 scenarios, dry-run preservation passed 7/7 checks, controlled disposal passed 2/2 checks and protected file integrity passed 5/5 checks. Temporary synthetic workspace cleanup was verified. Existing research files and databases were not modified. PR7 passed within the defined supplementary synthetic technical scope. Institutional approval, operational retention enforcement, actual duplicate dataset disposal and secure erasure remain outstanding.
 
 Evidence: compliance/logs/retention_disposal_verification.md
+
+## Supplementary Database Verification Update
+
+FR3 independent SQL retrieval verification passed 4/4 checks.
+Representative NFR2 and NFR5 constraint and rollback tests passed.
+NFR6 backup and recovery verification passed within the tested
+data and schema scope. NFR7 recorded an import duration of
+222.652 seconds and a query-suite duration of 1.270 seconds.
+
+Evidence: compliance/logs/database_nonfunctional_verification.md.
+
+The latest supplementary results supersede earlier incomplete
+technical verification descriptions within their tested scopes.
+Full operational and institutional compliance remains unestablished.

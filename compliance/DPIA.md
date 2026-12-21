@@ -109,7 +109,7 @@ The ROPA documents processing purposes, proposed retention periods and controlle
 |---|---|
 | Privacy tests | 9/9 passed in original and isolated environments; seven warnings, including disabled secure randomness and RDP order range |
 | Data-subject access | 5/5 synthetic scenarios passed; row-level security and cross-student access rejection demonstrated; objects rolled back and original count preserved; independent authentication, correction and other rights remain unverified |
-| Clean environment | Seven SHA-256 checksums matched, 96 pinned packages installed, pip check passed and nine tests passed; database-to-results reproduction completed with corrective intervention and manual resumption; uninterrupted one-command execution remains unverified |
+| Clean environment | Seven SHA-256 checksums matched, 96 pinned packages installed, pip check passed and nine tests passed; database-to-results reproduction completed with corrective intervention and manual resumption; the subsequent integrated 15-stage reproduction passed with 143 evidence files independently verified |
 
 ### 5.6 Exploratory fairness and efficiency evidence
 
@@ -345,7 +345,7 @@ Evidence:
 
 ## PR6 Supplementary Verification Update - 21 December 2026
 
-Restricted training authentication, 11 negative read tests, 10 modification privilege checks, three representative runs, trusted TLS, targeted reproduction integration and 336 selected storage ACL inspections passed with zero unresolved ACL exceptions. PR6 passed within the defined local technical verification scope. Comprehensive production security and institutional compliance remain outside the verified scope. The latest full reproduction remains pending.
+Restricted training authentication, 11 negative read tests, 10 modification privilege checks, three representative runs, trusted TLS, targeted reproduction integration and 336 selected storage ACL inspections passed with zero unresolved ACL exceptions. PR6 passed within the defined local technical verification scope. Comprehensive production security and institutional compliance remain outside the verified scope. The integrated 15-stage reproduction completed on 22 December 2026 with exit code 0 and independent verification of all 143 evidence files.
 
 Evidence: compliance/logs/restricted_training_verification.md
 

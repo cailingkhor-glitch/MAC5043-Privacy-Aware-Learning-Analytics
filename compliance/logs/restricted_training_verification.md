@@ -1,14 +1,8 @@
-\# PR6 Supplementary Restricted Training and Storage Verification
-
-
+# PR6 Supplementary Restricted Training and Storage Verification
 
 Date: 21 December 2026
 
-
-
-\## Verification Results
-
-
+## Verification Results
 
 | Verification | Result |
 
@@ -38,11 +32,7 @@ Date: 21 December 2026
 
 | Environment variable restoration | 7/7 PASSED |
 
-
-
-\## Storage Verification
-
-
+## Storage Verification
 
 | Inspection category | Count |
 
@@ -66,42 +56,22 @@ Date: 21 December 2026
 
 | Skipped reparse points | 0 |
 
-
-
 BitLocker 2.0 reported 100% used-space encryption with XTS-AES 128 and protection enabled.
-
-
 
 The initial storage inspection reported 142 unexpected ACL exceptions. The verification rule was corrected to recognise OWNER RIGHTS only when the actual object owner belonged to the authorised security principal list. The repeated inspection reported zero exceptions.
 
-
-
 No filesystem permissions were modified, files deleted, credentials displayed or student-level file contents disclosed during the storage verification.
 
-
-
-\## Reproduction Integration
-
-
+## Reproduction Integration
 
 The reproduction workflow was enhanced to configure restricted training access and transition from database administrator authentication to an independently authenticated restricted training account.
 
-
-
 Trusted TLS verification, dataset integrity and environment restoration passed targeted runtime verification. The latest complete reproduction workflow remains subject to end-to-end verification.
 
-
-
-\## Final Assessment
-
-
+## Final Assessment
 
 PR6: PASSED within the defined local research technical verification scope.
 
-
-
 The original experimental results were preserved.
-
-
 
 The findings do not establish comprehensive effective-access coverage outside the inspected locations, complete production security, institutional approval or full operational legal compliance.

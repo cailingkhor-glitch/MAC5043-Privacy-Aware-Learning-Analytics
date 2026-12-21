@@ -176,7 +176,7 @@ GDPR is used as a comparative compliance framework, subject to its territorial a
 | Data-subject access | 5/5 synthetic scenarios passed; operational rights procedures pending |
 | TLS and backup recovery | Demonstrated within test scope; full security verification pending |
 | Fairness and efficiency | Two exploratory fairness and efficiency runs, seven representative efficiency profiling runs and three FedAvg scalability runs completed; broader fairness assessment and operational scalability validation remain pending |
-| Reproducibility | VerifyOnly passed; database-to-results reproduction completed with corrective intervention and manual resumption; uninterrupted one-command execution remains unverified |
+| Reproducibility | VerifyOnly passed; database-to-results reproduction completed with corrective intervention and manual resumption; the subsequent integrated 15-stage reproduction passed with 143 evidence files independently verified |
 | Full organisational compliance assessment | Pending |
 | Institutional approval | Not obtained |
 | Production deployment approval | Not obtained |
@@ -343,7 +343,7 @@ Evidence:
 
 ## PR6 Supplementary Verification Update - 21 December 2026
 
-Restricted training authentication, 11 negative read tests, 10 modification privilege checks, three representative runs, trusted TLS, targeted reproduction integration and 336 selected storage ACL inspections passed with zero unresolved ACL exceptions. PR6 passed within the defined local technical verification scope. Comprehensive production security and institutional compliance remain outside the verified scope. The latest full reproduction remains pending.
+Restricted training authentication, 11 negative read tests, 10 modification privilege checks, three representative runs, trusted TLS, targeted reproduction integration and 336 selected storage ACL inspections passed with zero unresolved ACL exceptions. PR6 passed within the defined local technical verification scope. Comprehensive production security and institutional compliance remain outside the verified scope. The integrated 15-stage reproduction completed on 22 December 2026 with exit code 0 and independent verification of all 143 evidence files.
 
 Evidence: compliance/logs/restricted_training_verification.md
 
